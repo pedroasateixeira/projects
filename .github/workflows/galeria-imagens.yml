@@ -29,7 +29,7 @@ concurrency:
 jobs:
   imagens:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: tools/galeria
@@ -48,7 +48,8 @@ jobs:
           WIKI_UA: ${{ vars.WIKI_UA }}
           FORCAR: ${{ inputs.forcar && '--forcar' || '' }}
           SO: ${{ inputs.so && format('--so={0}', inputs.so) || '' }}
-        run: node scripts/imagens.mjs $FORCAR $SO
+        # o Wikimedia libera poucos downloads por minuto: o script para sozinho antes do limite do job
+        run: node scripts/imagens.mjs --minutos=70 $FORCAR $SO
       - name: Atualizar páginas de compartilhamento
         env:
           SITE_URL: ${{ vars.SITE_URL }}

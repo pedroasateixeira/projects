@@ -11,7 +11,9 @@
  * Roda no GitHub Actions (workflow "Galeria · imagens"); o Wikimedia não é acessível
  * em todo lugar. Obras já processadas são puladas: rodar de novo só busca as novas.
  *
- * Uso: node scripts/imagens.mjs [--forcar] [--so=id1,id2] [--limite=N]
+ * Uso: node scripts/imagens.mjs [--forcar] [--so=id1,id2] [--limite=N] [--minutos=N]
+ * --minutos: para de começar obras novas depois desse tempo e grava o que já fez
+ * (o Wikimedia limita os downloads; a próxima rodada continua de onde parou).
  * Variável opcional WIKI_UA: identificação enviada ao Wikimedia (política de uso deles
  * pede um nome e, de preferência, um contato). */
 import fs from "node:fs";
@@ -156,7 +158,10 @@ async function principal() {
     if (!w || w.rights) { delete ind.obras[id]; for (const f of [`${id}-480.webp`, `${id}-1200.webp`, `og/${id}.jpg`]) fs.rmSync(path.join(SAIDA, f), { force: true }); }
   }
   console.log(`${fila.length} obra(s) para processar`);
+  const fim = args.minutos ? Date.now() + Number(args.minutos) * 60000 : Infinity;
+  let restantes = 0;
   for (const w of fila) {
+    if (Date.now() > fim) { restantes++; continue; }
     try {
       const art = ARTISTS[w.a] ? ARTISTS[w.a].name : "";
       const { lista, notas } = await candidatos(w, art);
@@ -195,6 +200,7 @@ async function principal() {
     `## Imagens da Galeria`,
     `- ${total} de ${semDireito} obras sem direito autoral com imagem própria`,
     `- novas nesta rodada: ${rel.novas.length}`,
+    restantes ? `- ${restantes} ficaram para a próxima rodada (tempo esgotado)` : "",
     rel.puladas.length ? `- puladas (${rel.puladas.length}):\n${rel.puladas.map(x => `  - ${x}`).join("\n")}` : "",
     rel.erros.length ? `- erros (${rel.erros.length}), tentam de novo na próxima rodada:\n${rel.erros.map(x => `  - ${x}`).join("\n")}` : "",
   ].filter(Boolean).join("\n");
