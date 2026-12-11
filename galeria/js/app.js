@@ -462,7 +462,7 @@ function onScroll(){
   if(heroFrame&&motionOK){ const y=Math.min(scrollY,900); heroFrame.style.setProperty("--py",(y*.07).toFixed(1)+"px"); }
   const secs=["hoje","salas","artistas","acervo","favoritas","ajustes"]; let cur="hoje";
   for(const id of secs){ const s=document.getElementById(id); if(s&&s.getBoundingClientRect().top<innerHeight*.35) cur=id; }
-  document.querySelectorAll(".nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+cur));
+  document.querySelectorAll(".tabbar a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+cur));
 }
 let ticking=false; addEventListener("scroll",()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ onScroll(); ticking=false; }); },{passive:true});
 

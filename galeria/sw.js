@@ -1,7 +1,7 @@
 /* Service worker da Galeria de Bolso: modo offline e aviso diário. */
 importScripts("js/data.js","js/daily.js");
 
-const V="galeria-v6", STATE="gb-state", TAG="gb-daily";
+const V="galeria-v7", STATE="gb-state", TAG="gb-daily";
 const SHELL=["./","index.html","manifest.webmanifest","css/style.css","js/data.js","js/daily.js","js/storage.js","js/share.js","js/story.js","img/logo.png","js/firebase-config.js","js/cloud.js","js/pwa.js","js/notify.js","js/app.js","js/settings.js","js/profile.js","icon-192.png","icon-512.png"];
 
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())); });
