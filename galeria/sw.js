@@ -1,8 +1,8 @@
 /* Service worker da Galeria de Bolso: modo offline e aviso diário. */
 importScripts("js/data.js","js/daily.js");
 
-const V="galeria-v8", STATE="gb-state", TAG="gb-daily";
-const SHELL=["./","index.html","manifest.webmanifest","css/style.css","js/data.js","js/daily.js","js/storage.js","js/share.js","js/story.js","img/logo.png","js/firebase-config.js","js/cloud.js","js/pwa.js","js/notify.js","js/app.js","js/settings.js","js/views.js","js/profile.js","icon-192.png","icon-512.png"];
+const V="galeria-v9", STATE="gb-state", TAG="gb-daily";
+const SHELL=["./","index.html","manifest.webmanifest","css/style.css","js/data.js","js/daily.js","js/storage.js","js/share.js","js/story.js","img/logo.png","img/logo-verde.png","js/firebase-config.js","js/cloud.js","js/pwa.js","js/notify.js","js/app.js","js/settings.js","js/views.js","js/profile.js","icon-192.png","icon-512.png"];
 
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==STATE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });

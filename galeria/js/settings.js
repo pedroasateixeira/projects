@@ -68,13 +68,13 @@ if(accOut){
     accOut.hidden=!!st.signedIn; accIn.hidden=!st.signedIn;
     if(st.signedIn){
       $("#acc-name").textContent=st.name||"Conta Google"; $("#acc-mail").textContent=st.email;
-      const ph=$("#acc-photo"); if(st.photo){ ph.src=st.photo; ph.hidden=false; } else ph.hidden=true;
+      $("#acc-photo").hidden=true;
       $("#acc-status").textContent=st.error?GBCloud.errorText(st.error):st.syncing?"Sincronizando...":"Favoritas sincronizadas entre seus aparelhos.";
     }
   };
   GBCloud.subscribe(render);
   const cached=GBCloud.cached();
-  if(cached){ accOut.hidden=true; accIn.hidden=false; $("#acc-name").textContent=cached.name||"Conta Google"; $("#acc-mail").textContent=cached.email; $("#acc-status").textContent="Conectando..."; const ph=$("#acc-photo"); if(cached.photo){ ph.src=cached.photo; ph.hidden=false; } }
+  if(cached){ accOut.hidden=true; accIn.hidden=false; $("#acc-name").textContent=cached.name||"Conta Google"; $("#acc-mail").textContent=cached.email; $("#acc-status").textContent="Conectando...";  }
   $("#acc-login").addEventListener("click",async e=>{
     const b=e.currentTarget; b.disabled=true; $("#acc-err").textContent="";
     const r=await GBCloud.signIn(); b.disabled=false;

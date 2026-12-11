@@ -29,15 +29,16 @@ galeria/
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v8` por `galeria-v5`) para ele funcionar offline.
+Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v9` por `galeria-v5`) para ele funcionar offline.
 
 ## Visual
 
-Paleta e tipografia do Manual da marca v1.0: tema escuro único (Verde Museu), Cormorant Garamond nos títulos e Manrope na interface. A navegação é a barra inferior flutuante (`.tabbar`), com Hoje, Épocas, Artistas, Acervo e Favoritas. Cada aba mostra uma tela inteira (`js/views.js`), sem rolar a página inteira para encontrar outra seção. Ajustes e Conta ficam no menu do perfil.
+Paleta e tipografia do Manual da marca v1.0: o bege (Bege Exposição) é a cor principal do app; o verde aparece no texto e na marca. Cormorant Garamond nos títulos e Manrope na interface. A navegação é a barra inferior flutuante (`.tabbar`), com Hoje, Épocas, Artistas, Acervo e Favoritas. Cada aba mostra uma tela inteira (`js/views.js`), sem rolar a página inteira para encontrar outra seção. Ajustes e Conta ficam no menu do perfil.
 
 ## Funções
 
 - **Publicar no story:** botão na plaqueta da obra. Monta uma imagem 1080 × 1920: a obra em tela cheia, com um cartão de vidro (explicação e uma curiosidade, "Você sabia?") e o logotipo oficial. Mostra a prévia e abre o compartilhar do celular com a imagem pronta; sem suporte, salva o arquivo. Mantém ~270 px livres no topo e na base por causa da interface do Instagram. Se a imagem da obra não carregar, usa o estudo de cores.
+- **Artistas:** busca por nome, nacionalidade ou período, e retrato do artista pela Wikipédia (carregado ao aparecer na tela). Sem retrato, aparece a inicial.
 - **Favoritas:** botão "Guardar" na plaqueta de cada obra. Ficam no aparelho.
 - **Compartilhar:** abre a folha de compartilhar do celular; o link abre direto na obra.
 - **Lembrete diário:** seção Ajustes. Funciona sem servidor, mas só com o app instalado no Chrome do Android, e o Chrome decide o minuto exato. Quem já abriu o app naquele dia não recebe o aviso. Não funciona no iPhone sem servidor.

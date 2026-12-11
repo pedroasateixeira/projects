@@ -334,10 +334,36 @@ function cardFor(w,list,i=0){
 
 /* ============ artistas ============ */
 const ARTIST_ORDER=[...new Set(BY_YEAR.map(w=>w.a))];
+/* Retratos dos artistas: pedidos à Wikipédia só quando a seção aparece na tela.
+   Guardados no aparelho (gb-artist-photos). Sem retrato, fica a inicial. */
+const ARTIST_PHOTOS=store.get("gb-artist-photos",{});
+async function artistPhoto(id,name){
+  if(id in ARTIST_PHOTOS) return ARTIST_PHOTOS[id];
+  for(const lang of ["pt","en"]){
+    try{
+      const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/`+encodeURIComponent(name.replace(/ /g,"_")));
+      if(r.ok){ const j=await r.json(); const u=j.thumbnail&&j.thumbnail.source; if(u){ ARTIST_PHOTOS[id]=u.replace(/\/\d+px-/,"/240px-"); store.set("gb-artist-photos",ARTIST_PHOTOS); return ARTIST_PHOTOS[id]; } }
+    }catch(e){ return null; }
+  }
+  ARTIST_PHOTOS[id]=null; store.set("gb-artist-photos",ARTIST_PHOTOS); return null;
+}
+const artistIO="IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; artistIO.unobserve(e.target);
+  const el=e.target, id=el.dataset.artist, sw=el.querySelector(".sw");
+  artistPhoto(id,ARTISTS[id].name).then(url=>{ if(url){ sw.style.backgroundImage=`url("${url}")`; sw.classList.add("has-photo"); } });
+}),{rootMargin:"200px"}) : null;
 function renderArtists(){
   const box=$("#artists");
   box.innerHTML=ARTIST_ORDER.map((id,i)=>{ const a=ARTISTS[id]; const ws=WORKS.filter(w=>w.a===id); const pal=ws[0].pal;
-    return `<button class="artist rv" data-artist="${id}" style="--d:${(i%8)*40}ms;--a1:${pal[0]};--a2:${pal[1]};--a3:${pal[3]}"><span class="sw"></span><b>${esc(a.name)}</b><small>${esc(a.life)} · ${ws.length} ${ws.length>1?"obras":"obra"}</small></button>`; }).join("");
+    return `<button class="artist rv" data-artist="${id}" data-q="${esc(norm(a.name+" "+a.nat+" "+a.life))}" style="--d:${(i%8)*40}ms;--a1:${pal[0]};--a2:${pal[1]};--a3:${pal[3]}"><span class="sw" style="background:linear-gradient(var(--a1),var(--a2))"><span class="ini">${esc(a.name.split(" ").filter(w=>/^[A-ZÀ-Ý]/.test(w)).slice(0,2).map(w=>w[0]).join(""))}</span></span><b>${esc(a.name)}</b><small>${esc(a.life)} · ${ws.length} ${ws.length>1?"obras":"obra"}</small></button>`;
+  }).join("")+`<p class="artist-empty" id="artist-empty" hidden>Nenhum artista com esse nome.</p>`;
+  box.querySelectorAll(".artist").forEach(el=>{ if(artistIO) artistIO.observe(el); });
+  const q=$("#artist-q");
+  q.addEventListener("input",()=>{
+    const t=norm(q.value.trim()); let n=0;
+    box.querySelectorAll(".artist").forEach(el=>{ const ok=!t||el.dataset.q.includes(t); el.hidden=!ok; if(ok) n++; });
+    $("#artist-empty").hidden=n>0;
+  });
 }
 
 /* ============ acervo ============ */
