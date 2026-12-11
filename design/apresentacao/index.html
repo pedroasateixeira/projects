@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano de produção da Galeria</title>
+<meta name="claude:search" content="Apresentação do aplicativo Galeria de Bolso depois da revisão completa, com capturas de tela, reclamações previstas e correções, segurança e um plano em quatro fases para produção, apps nas lojas, widget, comunidade com ligas e monetização. Inclui uma calculadora de receita com hipóteses ajustáveis, custos e uma lista do que o dono do app precisa fazer. Parece um relatório editorial de museu, em bege, verde e vinho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE  relatório de produto para o dono do app: calmo, exato, decisão primeiro
+   IDEA   o catálogo de uma exposição: plaquetas, salas e etiquetas de museu
+   PICTURE as telas reais do app, lado a lado como obras numa parede
+   COLOUR Bege Exposição de fundo, Verde Museu na tinta, Vinho Galeria no que pede ação, Dourado nos detalhes
+   TYPE   Cormorant Garamond nos títulos, Manrope no texto (manual da marca)
+   LAYOUT parede de telas no topo; seções em faixas; no celular, tudo em uma coluna */
+:root{color-scheme:light dark;
+--bg:light-dark(#E9E0CF,#14251F);--card:light-dark(#F4EFE4,#1B3029);--ink:light-dark(#14251F,#E9E0CF);--muted:light-dark(#56635B,#A9B3A9);
+--line:light-dark(#CDC1A9,#2E463D);--wine:light-dark(#6E2438,#D38B9B);--btn:light-dark(#6E2438,#D38B9B);--btn-ink:light-dark(#F4EFE4,#14251F);
+--gold:light-dark(#6F5524,#B89A5A);--ok:light-dark(#2F5D3E,#8FC29F);--wall:light-dark(#DED3BE,#10201A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(30px,4.4vw,40px);margin-bottom:12px}
+h3{font-size:24px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--muted);max-width:60ch}
+.logo{width:120px;height:auto;display:block;margin-bottom:22px}
+.logo.d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo.l{display:none}:root:not([data-theme=light]) .logo.d{display:block}}
+:root[data-theme=dark] .logo.l{display:none}:root[data-theme=dark] .logo.d{display:block}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ask{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ask b{display:block;font-size:15px;margin-bottom:4px}
+.wall{background:var(--wall);border-radius:20px;padding:22px 18px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory}
+.ph{flex:0 0 auto;width:clamp(150px,15vw,190px);scroll-snap-align:start;margin:0}
+.ph img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 36px -22px rgba(20,37,31,.55)}
+.ph figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fig b{display:block;font:600 30px/1.1 "Cormorant Garamond",serif;white-space:nowrap}
+.fig span{font-size:13px;color:var(--muted)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--line)}
+.nav a{flex:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+@media (min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}}
+.note{font-size:13px;color:var(--muted)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal .ph{width:clamp(170px,19vw,220px)}
+.ctl{display:flex;gap:8px;margin:10px 0 0}
+.ctl button,.btn{font:600 14px/1 Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.st{white-space:nowrap;font-weight:600;font-size:13px}
+.st.ok{color:var(--ok)}.st.f{color:var(--wine)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.box ul{margin:0;padding-left:18px}.box li{margin:6px 0}
+.gantt{display:grid;gap:10px;margin:8px 0 22px}
+.gr{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:12px;align-items:center}
+.gr span{font-weight:600;font-size:14px}
+.track{position:relative;height:34px;border-radius:8px;background:repeating-linear-gradient(90deg,transparent 0 calc(6.25% - 1px),var(--line) calc(6.25% - 1px) 6.25%)}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:12.5px;font-weight:600;white-space:nowrap;color:#F4EFE4}
+.wk{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-left:calc(min(190px,max(120px,30%)) + 12px)}
+.ph4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ph4 .box h3 small{display:block;font:600 13px/1.4 Manrope,sans-serif;color:var(--gold);margin-bottom:4px}
+.done{margin-top:10px;font-size:14px;color:var(--muted)}
+.wg{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin:6px 0 16px}
+.home{background:linear-gradient(160deg,#2b4a3f,#14251F 60%,#3a2030);border-radius:28px;padding:22px;display:grid;grid-template-columns:repeat(4,64px);gap:18px 16px;width:max-content;max-width:100%}
+.app{width:64px;height:64px;border-radius:16px;background:rgba(244,239,228,.16)}
+.w2{grid-column:span 2;grid-row:span 2;border-radius:22px;overflow:hidden;position:relative;background:#7d2e26}
+.w4{grid-column:span 4;grid-row:span 2;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:44% 1fr;background:#F4EFE4;color:#14251F}
+.art{position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 30%,#e8c37a,transparent 70%),radial-gradient(50% 60% at 75% 70%,#2c4a6b,transparent 70%),linear-gradient(135deg,#a8553e,#3d2a22)}
+.w2 .cap{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;color:#F4EFE4;background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:12px;line-height:1.25}
+.w2 .cap b{display:block;font:italic 600 16px/1.1 "Cormorant Garamond",serif}
+.w4 .art{position:relative}
+.w4 .tx{padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.3}
+.w4 .tx em{font-style:normal;font-weight:700;font-size:10.5px;letter-spacing:.08em;color:#6F5524}
+.w4 .tx b{font:italic 600 18px/1.05 "Cormorant Garamond",serif}
+.w4 .tx i{margin-top:auto;font-style:normal;color:#56635B}
+.league{max-width:440px}
+.league td{padding:9px 12px}
+.league .me td{background:color-mix(in srgb,var(--wine) 14%,transparent);font-weight:700}
+.league .cut td{border-bottom:2px solid var(--ok)}
+.league .drop td{border-top:2px solid var(--wine)}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:14px;font-weight:600;padding:6px 0}
+.calc input{font:500 16px Manrope,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;text-align:right}
+.res b{display:block;font:600 clamp(40px,6vw,56px)/1 "Cormorant Garamond",serif;color:var(--wine);white-space:nowrap}
+.res dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:14px 0 0;font-size:14px}
+.res dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.check li::before{content:"";width:18px;height:18px;border:2px solid var(--gold);border-radius:5px;margin-top:3px}
+.end{background:var(--btn);color:var(--btn-ink)}
+.end h2{color:var(--btn-ink)}
+.end p{color:var(--btn-ink);opacity:.92}
+@media (max-width:860px){.top,.two,.ph4,.calc{grid-template-columns:minmax(0,1fr)}.wk{margin-left:0}}
+@media (max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border:0;padding:3px 14px}.stack td::before{content:attr(data-l);font-weight:700;color:var(--muted);font-size:12.5px}.gr{grid-template-columns:minmax(0,1fr)}.gr span{font-size:13px}.home{grid-template-columns:repeat(4,52px);gap:14px 12px;padding:16px}.app{width:52px;height:52px}}
+@media (prefers-reduced-motion:no-preference){.ph img{transition:transform .25s ease}.ph img:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="in top">
+    <div>
+      <img class="logo l" src="img/logo-verde.png" alt="Galeria de Bolso" width="120" height="106">
+      <img class="logo d" src="img/logo.png" alt="Galeria de Bolso" width="120" height="106">
+      <h1>O app está pronto para o público. Para virar produto, são quatro fases.</h1>
+      <p class="lead" style="margin-top:14px">Revisei código, segurança, marca, jornada e conteúdo. As correções estão no pull request #10. O plano abaixo leva a Galeria às lojas, com widget, assinatura e comunidade, em cerca de 16 semanas.</p>
+      <div class="ask"><b>O que preciso agora</b>O merge do PR #10, dois ajustes de 5 minutos no Firebase e o seu ok para começar a Fase 1.</div>
+    </div>
+    <div class="wall" aria-label="Telas do app depois da revisão">
+      <figure class="ph"><img src="img/1-boas-vindas.webp" alt="Tela de boas-vindas com entrar com Apple, Google ou e-mail" width="540" height="1169"><figcaption>Entrar com Apple, Google ou e-mail</figcaption></figure>
+      <figure class="ph"><img src="img/3-hoje.webp" alt="Tela Hoje com a obra do dia e a sequência de dias" width="540" height="1169"><figcaption>Hoje, com a sequência de dias</figcaption></figure>
+      <figure class="ph"><img src="img/8-conta.webp" alt="Ajustes com conta, novidades por e-mail e excluir conta" width="540" height="1169"><figcaption>Conta, consentimento e exclusão</figcaption></figure>
+    </div>
+  </div>
+  <div class="in figs">
+    <div class="fig"><b>53 → 85</b><span>Desempenho no Lighthouse (celular)</span></div>
+    <div class="fig"><b>100</b><span>Acessibilidade e SEO no Lighthouse</span></div>
+    <div class="fig"><b>0</b><span>Falhas WCAG AA nas 8 telas (axe)</span></div>
+    <div class="fig"><b>0,77 → 0</b><span>Saltos de layout ao abrir (CLS)</span></div>
+    <div class="fig"><b>96</b><span>Correções de curadoria aplicadas</span></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Nesta página">
+  <a href="#app">O app hoje</a><a href="#reclamacoes">Reclamações resolvidas</a><a href="#seguranca">Segurança</a><a href="#plano">Plano</a><a href="#widget">Widget</a><a href="#comunidade">Comunidade</a><a href="#monetizacao">Monetização</a><a href="#custos">Custos</a><a href="#ok">Seu ok</a>
+</nav>
+
+<section class="band" id="app">
+  <div class="in">
+    <h2>O app hoje: oito telas, uma jornada sem atritos</h2>
+    <p>Logotipo no tamanho mínimo do manual, fontes da marca servidas pelo próprio app, barra inferior com rótulos legíveis e o botão voltar do Android funcionando como num app nativo.</p>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galeria de telas">
+      <figure class="ph"><img src="img/1-boas-vindas.webp" alt="Boas-vindas" loading="lazy" width="540" height="1169"><figcaption>Boas-vindas: três formas de entrar, ou “Agora não”</figcaption></figure>
+      <figure class="ph"><img src="img/2-criar-conta.webp" alt="Criar conta com e-mail" loading="lazy" width="540" height="1169"><figcaption>Criar conta com e-mail, com validação clara</figcaption></figure>
+      <figure class="ph"><img src="img/3-hoje.webp" alt="Hoje" loading="lazy" width="540" height="1169"><figcaption>Obra do dia e sequência</figcaption></figure>
+      <figure class="ph"><img src="img/4-plaqueta.webp" alt="Plaqueta da obra" loading="lazy" width="540" height="1169"><figcaption>Plaqueta: guardar, compartilhar, story</figcaption></figure>
+      <figure class="ph"><img src="img/5-acervo.webp" alt="Acervo em duas colunas" loading="lazy" width="540" height="1169"><figcaption>Acervo em duas colunas</figcaption></figure>
+      <figure class="ph"><img src="img/6-epocas.webp" alt="Épocas" loading="lazy" width="540" height="1169"><figcaption>Épocas: linha do tempo e salas</figcaption></figure>
+      <figure class="ph"><img src="img/7-menu.webp" alt="Menu do perfil" loading="lazy" width="540" height="1169"><figcaption>Menu do perfil</figcaption></figure>
+      <figure class="ph"><img src="img/8-conta.webp" alt="Conta em Ajustes" loading="lazy" width="540" height="1169"><figcaption>Conta, novidades e privacidade</figcaption></figure>
+    </div>
+    <div class="ctl"><button type="button" data-g="-1" aria-label="Telas anteriores">Anterior</button><button type="button" data-g="1" aria-label="Próximas telas">Próxima</button></div>
+    <p class="note" style="margin-top:12px">Nas capturas, as pinturas aparecem como estudos de cor porque o ambiente de teste bloqueia a Wikipédia. No app publicado, as imagens carregam.</p>
+  </div>
+</section>
+
+<section class="band" id="reclamacoes" style="background:var(--wall)">
+  <div class="in">
+    <h2>As reclamações que um app assim receberia, e o que foi feito</h2>
+    <p>Percorri a jornada como um usuário novo, um usuário antigo, alguém sem internet e alguém que quer sair. 17 problemas foram resolvidos agora; 4 dependem das próximas fases.</p>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Reclamação provável</th><th>Correção</th><th>Situação</th></tr></thead>
+      <tbody id="rec"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="seguranca">
+  <div class="in">
+    <h2>Segurança e privacidade: cada pessoa só vê os próprios dados</h2>
+    <div class="two">
+      <div class="box"><h3>Feito no PR #10</h3><ul>
+        <li>Regras do banco com validação de cada campo e tipo; todo o resto fechado.</li>
+        <li>Cadastro (lead) com consentimento de marketing opcional, desmarcado, com data e versão do texto aceito.</li>
+        <li>Excluir conta dentro do app, exigido pela LGPD, pela Apple e pelo Google.</li>
+        <li>Mensagens de login que não revelam se um e-mail tem conta.</li>
+        <li>Fontes servidas pelo app: o IP de quem usa não vai para o Google Fonts.</li>
+        <li>Política de Privacidade e Termos de Uso, prontos para revisão jurídica.</li>
+        <li>Configuração de hospedagem com CSP e cabeçalhos de segurança.</li>
+      </ul></div>
+      <div class="box"><h3>Fase 1</h3><ul>
+        <li>Domínio próprio e hospedagem no Firebase, com os cabeçalhos ativos.</li>
+        <li>App Check: o banco só aceita pedidos vindos do app.</li>
+        <li>Chave do Firebase restrita ao domínio do app.</li>
+        <li>Ambientes separados de teste e de produção.</li>
+        <li>Monitoramento de erros e alertas de custo no Google Cloud.</li>
+        <li>Revisão jurídica da política e dos termos, com os seus dados de responsável.</li>
+        <li>Pontuação e ligas calculadas no servidor, para ninguém trapacear.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plano" style="background:var(--wall)">
+  <div class="in">
+    <h2>O plano: quatro fases, uma de cada vez, sempre com o app no ar</h2>
+    <div class="wk" aria-hidden="true"><span>sem. 1</span><span>4</span><span>8</span><span>12</span><span>16</span></div>
+    <div class="gantt" id="gantt"></div>
+    <div class="ph4" id="fases"></div>
+  </div>
+</section>
+
+<section class="band" id="widget">
+  <div class="in two" style="align-items:center">
+    <div>
+      <h2>Widget: a obra do dia na tela inicial, sem abrir o app</h2>
+      <p>O widget mostra a pintura do dia com título e artista e troca sozinho à meia-noite. Um toque abre a plaqueta completa no app. Dois tamanhos: quadrado, só a obra; largo, obra e uma linha de curiosidade.</p>
+      <p>Um site instalado não pode ter widget no iPhone nem no Android. Por isso a Fase 2 empacota o mesmo app para as lojas (Capacitor) e adiciona o widget nativo: WidgetKit no iPhone e Glance no Android. O conteúdo vem de um arquivo diário publicado pelo servidor.</p>
+      <p class="note">Já disponível: no Android, segurar o ícone do app mostra atalhos para Hoje, Favoritas e Acervo.</p>
+    </div>
+    <div class="wg">
+      <div class="home" role="img" aria-label="Simulação da tela inicial do celular com dois widgets da Galeria de Bolso">
+        <div class="w2"><div class="art"></div><div class="cap"><b>A Ponte em Villeneuve</b>Alfred Sisley, 1872</div></div>
+        <div class="app"></div><div class="app"></div><div class="app"></div><div class="app"></div>
+        <div class="w4"><div class="art"></div><div class="tx"><em>OBRA DO DIA</em><b>A Ponte em Villeneuve-la-Garenne</b><span>Sisley, 1872</span><i>Toque para ver a história</i></div></div>
+        <div class="app"></div><div class="app"></div><div class="app"></div><div class="app"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="comunidade" style="background:var(--wall)">
+  <div class="in two">
+    <div>
+      <h2>Comunidade: o hábito do Duolingo, com arte</h2>
+      <ul>
+        <li><b>Sequência na conta:</b> dias seguidos salvos na nuvem, com “congelar sequência” para um dia perdido.</li>
+        <li><b>XP:</b> ver a obra do dia, acertar o quiz, visitar uma sala nova. Calculado no servidor.</li>
+        <li><b>Ligas semanais:</b> grupos de 30 pessoas; os 7 primeiros sobem, os 5 últimos descem. Ligas com nomes de períodos, do Gótico ao Modernismo.</li>
+        <li><b>Amigos:</b> convite por link ou QR, quadro só de amigos e duelo do quiz do dia.</li>
+        <li><b>Coleções compartilhadas:</b> uma sala montada com amigos, como uma exposição.</li>
+        <li><b>Conquistas:</b> selos por período e por artista, que aparecem no story.</li>
+      </ul>
+      <p class="note">Para começar sem moderação pesada: apelidos e reações prontas, sem texto livre. Perfil privado por padrão, bloquear e denunciar desde o primeiro dia.</p>
+    </div>
+    <div>
+      <div class="tw league"><table>
+        <thead><tr><th>#</th><th>Liga Barroca · semana 3</th><th class="n">XP</th></tr></thead>
+        <tbody id="liga"></tbody>
+      </table></div>
+      <p class="note" style="margin-top:8px">Exemplo ilustrativo de liga. Linha verde: zona de subida; linha vinho: zona de descida.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="monetizacao">
+  <div class="in">
+    <h2>Monetização: assinatura na base, anúncios só como complemento</h2>
+    <div class="tw" style="margin:6px 0 18px"><table class="stack">
+      <thead><tr><th>Recurso</th><th>Grátis</th><th>Galeria+</th></tr></thead>
+      <tbody id="planos"></tbody>
+    </table></div>
+    <div class="two">
+      <div class="box"><h3>Preço e cobrança</h3><ul>
+        <li>Hipótese para testar: R$ 9,90 por mês ou R$ 59,90 por ano, com 7 dias grátis.</li>
+        <li>Nos apps, cobrança pela Apple e pelo Google (exigido para conteúdo digital); comissão de 15% para pequenos desenvolvedores e assinaturas.</li>
+        <li>No site, Mercado Pago ou Stripe, com Pix e cartão.</li>
+        <li>RevenueCat junta tudo numa conta só: quem assina num lugar é assinante em todos.</li>
+        <li>Assinatura de presente e plano anual em destaque.</li>
+      </ul></div>
+      <div class="box"><h3>Regras para anúncios</h3><ul>
+        <li>Nunca sobre a obra do dia e nunca em telas de obras com nudez: as políticas de anúncios do Google restringem nudez, mesmo artística.</li>
+        <li>Um anúncio nativo a cada 12 obras no Acervo; nada de tela cheia ao abrir.</li>
+        <li>Vídeo opcional com recompensa: congelar a sequência ou abrir uma sala por um dia.</li>
+        <li>Consentimento da LGPD antes de anúncios personalizados; sem anúncios para assinantes.</li>
+      </ul></div>
+    </div>
+    <h3 style="margin-top:26px">Outras fontes de receita</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Fonte</th><th>Como funciona</th><th>Quando</th></tr></thead>
+      <tbody id="fontes"></tbody>
+    </table></div>
+    <h3 style="margin-top:26px">Calculadora de receita</h3>
+    <p class="note">Todos os valores são hipóteses para ajustar com dados reais; nenhum é promessa.</p>
+    <div class="calc">
+      <form class="box" id="cf">
+        <label for="c-mau">Usuários ativos por mês<input id="c-mau" type="number" min="0" step="500" value="10000" inputmode="numeric"></label>
+        <label for="c-conv">Assinantes (% dos ativos)<input id="c-conv" type="number" min="0" max="100" step="0.5" value="2.5" inputmode="decimal"></label>
+        <label for="c-mes">Preço mensal (R$)<input id="c-mes" type="number" min="0" step="0.1" value="9.9" inputmode="decimal"></label>
+        <label for="c-ano">Preço anual (R$)<input id="c-ano" type="number" min="0" step="1" value="59.9" inputmode="decimal"></label>
+        <label for="c-mix">Assinam o plano anual (%)<input id="c-mix" type="number" min="0" max="100" step="5" value="70" inputmode="numeric"></label>
+        <label for="c-fee">Comissão das lojas (%)<input id="c-fee" type="number" min="0" max="40" step="1" value="15" inputmode="numeric"></label>
+        <label for="c-imp">Anúncios vistos por usuário grátis/mês<input id="c-imp" type="number" min="0" step="5" value="20" inputmode="numeric"></label>
+        <label for="c-cpm">Receita por mil anúncios (R$)<input id="c-cpm" type="number" min="0" step="1" value="8" inputmode="decimal"></label>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn" type="reset">Voltar aos valores iniciais</button></div>
+      </form>
+      <div class="box res" aria-live="polite">
+        <span class="note">Receita líquida estimada por mês</span>
+        <b id="r-tot">R$ 0</b>
+        <dl>
+          <dt>Assinantes</dt><dd id="r-subs">0</dd>
+          <dt>Assinaturas, depois da comissão</dt><dd id="r-sub">R$ 0</dd>
+          <dt>Anúncios</dt><dd id="r-ads">R$ 0</dd>
+          <dt>Receita por ano</dt><dd id="r-ano">R$ 0</dd>
+        </dl>
+        <p class="note" style="margin-top:14px">Antes de impostos e custos. Anúncios no Brasil costumam pagar pouco por mil exibições; por isso a assinatura é a base.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="custos" style="background:var(--wall)">
+  <div class="in two">
+    <div>
+      <h2>Custos e contas</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Item</th><th class="n">Custo</th></tr></thead>
+        <tbody id="custo"></tbody>
+      </table></div>
+      <p class="note" style="margin-top:8px">Valores de referência; confira na contratação.</p>
+    </div>
+    <div>
+      <h2>O que preciso de você</h2>
+      <ol class="check">
+        <li>Fazer o merge do pull request #10.</li>
+        <li>No Firebase, publicar as regras novas e ligar o login com e-mail (passo a passo no arquivo LEIA-ME do Firebase).</li>
+        <li>Escolher o domínio (por exemplo, galeriadebolso.com.br) e registrar.</li>
+        <li>Criar as contas de desenvolvedor Apple e Google Play, de preferência no CNPJ.</li>
+        <li>Falar com um contador sobre MEI ou empresa, e com um advogado sobre a política e os termos.</li>
+        <li>Enviar nome ou razão social, CNPJ e e-mail de contato para a política.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band end" id="ok">
+  <div class="in">
+    <h2>Com o seu ok, começo pela Fase 1</h2>
+    <p>Primeiro: domínio e hospedagem no Firebase com testes automáticos, imagens próprias das obras, aviso diário garantido e o envio dos leads para a ferramenta de e-mail. Cada entrega vem num pull request, como até aqui, e o app continua no ar o tempo todo.</p>
+  </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const REC=[
+["O botão voltar do Android fecha o app","Voltar fecha a obra, o story, o menu ou o login, depois volta para Hoje","ok"],
+["“Só dá para entrar com Google”","Entrar com Apple, Google ou e-mail e senha, com “esqueci minha senha”","ok"],
+["“Quero apagar minha conta”","Excluir conta em Ajustes, com confirmação e senha quando precisa","ok"],
+["“Troquei de celular e perdi as favoritas”","Convite para criar conta na tela de Favoritas; sair da conta não apaga nada da conta","ok"],
+["A tela pula quando o app abre","Conteúdo aparece já montado: saltos de layout de 0,77 para 0","ok"],
+["“Sem internet, aparece um aviso estranho”","Aviso claro de sem internet; as imagens voltam sozinhas quando a conexão volta","ok"],
+["“Atualizaram o app e nada mudou”","Aviso “Nova versão disponível” com botão Atualizar","ok"],
+["Tocar no tema ou na sala dentro de uma obra não faz nada","Corrigido: leva ao Acervo filtrado ou à sala certa","ok"],
+["Acervo com rolagem enorme no celular","Duas colunas no celular","ok"],
+["Letras pequenas na barra inferior e logotipo pequeno","Rótulos com 12 px e logotipo com 120 px, como pede o manual","ok"],
+["“Uso com meus filhos e apareceu nudez”","Opção “Ocultar nudez artística” em Ajustes para 30 obras","ok"],
+["Erros históricos nos textos","96 correções de curadoria; relatório completo para revisão","ok"],
+["Link compartilhado no WhatsApp sem prévia","Imagem e descrição de compartilhamento","ok"],
+["Texto que some ou com pouco contraste","Contraste WCAG AA verificado em todas as telas","ok"],
+["“Não sei o que fazem com meu e-mail”","Política de Privacidade, Termos e consentimento separado para novidades","ok"],
+["Botão “Guardar” sem retorno claro","“Guardar obra” vira “Obra guardada”, no tom do manual","ok"],
+["“Primeira visita de uma sequência”, texto confuso","“1º dia da sua sequência”","ok"],
+["“O lembrete não chega no iPhone”","Aviso diário pelo servidor (FCM), também no iPhone com o app instalado","Fase 1"],
+["“Algumas obras ficam sem imagem”","Imagens próprias, otimizadas e com créditos, sem depender da Wikipédia","Fase 1"],
+["“O login abre e fecha no iPhone”","Domínio próprio, com o login no mesmo endereço do app","Fase 1"],
+["“Queria ver a obra sem abrir o app”","Widget nativo no iPhone e no Android","Fase 2"]];
+document.getElementById("rec").innerHTML=REC.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="st ${r[2]==="ok"?"ok":"f"}">${r[2]==="ok"?"Resolvido":esc(r[2])}</span></td></tr>`).join("");
+
+const F=[
+{n:"Fase 1 · Produção",s:1,e:3,c:"#14251F",h:"Semanas 1 a 3",t:"Produção web de verdade",i:["Domínio próprio e hospedagem no Firebase, com cabeçalhos de segurança","Testes automáticos e publicação pelo GitHub, com ambiente de teste","Imagens próprias das obras (WebP, vários tamanhos, créditos e licenças)","Aviso diário pelo servidor e prévia de link por obra","Leads enviados para a ferramenta de e-mail, só com consentimento","App Check, chave restrita, monitoramento e alertas de custo"],d:"Pronto quando: app no domínio novo, testes passando em cada mudança e o primeiro e-mail de novidades enviado."},
+{n:"Fase 2 · Lojas e widget",s:3,e:8,c:"#6E2438",h:"Semanas 3 a 8",t:"Apps no iPhone e no Android",i:["Mesmo app empacotado com Capacitor","Widget nativo: WidgetKit e Glance","Notificações nativas e links que abrem a obra certa","Fichas das lojas, classificação etária e teste fechado do Google Play (12 testadores por 14 dias)"],d:"Pronto quando: aprovado nas duas lojas, com o widget funcionando."},
+{n:"Fase 3 · Comunidade",s:6,e:12,c:"#879487",h:"Semanas 6 a 12",t:"Sequência, ligas e amigos",i:["Sequência e XP na conta, calculados no servidor","Ligas semanais e conquistas","Convites, amigos e duelo do quiz","Perfil privado por padrão, bloquear e denunciar"],d:"Pronto quando: a primeira liga semanal fechar sem erro de pontuação."},
+{n:"Fase 4 · Receita",s:9,e:16,c:"#B89A5A",h:"Semanas 9 a 16",t:"Galeria+ e parcerias",i:["Assinatura nas lojas e no site, unificada","Anúncios com as regras acima, só para quem não assina","Teste de preço e de período grátis","Primeiras parcerias com museus e exposições"],d:"Pronto quando: primeiras assinaturas pagas e painel de receita."}];
+document.getElementById("gantt").innerHTML=F.map(f=>`<div class="gr"><span>${esc(f.n)}</span><div class="track"><div class="bar" style="left:${(f.s-1)/16*100}%;width:${(f.e-f.s+1)/16*100}%;background:${f.c}${f.c==="#B89A5A"||f.c==="#879487"?";color:#14251F":""}">${f.e-f.s+1} sem.</div></div></div>`).join("");
+document.getElementById("fases").innerHTML=F.map(f=>`<div class="box"><h3><small>${esc(f.h)}</small>${esc(f.t)}</h3><ul>${f.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="done">${esc(f.d)}</p></div>`).join("");
+
+const LIGA=[["Helena",1840],["Rafa",1695],["Você",1610,"me"],["Bia",1480],["Caio",1322],["Lu",1290],["Theo",1205,"cut"],["Nina",980],["Duda",640,"drop"],["Ivo",410]];
+document.getElementById("liga").innerHTML=LIGA.map((r,i)=>`<tr class="${r[2]||""}"><td class="n">${i+1}</td><td>${esc(r[0])}</td><td class="n">${r[1].toLocaleString("pt-BR")}</td></tr>`).join("");
+
+const PL=[["Obra do dia, quiz e acervo","Sim","Sim"],["Favoritas na conta e sequência","Sim","Sim"],["Anúncios","Discretos, longe das obras","Nenhum"],["Arquivo de todos os dias passados","Últimos 7 dias","Completo"],["Áudio-guia de cada obra","Só a obra do dia","Todas"],["Zoom em alta resolução e papéis de parede","Não","Sim"],["Salas temáticas especiais","Uma por mês","Todas"],["Congelar sequência","1 por semana","Ilimitado"],["Duelos com amigos","3 por dia","Ilimitados"],["Widget com escolha de tema","Obra do dia","Por período ou artista"]];
+document.getElementById("planos").innerHTML=PL.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+
+const FO=[["Parcerias com museus e exposições","Sala patrocinada e divulgação de exposições, sempre marcadas como patrocínio","Fase 4"],["Ingressos, livros e viagens","Links de afiliado na plaqueta (“Onde está”) e nas salas","Fase 4"],["Pôsteres e impressos","Obras em domínio público impressas sob demanda, conferindo a licença de cada foto","Depois da Fase 4"],["Escolas","Licença para turmas: quiz para professores e relatórios","Depois da Fase 4"],["Patrocínio da newsletter","Uma marca por edição, com o leitor no centro","Com 5 mil inscritos"],["Leis de incentivo à cultura","Projeto cultural; verificar elegibilidade com especialista","A avaliar"]];
+document.getElementById("fontes").innerHTML=FO.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+
+const CU=[["Domínio .com.br","~R$ 40/ano"],["Apple Developer Program","US$ 99/ano"],["Google Play (cadastro)","US$ 25, uma vez"],["Firebase (plano Blaze)","Pago por uso; perto de zero no início"],["RevenueCat","Grátis até certo volume de receita"],["Ferramenta de e-mail (Brevo, ex.)","Grátis até 300 e-mails por dia"],["Monitoramento de erros","Plano grátis no início"],["Revisão jurídica e contador","Sob orçamento"]];
+document.getElementById("custo").innerHTML=CU.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td></tr>`).join("");
+
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0};
+function calc(){
+  const mau=num("c-mau"),conv=Math.min(num("c-conv"),100)/100,mes=num("c-mes"),ano=num("c-ano"),mix=Math.min(num("c-mix"),100)/100,fee=Math.min(num("c-fee"),100)/100;
+  const subs=Math.round(mau*conv), sub=subs*(mix*ano/12+(1-mix)*mes)*(1-fee), ads=(mau-subs)*num("c-imp")/1000*num("c-cpm");
+  $("r-subs").textContent=subs.toLocaleString("pt-BR"); $("r-sub").textContent=brl(sub); $("r-ads").textContent=brl(ads);
+  $("r-tot").textContent=brl(sub+ads); $("r-ano").textContent=brl((sub+ads)*12);
+}
+$("cf").addEventListener("input",calc);
+$("cf").addEventListener("reset",()=>setTimeout(calc,0));
+$("cf").addEventListener("submit",e=>e.preventDefault());
+calc();
+
+const gal=$("gal");
+document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>gal.scrollBy({left:+b.dataset.g*gal.clientWidth*.8,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})));
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();gal.scrollBy({left:(e.key==="ArrowRight"?1:-1)*gal.clientWidth*.8});}});
+}
+</script>
+</body>
+</html>
