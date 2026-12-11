@@ -15,21 +15,24 @@ galeria/
 │   ├── firebase-config.js  configuração pública do projeto Firebase
 │   ├── cloud.js            login Google e sincronização das favoritas
 │   ├── share.js            compartilhar uma obra
+│   ├── story.js            imagem do story (1080×1920) com a obra, explicação e marca
 │   ├── pwa.js              registra o service worker
 │   ├── notify.js           lembrete diário
 │   ├── profile.js          tela de entrada (login) e menu do perfil no topo
 │   ├── app.js              a galeria em si: telas, visualizador, quiz, favoritas
 │   └── settings.js         seção Ajustes: lembrete e backup das favoritas
+├── img/logo.png            logotipo oficial (branco, fundo transparente), extraído do manual da marca
 ├── sw.js                   modo offline e aviso diário em segundo plano
 ├── manifest.webmanifest    nome, cores e ícones do app
 └── icon-*.png, apple-touch-icon.png
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v4` por `galeria-v4`) para ele funcionar offline.
+Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v6` por `galeria-v5`) para ele funcionar offline.
 
 ## Funções
 
+- **Publicar no story:** botão na plaqueta da obra. Monta uma imagem 1080 × 1920 (Verde Museu, Bege Exposição, Cormorant Garamond e Manrope, logotipo oficial), mostra a prévia e abre o compartilhar do celular com a imagem pronta; sem suporte, salva o arquivo. Mantém ~270 px livres no topo e na base por causa da interface do Instagram. Se a imagem da obra não carregar, usa o estudo de cores.
 - **Favoritas:** botão "Guardar" na plaqueta de cada obra. Ficam no aparelho.
 - **Compartilhar:** abre a folha de compartilhar do celular; o link abre direto na obra.
 - **Lembrete diário:** seção Ajustes. Funciona sem servidor, mas só com o app instalado no Chrome do Android, e o Chrome decide o minuto exato. Quem já abriu o app naquele dia não recebe o aviso. Não funciona no iPhone sem servidor.
