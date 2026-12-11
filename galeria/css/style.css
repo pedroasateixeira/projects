@@ -293,3 +293,8 @@ footer p{margin:0 0 10px}
 .switch input:focus-visible+.sr+i{outline:2px solid var(--gold);outline-offset:3px}
 .switch input:disabled{cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){ .switch i,.switch i::after{transition:none} }
+.acc-who{display:flex;align-items:center;gap:12px}
+.acc-who img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.acc-who .set-note{overflow-wrap:anywhere}
+.set-err{color:var(--bad)}
+.set-err:empty{display:none}

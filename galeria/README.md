@@ -12,6 +12,8 @@ galeria/
 │   ├── data.js             acervo: PERIODS, ARTISTS, WORKS (para incluir uma obra, edite aqui)
 │   ├── daily.js            obra do dia + texto do aviso (usado também pelo sw.js)
 │   ├── storage.js          leitura e gravação no aparelho (favoritas, visitas...)
+│   ├── firebase-config.js  configuração pública do projeto Firebase
+│   ├── cloud.js            login Google e sincronização das favoritas
 │   ├── share.js            compartilhar uma obra
 │   ├── pwa.js              registra o service worker
 │   ├── notify.js           lembrete diário
@@ -23,7 +25,7 @@ galeria/
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v2` por `galeria-v3`) para ele funcionar offline.
+Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v3` por `galeria-v3`) para ele funcionar offline.
 
 ## Funções
 
@@ -32,13 +34,28 @@ Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` d
 - **Lembrete diário:** seção Ajustes. Funciona sem servidor, mas só com o app instalado no Chrome do Android, e o Chrome decide o minuto exato. Quem já abriu o app naquele dia não recebe o aviso. Não funciona no iPhone sem servidor.
 - **Backup das favoritas:** salva e importa um arquivo `.json`.
 
-## Login e banco de dados (ainda não feito)
+## Conta e sincronização (Firebase)
 
-GitHub Pages só serve arquivos; não guarda senhas nem contas. Um login de verdade precisa de um serviço online. Opções com plano gratuito: Supabase ou Firebase.
+Login com Google e favoritas sincronizadas entre aparelhos. É opcional: sem login o app funciona igual, só neste aparelho.
 
-O que um serviço assim permitiria:
-1. Entrar com e-mail ou conta Google.
-2. Favoritas sincronizadas entre aparelhos (hoje ficam só no aparelho).
-3. Aviso diário garantido, inclusive no iPhone e com o app fechado (notificação push).
+- `js/firebase-config.js`: configuração do projeto `galeria-de-bolso`. É pública por natureza; quem protege os dados são as regras do Firestore.
+- `js/cloud.js`: login e sincronização. O Firebase só é baixado quando a pessoa entra (ou já estava logada).
+- Na nuvem fica só `users/{uid}` com `favs` (ids das obras) e `updatedAt`.
+- No primeiro login, as favoritas do aparelho e as da conta são somadas.
 
-Como o código está preparado: tudo o que o app guarda passa por `js/storage.js`. Ligar a nuvem é trocar esse arquivo e acrescentar uma tela de entrada, sem mexer no resto.
+Regras do Firestore (Firebase Console → Firestore → Regras):
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
+
+Também é preciso, no Firebase: Authentication com o provedor Google ativo e `pedroasateixeira.github.io` em Domínios autorizados.
+
+Próximo passo possível: aviso diário garantido (push) com o Firebase Cloud Messaging.

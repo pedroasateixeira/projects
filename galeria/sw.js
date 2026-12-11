@@ -1,16 +1,19 @@
 /* Service worker da Galeria de Bolso: modo offline e aviso diário. */
 importScripts("js/data.js","js/daily.js");
 
-const V="galeria-v2", STATE="gb-state", TAG="gb-daily";
-const SHELL=["./","index.html","manifest.webmanifest","css/style.css","js/data.js","js/daily.js","js/storage.js","js/share.js","js/pwa.js","js/notify.js","js/app.js","js/settings.js","icon-192.png","icon-512.png"];
+const V="galeria-v3", STATE="gb-state", TAG="gb-daily";
+const SHELL=["./","index.html","manifest.webmanifest","css/style.css","js/data.js","js/daily.js","js/storage.js","js/share.js","js/firebase-config.js","js/cloud.js","js/pwa.js","js/notify.js","js/app.js","js/settings.js","icon-192.png","icon-512.png"];
 
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==STATE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
+
+const BYPASS=/(^|\.)(firestore|identitytoolkit|securetoken|firebaseinstallations)\.googleapis\.com$|(^|\.)(firebaseapp\.com|apis\.google\.com|accounts\.google\.com)$/;
 
 /* Páginas, scripts e estilos: rede primeiro (sempre a versão mais nova), cache se estiver offline.
    Imagens e fontes: cache primeiro, atualiza em segundo plano. */
 self.addEventListener("fetch",e=>{
   const r=e.request; if(r.method!=="GET") return;
+  if(BYPASS.test(new URL(r.url).hostname)) return;   // login e banco de dados: sempre direto na rede
   const same=new URL(r.url).origin===location.origin;
   const fresh=r.mode==="navigate"||(same&&["script","style","manifest"].includes(r.destination));
   e.respondWith((async()=>{
