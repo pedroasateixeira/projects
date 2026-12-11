@@ -215,7 +215,7 @@ function makeFrame(w,{size="thumb",maxh}={}){
   const img=f.querySelector("img");
   const load=()=>imageFor(w).then(res=>{ if(!res){ if(!IMG_BLOCKED&&(!navigator.onLine||IMG_FAILS)) imgRetry.add(load); return; } let tried=0; const urls=urlFor(res,size==="hero"?960:500);
     img.onload=()=>{ IMG_OK=true; img.classList.add("on"); if(img.naturalWidth) f.style.setProperty("--ar",(img.naturalWidth/img.naturalHeight).toFixed(3)); };
-    img.onerror=()=>{ tried++; if(urls[tried]) img.src=urls[tried]; else { delete IMG[w.id]; } };
+    img.onerror=()=>{ tried++; if(urls[tried]) img.src=urls[tried]; else { delete IMG[w.id]; if(!navigator.onLine){ offlineNotice(true); imgRetry.add(load); } } };
     if(urls[0]) img.src=urls[0]; });
   if(!w.rights){ if(size==="hero"||!("IntersectionObserver" in window)) load(); else lazyImg(f,load); }
   if(size==="hero"&&finePointer&&motionOK) addTilt(f);

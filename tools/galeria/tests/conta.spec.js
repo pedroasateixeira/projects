@@ -83,7 +83,9 @@ test("esqueci a senha", async ({ page }) => {
   await page.click('#auth [data-provider="email"]');
   await page.fill('#auth-form [name=email]', "ana@x.com");
   await page.click("#auth-forgot");
-  await expect.poll(() => page.evaluate(() => __fake.reset)).toBe("ana@x.com");
+  // a mensagem não diz se o e-mail tem conta (proteção contra descobrir cadastros)
+  await expect(page.locator("#auth-err")).toContainText("Se houver uma conta com este e-mail", { timeout: 15000 });
+  expect(await page.evaluate(() => __fake.reset)).toBe("ana@x.com");
 });
 
 test.describe("com a Apple ligada", () => {
