@@ -1,0 +1,43 @@
+# Testes automáticos da Galeria de Bolso.
+# Rodam a cada mudança no app (push e pull request) e podem ser disparados à mão na aba Actions.
+name: Galeria · testes
+
+on:
+  push:
+    paths: ["galeria/**", "tools/galeria/**", ".github/workflows/galeria-*.yml"]
+  pull_request:
+    paths: ["galeria/**", "tools/galeria/**", ".github/workflows/galeria-*.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: galeria-testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tools/galeria
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/galeria/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Testes de ponta a ponta (navegação, conta, conteúdo, acessibilidade, offline)
+        run: npx playwright test --trace off
+      - name: Relatório dos testes que falharam
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes
+          path: tools/galeria/test-results
+          retention-days: 7

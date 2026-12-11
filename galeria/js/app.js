@@ -47,7 +47,9 @@ function streak(){
 
 /* ============ favoritas ============ */
 let FAV=new Set(store.get("gb-favs",[]));
-function toggleFav(id){ if(FAV.has(id)) FAV.delete(id); else FAV.add(id); store.set("gb-favs",[...FAV]); renderFavs(); document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{ b.setAttribute("aria-pressed",FAV.has(id)); const t=b.querySelector(".fav-t"); if(t) t.textContent=FAV.has(id)?"Obra guardada":"Guardar obra"; }); return FAV.has(id); }
+/* Atualiza os botões "Guardar obra" já desenhados (todos, ou só os de uma obra). */
+function paintFavButtons(id){ document.querySelectorAll(id?`[data-fav="${id}"]`:"[data-fav]").forEach(b=>{ const on=FAV.has(b.dataset.fav); b.setAttribute("aria-pressed",on); const t=b.querySelector(".fav-t"); if(t) t.textContent=on?"Obra guardada":"Guardar obra"; }); }
+function toggleFav(id){ if(FAV.has(id)) FAV.delete(id); else FAV.add(id); store.set("gb-favs",[...FAV]); renderFavs(); paintFavButtons(id); return FAV.has(id); }
 
 /* ============ imagens (Wikipédia / Wikimedia Commons) ============
    Tamanhos sempre nos degraus padrão do Wikimedia (500 e 960 px): tamanhos fora
@@ -550,6 +552,6 @@ const storyDeps=w=>({artist:artistOf(w),W,toast,drawStudy,imageUrls:async x=>url
 GBStory.bind(()=>storyDeps(W[document.querySelector("#story").dataset.work]));
 
 /* Ponte para js/settings.js (backup das favoritas). */
-function setFavs(ids){ FAV=new Set(ids.filter(id=>W[id])); store.set("gb-favs",[...FAV]); renderFavs(); }
+function setFavs(ids){ FAV=new Set(ids.filter(id=>W[id])); store.set("gb-favs",[...FAV]); renderFavs(); paintFavButtons(); }
 window.GALERIA={WORKS,PERIODS,ARTISTS,todayWork,imageFor,workForDay,TODAY,W,drawStudy,favs:{list:()=>[...FAV],set:setFavs},toast,ensure:renderRest};
 })();

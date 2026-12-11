@@ -1,0 +1,111 @@
+/* Qualidade: acessibilidade (axe), estabilidade do layout, telas largas, dados do acervo e arquivos do modo offline. */
+const { test, expect, visitante } = require("./apoio");
+const AXE = require.resolve("axe-core/axe.min.js");
+
+async function auditar(page) {
+  // espera as animações de entrada terminarem: texto no meio de um fade não é o que a pessoa lê
+  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== "running"));
+  await page.addScriptTag({ path: AXE });
+  return page.evaluate(async () => {
+    const r = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] });
+    return r.violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(" ")).join(" | ")}`);
+  });
+}
+
+test.describe("acessibilidade", () => {
+  test.use({ comImagens: true });
+
+  test("boas-vindas", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.locator("#welcome")).toBeVisible();
+    expect(await auditar(page)).toEqual([]);
+  });
+
+  for (const tela of ["hoje", "salas", "artistas", "acervo", "favoritas", "ajustes"]) {
+    test(`tela ${tela}`, async ({ page }) => {
+      await visitante(page);
+      await page.goto("./#" + tela);
+      await page.waitForLoadState("networkidle");
+      expect(await auditar(page)).toEqual([]);
+    });
+  }
+
+  for (const doc of ["privacidade.html", "termos.html"]) {
+    test(doc, async ({ page }) => {
+      await page.goto(doc);
+      expect(await auditar(page)).toEqual([]);
+    });
+  }
+
+  test("janela de entrar", async ({ page }) => {
+    await visitante(page);
+    await page.goto("./");
+    await page.click("#profile-btn");
+    await page.click('[data-pm="auth"]');
+    await expect(page.locator("#auth")).toBeVisible();
+    expect(await auditar(page)).toEqual([]);
+  });
+});
+
+test.describe("com imagens", () => {
+  test.use({ comImagens: true });
+
+  test("layout não pula enquanto carrega (CLS abaixo de 0,1)", async ({ page }) => {
+    await visitante(page);
+    await page.addInitScript(() => {
+      window.__cls = 0;
+      new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto("./");
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
+  });
+});
+
+for (const largura of [360, 768, 1280]) {
+  test(`sem rolagem lateral em ${largura}px`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await visitante(page);
+    for (const h of ["#hoje", "#salas", "#artistas", "#acervo", "#ajustes"]) {
+      await page.goto("./" + h);
+      const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(sobra, h).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test("acervo: ids únicos, campos obrigatórios e listas coerentes", async ({ page }) => {
+  await visitante(page);
+  await page.goto("./");
+  const problemas = await page.evaluate(() => {
+    const p = [], ids = new Set();
+    const periodos = new Set(PERIODS.map(x => x.id));
+    for (const o of WORKS) {
+      if (ids.has(o.id)) p.push("id repetido: " + o.id);
+      ids.add(o.id);
+      for (const k of ["t", "a", "y", "p", "mus", "city"]) if (!o[k]) p.push(`${o.id} sem ${k}`);
+      if (!ARTISTS[o.a]) p.push(`${o.id}: artista desconhecido ${o.a}`);
+      if (!periodos.has(o.p)) p.push(`${o.id}: período desconhecido ${o.p}`);
+      if (!o.wiki && !o.cq && !o.rights) p.push(`${o.id} sem fonte de imagem (wiki ou cq)`);
+    }
+    for (const id of SENSITIVE) if (!ids.has(id)) p.push("SENSITIVE aponta para obra que não existe: " + id);
+    return p;
+  });
+  expect(problemas).toEqual([]);
+});
+
+test("todos os arquivos do modo offline existem", async ({ page, request }) => {
+  const sw = await (await request.get("sw.js")).text();
+  const lista = JSON.parse(sw.match(/const SHELL=(\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
+  const faltando = [];
+  for (const f of lista) { const r = await request.get(f); if (!r.ok()) faltando.push(f); }
+  expect(faltando).toEqual([]);
+});
+
+test("manifesto do app instalável", async ({ request }) => {
+  const m = await (await request.get("manifest.webmanifest")).json();
+  expect(m).toMatchObject({ name: expect.any(String), short_name: expect.any(String), start_url: expect.any(String), display: "standalone" });
+  expect(m.icons.map(i => i.sizes)).toEqual(expect.arrayContaining(["192x192", "512x512"]));
+  for (const i of m.icons) expect((await request.get(i.src)).ok(), i.src).toBe(true);
+});

@@ -39,6 +39,13 @@ const GBViews=(()=>{
     }catch(e){}
   }
 
+  /* Quem chega por um link direto para outra aba (ex.: #acervo) ganha Hoje como base
+     no histórico: o "voltar" e a aba Hoje levam para Hoje, como em quem abriu pelo início. */
+  function baseHoje(){
+    if(current==="hoje"||!current||(history.state&&history.state.gbTab)) return;
+    try{ const h=location.hash; history.replaceState(null,"","#hoje"); history.pushState({gbTab:true},"",h); }catch(e){}
+  }
+
   function route(){
     const h=(location.hash||"").slice(1);
     if(h.startsWith("obra-")){ if(!current) show("hoje",{push:false,scroll:false}); return; }   // o visualizador cuida da obra
@@ -54,7 +61,7 @@ const GBViews=(()=>{
     e.preventDefault(); show(h);
   });
   addEventListener("hashchange",route);
-  route();
+  route(); baseHoje();
   requestAnimationFrame(()=>document.documentElement.classList.remove("booting"));
   return {show,route,current:()=>current};
 })();
