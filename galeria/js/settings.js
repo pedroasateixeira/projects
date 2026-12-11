@@ -1,0 +1,62 @@
+/* Seção "Ajustes": lembrete diário e backup das favoritas.
+   Carregado depois de js/app.js (usa window.GALERIA). */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const G=window.GALERIA;
+
+/* ---------- Lembrete diário ---------- */
+const on=$("#rem-on"), hour=$("#rem-hour"), note=$("#rem-note");
+if(on){
+  for(let h=6;h<=22;h++){ const o=document.createElement("option"); o.value=h; o.textContent=String(h).padStart(2,"0")+":00"; hour.append(o); }
+  hour.value=GBNotify.settings().hour;
+
+  const NOTES={
+    unsupported:"Este navegador não permite avisos. No Android, use o Chrome.",
+    denied:"As notificações estão bloqueadas. Libere em Configurações do site, no Chrome, e tente de novo.",
+    off:"Receba um aviso por dia com a obra do dia.",
+    on:"Ativo. O Chrome decide o minuto exato, então o aviso pode chegar um pouco depois do horário.",
+    "on-limited":"Ligado, mas o aviso com o app fechado só funciona com o app instalado no Chrome. Instale e ligue de novo."
+  };
+  const show=async(key)=>{ note.textContent=NOTES[key]||NOTES.off; };
+  const refreshUI=async()=>{
+    if(!GBNotify.supported()){ on.disabled=true; on.checked=false; return show("unsupported"); }
+    if(GBNotify.permission()==="denied"){ on.checked=false; return show("denied"); }
+    const st=await GBNotify.status(); on.checked=st!=="off"; show(st);
+  };
+  on.addEventListener("change",async()=>{
+    if(on.checked){
+      const r=await GBNotify.enable(+hour.value);
+      if(!r.ok){ on.checked=false; show(r.reason); return; }
+      G.toast(r.background?"Lembrete ligado":"Lembrete ligado, com limites");
+    } else { await GBNotify.disable(); G.toast("Lembrete desligado"); }
+    refreshUI();
+  });
+  hour.addEventListener("change",()=>{ GBNotify.setHour(+hour.value); G.toast("Horário salvo"); });
+  refreshUI(); GBNotify.refresh();
+}
+
+/* ---------- Backup das favoritas ---------- */
+const exp=$("#bk-export"), imp=$("#bk-import");
+if(exp){
+  exp.addEventListener("click",()=>{
+    const data={app:"galeria-de-bolso",version:1,exportedAt:new Date().toISOString(),favs:G.favs.list()};
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+    a.download="galeria-de-bolso-favoritas.json"; document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    G.toast(`${data.favs.length} favoritas salvas no arquivo`);
+  });
+  imp.addEventListener("change",async()=>{
+    const f=imp.files[0]; imp.value=""; if(!f) return;
+    try{
+      const data=JSON.parse(await f.text());
+      if(data.app!=="galeria-de-bolso"||!Array.isArray(data.favs)) throw new Error("formato");
+      const valid=data.favs.filter(id=>G.W[id]);
+      const before=new Set(G.favs.list()), merged=new Set([...before,...valid]);
+      G.favs.set([...merged]);
+      G.toast(`${merged.size-before.size} obras adicionadas às favoritas`);
+    }catch(e){ G.toast("Arquivo inválido. Use um backup salvo por este app."); }
+  });
+}
+})();
