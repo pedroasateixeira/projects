@@ -6,13 +6,25 @@
 const GBCloud=(()=>{
   const SDK="https://www.gstatic.com/firebasejs/10.14.1/";
   const ACCOUNT="gb-account";          // último login, para mostrar a tela antes de a rede responder
-  let fb=null, user=null, unsub=null, applying=false, timer=null, G=null;
+  let fb=null, user=null, known=false, unsub=null, applying=false, timer=null, G=null;
   const subs=new Set();
 
+  const ERR={
+    "auth/popup-closed-by-user":"Login cancelado.",
+    "auth/cancelled-popup-request":"Login cancelado.",
+    "auth/popup-blocked":"O navegador bloqueou a janela de login. Libere pop-ups para este site e tente de novo.",
+    "auth/unauthorized-domain":"Falta autorizar este endereço no Firebase (Authentication → Configurações → Domínios autorizados).",
+    "auth/operation-not-allowed":"O login com Google ainda não foi ativado no Firebase.",
+    "auth/network-request-failed":"Sem conexão. Tente de novo quando estiver online.",
+    network:"Sem conexão. Tente de novo quando estiver online.",
+    "permission-denied":"O Firebase recusou salvar. Confira as regras do Firestore.",
+    "not-found":"O banco de dados do Firebase ainda não foi criado (Firestore Database).",
+    unavailable:"Sem conexão com o servidor. Suas favoritas continuam salvas neste aparelho."
+  };
   const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
   const state=()=>user
-    ? {signedIn:true,name:user.displayName||"",email:user.email||"",photo:user.photoURL||""}
-    : {signedIn:false};
+    ? {signedIn:true,known:true,name:user.displayName||"",email:user.email||"",photo:user.photoURL||""}
+    : {signedIn:false,known};   // known: o Firebase já respondeu se há alguém logado
   const emit=extra=>subs.forEach(f=>f(Object.assign(state(),extra||{})));
 
   async function load(){
@@ -21,7 +33,7 @@ const GBCloud=(()=>{
     const app=A.initializeApp(GB_FIREBASE);
     fb={Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};
     Au.onAuthStateChanged(fb.auth,async u=>{
-      user=u;
+      user=u; known=true;
       if(u){ GBStore.set(ACCOUNT,{name:u.displayName||"",email:u.email||"",photo:u.photoURL||""}); emit({syncing:true}); await startSync(); emit({synced:true}); }
       else { GBStore.set(ACCOUNT,null); stopSync(); emit(); }
     });
@@ -59,6 +71,7 @@ const GBCloud=(()=>{
 
   return {
     state,
+    errorText:code=>ERR[code]||"Não foi possível concluir ("+code+").",
     cached:()=>GBStore.get(ACCOUNT,null),
     subscribe(f){ subs.add(f); return ()=>subs.delete(f); },
 

@@ -17,6 +17,7 @@ galeria/
 │   ├── share.js            compartilhar uma obra
 │   ├── pwa.js              registra o service worker
 │   ├── notify.js           lembrete diário
+│   ├── profile.js          tela de entrada (login) e menu do perfil no topo
 │   ├── app.js              a galeria em si: telas, visualizador, quiz, favoritas
 │   └── settings.js         seção Ajustes: lembrete e backup das favoritas
 ├── sw.js                   modo offline e aviso diário em segundo plano
@@ -25,7 +26,7 @@ galeria/
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v3` por `galeria-v3`) para ele funcionar offline.
+Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v4` por `galeria-v4`) para ele funcionar offline.
 
 ## Funções
 
@@ -33,6 +34,12 @@ Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` d
 - **Compartilhar:** abre a folha de compartilhar do celular; o link abre direto na obra.
 - **Lembrete diário:** seção Ajustes. Funciona sem servidor, mas só com o app instalado no Chrome do Android, e o Chrome decide o minuto exato. Quem já abriu o app naquele dia não recebe o aviso. Não funciona no iPhone sem servidor.
 - **Backup das favoritas:** salva e importa um arquivo `.json`.
+
+## Tela de entrada e menu do perfil
+
+- Na primeira visita aparece a tela de entrada: **Entrar com Google** ou **Continuar sem entrar**. Não aparece para quem já escolheu, já tem conta ou abriu um link de obra compartilhado. Ao sair da conta, ela volta.
+- O ícone de perfil no topo abre o menu: Obras favoritas, Configurações e Entrar/Sair.
+- A tela de entrada é uma conveniência, não uma trava: o conteúdo da galeria é público e está no próprio site.
 
 ## Conta e sincronização (Firebase)
 
