@@ -36,6 +36,13 @@ if(on){
   refreshUI(); GBNotify.refresh();
 }
 
+/* ---------- Conteúdo: nudez artística ---------- */
+const veil=$("#veil-on");
+if(veil){
+  veil.checked=!!GBStore.get("gb-veil",false);
+  veil.addEventListener("change",()=>{ GBStore.set("gb-veil",veil.checked); G.toast(veil.checked?"Obras com nudez artística ficam desfocadas":"Todas as obras aparecem normalmente"); });
+}
+
 /* ---------- Backup das favoritas ---------- */
 const exp=$("#bk-export"), imp=$("#bk-import");
 if(exp){
@@ -60,27 +67,34 @@ if(exp){
   });
 }
 
-/* ---------- Conta (login Google) ---------- */
+/* ---------- Conta ---------- */
 const accOut=$("#acc-out"), accIn=$("#acc-in");
 if(accOut){
+  const PROV={google:"Google",apple:"Apple",email:"e-mail"};
+  const mkt=$("#acc-mkt");
+  const avatar=st=>{ const el=$("#acc-av"); el.textContent=((st.name||st.email||"?").trim()[0]||"?").toUpperCase(); };
   const render=st=>{
     if(!st.signedIn&&!st.known&&GBCloud.cached()) return;   // ainda confirmando a sessão
     accOut.hidden=!!st.signedIn; accIn.hidden=!st.signedIn;
     if(st.signedIn){
-      $("#acc-name").textContent=st.name||"Conta Google"; $("#acc-mail").textContent=st.email;
-      $("#acc-photo").hidden=true;
+      $("#acc-name").textContent=st.name||"Sua conta"; $("#acc-mail").textContent=[st.email,st.provider?"entrou com "+PROV[st.provider]:""].filter(Boolean).join(" · ");
+      avatar(st);
       $("#acc-status").textContent=st.error?GBCloud.errorText(st.error):st.syncing?"Sincronizando...":"Favoritas sincronizadas entre seus aparelhos.";
+      $("#acc-verify").hidden=!(st.provider==="email"&&!st.verified);
+      mkt.checked=!!st.marketing;
     }
   };
   GBCloud.subscribe(render);
   const cached=GBCloud.cached();
-  if(cached){ accOut.hidden=true; accIn.hidden=false; $("#acc-name").textContent=cached.name||"Conta Google"; $("#acc-mail").textContent=cached.email; $("#acc-status").textContent="Conectando...";  }
-  $("#acc-login").addEventListener("click",async e=>{
-    const b=e.currentTarget; b.disabled=true; $("#acc-err").textContent="";
-    const r=await GBCloud.signIn(); b.disabled=false;
-    if(!r.ok) $("#acc-err").textContent=GBCloud.errorText(r.code);
+  if(cached){ accOut.hidden=true; accIn.hidden=false; $("#acc-name").textContent=cached.name||"Sua conta"; $("#acc-mail").textContent=cached.email; avatar(cached); $("#acc-status").textContent="Conectando..."; }
+  mkt.addEventListener("change",async()=>{
+    const want=mkt.checked, r=await GBCloud.setMarketing(want);
+    if(r.ok) G.toast(want?"Você vai receber nossas novidades":"Você não vai mais receber novidades por e-mail");
+    else { mkt.checked=!want; G.toast(GBCloud.errorText(r.code)); }
   });
-  $("#acc-logout").addEventListener("click",async()=>{ await GBCloud.signOut(); G.toast("Você saiu da conta"); });
+  $("#acc-resend").addEventListener("click",async()=>{ const r=await GBCloud.resendVerification(); G.toast(r.ok?"Enviamos de novo o link de confirmação":GBCloud.errorText(r.code)); });
+  $("#acc-logout").addEventListener("click",async()=>{ await GBCloud.signOut(); G.toast("Você saiu. Suas favoritas continuam salvas na sua conta."); });
+  $("#acc-delete").addEventListener("click",()=>GBAuth.openDelete());
   GBCloud.init(G);
 }
 })();

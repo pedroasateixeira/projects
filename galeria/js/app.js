@@ -47,13 +47,23 @@ function streak(){
 
 /* ============ favoritas ============ */
 let FAV=new Set(store.get("gb-favs",[]));
-function toggleFav(id){ if(FAV.has(id)) FAV.delete(id); else FAV.add(id); store.set("gb-favs",[...FAV]); renderFavs(); document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",FAV.has(id))); return FAV.has(id); }
+function toggleFav(id){ if(FAV.has(id)) FAV.delete(id); else FAV.add(id); store.set("gb-favs",[...FAV]); renderFavs(); document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{ b.setAttribute("aria-pressed",FAV.has(id)); const t=b.querySelector(".fav-t"); if(t) t.textContent=FAV.has(id)?"Obra guardada":"Guardar obra"; }); return FAV.has(id); }
 
 /* ============ imagens (Wikipédia / Wikimedia Commons) ============
    Tamanhos sempre nos degraus padrão do Wikimedia (500 e 960 px): tamanhos fora
    do padrão costumam ser recusados pelo servidor de miniaturas. */
 const IMG=store.get("gb-img-v2",{});
-let IMG_BLOCKED=false, IMG_OK=false;
+Object.keys(IMG).forEach(k=>{ if(!IMG[k]) delete IMG[k]; });   // versões antigas gravavam "sem imagem" para sempre
+let IMG_BLOCKED=false, IMG_OK=false, IMG_FAILS=0;
+const imgRetry=new Set();      // molduras que ficaram sem imagem por falta de rede
+/* Sem rede: mostra o estudo de cor e tenta de novo quando a conexão voltar.
+   Com rede e 3 falhas seguidas: o navegador está bloqueando outros sites. */
+function netFail(){
+  if(!navigator.onLine){ offlineNotice(true); return; }
+  if(++IMG_FAILS>=3){ IMG_BLOCKED=true; imagesUnavailable(); }
+}
+addEventListener("online",()=>{ IMG_FAILS=0; offlineNotice(false); const fs=[...imgRetry]; imgRetry.clear(); fs.forEach(f=>f()); });
+addEventListener("offline",()=>offlineNotice(true));
 const imgWaiters=new Map(); let firstJob=null;
 let active=0; const waiting=[];
 function slot(){ return new Promise(r=>{ if(active<4){ active++; r(); } else waiting.push(r); }); }
@@ -79,7 +89,8 @@ async function imageFor(w){
       if(w.wiki){
         let r;
         try{ r=await fetch(`https://${w.wl||"en"}.wikipedia.org/api/rest_v1/page/summary/`+encodeURIComponent(w.wiki.replace(/ /g,"_"))); }
-        catch(e){ IMG_BLOCKED=true; imagesUnavailable(); return null; }
+        catch(e){ netFail(); return undefined; }
+        IMG_FAILS=0;
         if(r.ok){ const j=await r.json(); if(j.thumbnail&&j.thumbnail.source) res={thumb:j.thumbnail.source,orig:j.originalimage&&j.originalimage.source,ow:j.originalimage&&j.originalimage.width}; }
       }
       if(!res){
@@ -88,13 +99,24 @@ async function imageFor(w){
           const r=await fetch(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrsearch=${q}&gsrlimit=1&prop=imageinfo&iiprop=url|size&iiurlwidth=960`);
           const j=await r.json(); const pg=j.query&&Object.values(j.query.pages)[0]; const ii=pg&&pg.imageinfo&&pg.imageinfo[0];
           if(ii&&ii.thumburl) res={thumb:ii.thumburl,orig:ii.url,ow:ii.width};
-        }catch(e){ if(!w.wiki){ IMG_BLOCKED=true; imagesUnavailable(); return null; } }
+        }catch(e){ if(!w.wiki){ netFail(); return undefined; } }
       }
     } finally { release(); }
-    IMG[w.id]=res; store.set("gb-img-v2",IMG); return res;
+    if(res){ IMG[w.id]=res; store.set("gb-img-v2",IMG); }    // "não achei" não fica gravado: tenta de novo outro dia
+    return res;
   })();
   if(!firstJob) firstJob=job.catch(()=>null);
-  imgWaiters.set(w.id,job); return job;
+  imgWaiters.set(w.id,job);
+  job.then(r=>{ if(r===undefined){ imgWaiters.delete(w.id); if(firstJob&&IMG_FAILS) firstJob=null; } });
+  return job.then(r=>r||null);
+}
+let offlineBox=null;
+function offlineNotice(on){
+  if(on&&!offlineBox){
+    offlineBox=document.createElement("div"); offlineBox.className="notice"; offlineBox.setAttribute("role","status");
+    offlineBox.innerHTML='<div><b>Você está sem internet.</b> As obras aparecem como <i>estudos de cor</i> feitos com a paleta de cada uma. As imagens voltam sozinhas quando a conexão voltar.</div>';
+    $("#today-reading").before(offlineBox); offlineBox.style.margin="22px 0 0";
+  } else if(!on&&offlineBox){ offlineBox.remove(); offlineBox=null; }
 }
 let unavailableShown=false;
 function imagesUnavailable(){
@@ -167,19 +189,32 @@ let lazyIO=null;
 function lazyImg(el,fn){ if(!lazyIO) lazyIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ lazyIO.unobserve(e.target); e.target._load(); } }),{rootMargin:"500px"}); el._load=fn; lazyIO.observe(el); }
 function altText(w){ return `${w.t}, de ${artistOf(w).name} (${w.y}). ${w.about.split(". ")[0].replace(/\.$/,"")}.`; }
 function wikiLink(w){ return "https://pt.wikipedia.org/w/index.php?search="+encodeURIComponent(`${w.o||w.t} ${artistOf(w).name}`); }
+/* Filtro opcional (Ajustes): obras com nudez artística aparecem desfocadas até a pessoa tocar. */
+const UNVEILED=new Set();
+const veilOn=()=>store.get("gb-veil",false);
+const veiled=w=>typeof SENSITIVE!=="undefined"&&SENSITIVE.has(w.id)&&veilOn()&&!UNVEILED.has(w.id);
+function applyVeil(f,w,hero){
+  f.classList.toggle("veil",veiled(w));
+  if(!f.querySelector(".veil-tag")) f.querySelector(".pic").insertAdjacentHTML("beforeend",hero
+    ?`<button class="veil-tag" type="button" data-unveil="${w.id}">Nudez artística · Toque para ver</button>`
+    :`<span class="veil-tag">Nudez artística</span>`);
+}
+function refreshVeils(){ document.querySelectorAll(".frame[data-id]").forEach(f=>{ const w=W[f.dataset.id]; if(w&&SENSITIVE.has(w.id)) applyVeil(f,w,f.dataset.size==="hero"); }); }
+store.on("gb-veil",refreshVeils);
 function makeFrame(w,{size="thumb",maxh}={}){
-  const f=document.createElement("figure"); f.className="frame "+frameKind(w); f.style.setProperty("--ar",w.ar); if(maxh) f.style.setProperty("--maxh",maxh);
-  f.innerHTML=`<div class="gild"><div class="mat"><div class="pic"><canvas aria-hidden="true"></canvas><img alt="${esc(altText(w))}" decoding="async"><div class="sheen"></div></div></div></div>`;
+  const f=document.createElement("figure"); f.className="frame "+frameKind(w); f.dataset.id=w.id; f.dataset.size=size; f.style.setProperty("--ar",w.ar); if(maxh) f.style.setProperty("--maxh",maxh);
+  f.innerHTML=`<div class="gild"><div class="mat"><div class="pic"><canvas aria-hidden="true"></canvas><img alt="${esc(altText(w))}" decoding="async" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"><div class="sheen"></div></div></div></div>`;
   const cv=f.querySelector("canvas"), base=size==="hero"?820:340;
   cv.width=Math.round(w.ar>=1?base:base*w.ar); cv.height=Math.round(w.ar>=1?base/w.ar:base);
   if(size==="hero") drawStudy(cv,w); else scheduleStudy(cv,w);
   const img=f.querySelector("img");
-  const load=()=>imageFor(w).then(res=>{ if(!res) return; let tried=0; const urls=urlFor(res,size==="hero"?960:500);
+  const load=()=>imageFor(w).then(res=>{ if(!res){ if(!IMG_BLOCKED&&(!navigator.onLine||IMG_FAILS)) imgRetry.add(load); return; } let tried=0; const urls=urlFor(res,size==="hero"?960:500);
     img.onload=()=>{ IMG_OK=true; img.classList.add("on"); if(img.naturalWidth) f.style.setProperty("--ar",(img.naturalWidth/img.naturalHeight).toFixed(3)); };
     img.onerror=()=>{ tried++; if(urls[tried]) img.src=urls[tried]; else { delete IMG[w.id]; } };
     if(urls[0]) img.src=urls[0]; });
   if(!w.rights){ if(size==="hero"||!("IntersectionObserver" in window)) load(); else lazyImg(f,load); }
   if(size==="hero"&&finePointer&&motionOK) addTilt(f);
+  if(typeof SENSITIVE!=="undefined"&&SENSITIVE.has(w.id)) applyVeil(f,w,size==="hero");
   return f;
 }
 function addTilt(f){
@@ -206,7 +241,7 @@ function placardHTML(w){
     <dl class="p-meta"><dt>Data</dt><dd>${esc(w.y)}</dd><dt>Técnica</dt><dd>${esc(w.tech)}</dd><dt>Onde está</dt><dd>${esc(w.mus)}, ${esc(w.city)}</dd></dl>
     <div class="p-tags"><button class="tag" data-room="${p.id}" style="--c:${p.wall}"><i></i>${esc(p.name)}</button><button class="tag" data-theme-go="${esc(w.th)}">${esc(w.th[0].toUpperCase()+w.th.slice(1))}</button><button class="tag" data-artist="${w.a}">Mais de ${esc(a.name.split(",")[0])}</button></div>
     <div class="p-actions">
-      <button class="btn seal" data-fav="${w.id}" aria-pressed="${FAV.has(w.id)}"><span class="wax">${ICON.seal}</span><span>Guardar</span></button>
+      <button class="btn seal" data-fav="${w.id}" aria-pressed="${FAV.has(w.id)}"><span class="wax">${ICON.seal}</span><span class="fav-t">${FAV.has(w.id)?"Obra guardada":"Guardar obra"}</span></button>
       <button class="btn" data-share="${w.id}">${ICON.share}Compartilhar</button>
       <button class="btn" data-story="${w.id}">${ICON.story}Publicar no story</button>
       <button class="btn" data-copy="${w.id}">${ICON.copy}Copiar ficha</button>
@@ -238,7 +273,7 @@ let heroFrame=null;
 function renderToday(){
   const w=todayWork; setWall($("#today-wall"),PER[w.p]);
   $("#today-date").textContent=fmtLong.format(now);
-  const s=streak(); $("#streak span").textContent=s>1?`${s} dias seguidos`:"Primeira visita de uma sequência";
+  const s=streak(); $("#streak span").textContent=s>1?`${s} dias seguidos`:"1º dia da sua sequência";
   heroFrame=stageInto($("#today-stage"),w);
   $("#today-reading").innerHTML=readingHTML(w);
 }
@@ -310,7 +345,7 @@ function renderRooms(){
 }
 function magnify(){
   const box=$("#rooms"); if(!motionOK) return; const c=box.getBoundingClientRect(); const mid=c.left+Math.min(c.width,900)*.32;
-  box.querySelectorAll(".room-card").forEach(el=>{ const r=el.getBoundingClientRect(); const d=Math.abs(r.left+r.width/2-mid)/Math.max(300,c.width*.6); const s=1.04-Math.min(d,1)*.12; el.style.setProperty("--s",s.toFixed(3)); el.style.setProperty("--o",(1-Math.min(d,1)*.35).toFixed(3)); });
+  box.querySelectorAll(".room-card").forEach(el=>{ const r=el.getBoundingClientRect(); const d=Math.abs(r.left+r.width/2-mid)/Math.max(300,c.width*.6); const s=1.04-Math.min(d,1)*.12; el.style.setProperty("--s",s.toFixed(3)); el.style.setProperty("--o",(1-Math.min(d,1)*.12).toFixed(3)); });
 }
 function renderRoom(scroll){
   const p=PER[ROOM]; const box=$("#room"); const ws=WORKS.filter(w=>w.p===p.id).sort((a,b)=>a.yr-b.yr);
@@ -322,7 +357,7 @@ function renderRoom(scroll){
   document.querySelectorAll("[data-room]").forEach(b=>{ if(b.getAttribute("aria-pressed")!=null) b.setAttribute("aria-pressed",b.dataset.room===ROOM); });
   observeReveal(box);
   if(scroll==="room") box.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
-  else if(scroll){ if(window.GBViews) GBViews.show("epocas",{scroll:false}); $("#salas").scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"}); }
+  else if(scroll){ if(typeof GBViews!=="undefined") GBViews.show("epocas",{scroll:false}); $("#salas").scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"}); }
   const band=$(`#ruler [data-room="${ROOM}"]`), rs=$("#ruler-scroll"); if(band) rs.scrollTo({left:band.offsetLeft-rs.clientWidth/2+band.offsetWidth/2,behavior:motionOK&&scroll?"smooth":"auto"});
   const card=$(`#rooms [data-room="${ROOM}"]`); if(card){ const bx=$("#rooms"); bx.scrollTo({left:card.offsetLeft-bx.offsetLeft-4,behavior:motionOK?"smooth":"auto"}); }
 }
@@ -388,7 +423,7 @@ function renderGrid(){
 function renderFavs(){
   const g=$("#favs"); g.innerHTML="";
   const ws=BY_YEAR.filter(w=>FAV.has(w.id));
-  if(!ws.length){ g.innerHTML=`<div class="empty" style="grid-column:1/-1"><b>Nenhuma obra guardada ainda</b>Toque em “Guardar” na plaqueta de uma obra e ela aparece aqui.</div>`; return; }
+  if(!ws.length){ g.innerHTML=`<div class="empty" style="grid-column:1/-1"><b>Nenhuma obra guardada ainda</b>Toque em “Guardar obra” na plaqueta de uma obra e ela aparece aqui.<a class="btn" href="#acervo" style="margin-top:16px">Explorar o acervo</a></div>`; return; }
   ws.forEach((w,i)=>g.append(cardFor(w,"favoritas",i)));
   observeReveal(g);
 }
@@ -418,7 +453,7 @@ function showViewer(){
   v.setAttribute("aria-label",w.t);
   if(v.hidden){ v.hidden=false; document.body.style.overflow="hidden"; requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add("on"))); }
   v.scrollTop=0; observeReveal(v,v);
-  try{ history.replaceState(null,"","#obra-"+w.id); }catch(e){}
+  if(GBNav.isOpen("viewer")) GBNav.replace("#obra-"+w.id); else GBNav.open("viewer",closeViewer,"#obra-"+w.id);
   v.querySelector('[data-v="close"]').focus({preventScroll:true});
 }
 function openArtist(aid){
@@ -429,13 +464,14 @@ function openArtist(aid){
     <div class="wrap" style="padding-block:40px 70px"><span class="label">${ws.length} ${ws.length>1?"obras":"obra"} no acervo</span><div class="grid" id="v-grid" style="margin-top:18px"></div></div>`;
   setWall($("#v-wall"),p); const g=$("#v-grid"); ws.forEach((w,i)=>g.append(cardFor(w,"artista:"+aid,i)));
   v.setAttribute("aria-label",a.name);
+  if(!GBNav.isOpen("viewer")) GBNav.open("viewer",closeViewer);
   if(v.hidden){ v.hidden=false; document.body.style.overflow="hidden"; requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add("on"))); }
   v.scrollTop=0; observeReveal(v,v); v.querySelector('[data-v="close"]').focus({preventScroll:true});
 }
-function closeViewer(){
+function closeViewer(opts){
   const v=$("#viewer"); if(v.hidden) return; v.classList.remove("on"); document.body.style.overflow="";
-  setTimeout(()=>{ v.hidden=true; v.innerHTML=""; },motionOK?320:0);
-  try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  setTimeout(()=>{ if(!v.classList.contains("on")){ v.hidden=true; v.innerHTML=""; } },motionOK?320:0);
+  if(!(opts&&opts.fromHistory)) GBNav.closed("viewer");
   if(V.last&&V.last.focus) V.last.focus({preventScroll:true});
 }
 
@@ -461,11 +497,12 @@ function dragScroll(el,onMove){
 /* ============ eventos globais ============ */
 document.addEventListener("click",e=>{
   const t=e.target;
+  const uv=t.closest("[data-unveil]"); if(uv){ UNVEILED.add(uv.dataset.unveil); refreshVeils(); return; }
   const open=t.closest("[data-open]"); if(open){ openViewer(open.dataset.open,open.dataset.list); return; }
   const room=t.closest("[data-room]"); if(room){ const inViewer=!!t.closest("#viewer"); ROOM=room.dataset.room; if(inViewer) closeViewer(); renderRoom(room.closest("#salas")&&!inViewer?"room":true); return; }
   const ar=t.closest("[data-artist]"); if(ar){ openArtist(ar.dataset.artist); return; }
-  const th=t.closest("[data-theme-go]"); if(th){ closeViewer(); THEME=th.dataset.themeGo; $("#fp").value=""; $("#q").value=""; document.querySelectorAll("#themes [data-th]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.th===THEME)); renderGrid(); if(window.GBViews) GBViews.show("acervo"); else $("#acervo").scrollIntoView({behavior:motionOK?"smooth":"auto"}); return; }
-  const fav=t.closest("[data-fav]"); if(fav){ const on=toggleFav(fav.dataset.fav); if(on&&motionOK){ fav.classList.remove("stamp"); void fav.offsetWidth; fav.classList.add("stamp"); } toast(on?"Guardada nas favoritas":"Removida das favoritas"); return; }
+  const th=t.closest("[data-theme-go]"); if(th){ closeViewer(); THEME=th.dataset.themeGo; $("#fp").value=""; $("#q").value=""; document.querySelectorAll("#themes [data-th]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.th===THEME)); renderGrid(); if(typeof GBViews!=="undefined") GBViews.show("acervo"); else $("#acervo").scrollIntoView({behavior:motionOK?"smooth":"auto"}); return; }
+  const fav=t.closest("[data-fav]"); if(fav){ const on=toggleFav(fav.dataset.fav); if(on&&motionOK){ fav.classList.remove("stamp"); void fav.offsetWidth; fav.classList.add("stamp"); } toast(on?"Obra guardada nas favoritas":"Obra removida das favoritas"); return; }
   const sh=t.closest("[data-share]"); if(sh){ const w=W[sh.dataset.share]; GBShare.share(w,artistOf(w)).then(r=>{ if(r==="copied") toast("Link copiado. É só colar na conversa."); else if(r==="fail") toast("Não foi possível compartilhar"); }); return; }
   const stb=t.closest("[data-story]"); if(stb){ const w=W[stb.dataset.story]; GBStory.open(w,storyDeps(w)); return; }
   const cp=t.closest("[data-copy]"); if(cp){ copyFicha(W[cp.dataset.copy]); return; }
@@ -491,7 +528,13 @@ let ticking=false; addEventListener("scroll",()=>{ if(ticking) return; ticking=t
 
 /* ============ início ============ */
 if(motionOK&&"IntersectionObserver" in window) document.documentElement.classList.add("motion");
-renderToday(); renderQuiz(); renderStrip(); renderRuler(); renderRooms(); renderRoom(false); renderArtists(); renderFilters(); renderGrid(); renderFavs();
+/* Hoje primeiro; as outras telas são montadas logo depois, sem atrasar a abertura do app. */
+renderToday(); renderQuiz(); renderStrip();
+let restDone=false;
+function renderRest(){ if(restDone) return; restDone=true; renderRuler(); renderRooms(); renderRoom(false); renderArtists(); renderFilters(); renderGrid(); renderFavs(); observeReveal(document); magnify(); }
+const firstHash=(location.hash||"").slice(1);
+if(firstHash&&firstHash!=="hoje"&&!firstHash.startsWith("obra-")) renderRest();
+else ("requestIdleCallback" in window?requestIdleCallback:setTimeout)(renderRest,{timeout:600});
 observeReveal(document);
 dragScroll($("#rooms"),magnify); dragScroll($("#ruler-scroll"));
 $("#rooms").addEventListener("scroll",()=>requestAnimationFrame(magnify),{passive:true});
@@ -500,7 +543,7 @@ const cur=$("#curtain");
 if(motionOK){ setTimeout(()=>cur.classList.add("open"),280); setTimeout(()=>{ cur.hidden=true; },1700); } else cur.hidden=true;
 onScroll();
 const h=(location.hash||"").slice(1);
-if(h.startsWith("obra-")&&W[h.slice(5)]) openViewer(h.slice(5),"acervo");
+if(h.startsWith("obra-")&&W[h.slice(5)]){ renderRest(); try{ history.replaceState(null,"","#hoje"); }catch(e){} openViewer(h.slice(5),"acervo"); }
 else if(PER[h]){ ROOM=h; renderRoom(true); }
 /* Dados que js/story.js usa para montar a imagem do story. */
 const storyDeps=w=>({artist:artistOf(w),W,toast,drawStudy,imageUrls:async x=>urlFor(await imageFor(x),960)});
@@ -508,5 +551,5 @@ GBStory.bind(()=>storyDeps(W[document.querySelector("#story").dataset.work]));
 
 /* Ponte para js/settings.js (backup das favoritas). */
 function setFavs(ids){ FAV=new Set(ids.filter(id=>W[id])); store.set("gb-favs",[...FAV]); renderFavs(); }
-window.GALERIA={WORKS,PERIODS,ARTISTS,todayWork,imageFor,workForDay,TODAY,W,drawStudy,favs:{list:()=>[...FAV],set:setFavs},toast};
+window.GALERIA={WORKS,PERIODS,ARTISTS,todayWork,imageFor,workForDay,TODAY,W,drawStudy,favs:{list:()=>[...FAV],set:setFavs},toast,ensure:renderRest};
 })();

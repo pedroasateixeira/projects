@@ -11,22 +11,10 @@ const account=()=>{ const st=GBCloud.state(); return (st.signedIn||st.known)?st:
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 
 /* ---------- Tela de entrada ---------- */
-const wel=$("#welcome"), welLogin=$("#wel-login"), welGuest=$("#wel-guest"), welErr=$("#wel-err");
-function showWelcome(){ welErr.textContent=""; wel.hidden=false; document.body.classList.add("lock"); welLogin.focus({preventScroll:true}); }
-function hideWelcome(mode){ GBStore.set(SEEN,mode); wel.hidden=true; document.body.classList.remove("lock"); }
-
-welLogin.addEventListener("click",async()=>{
-  welLogin.disabled=true; welErr.textContent="";
-  const r=await GBCloud.signIn(); welLogin.disabled=false;
-  if(r.ok) hideWelcome("user"); else welErr.textContent=GBCloud.errorText(r.code);
-});
+const wel=$("#welcome"), welGuest=$("#wel-guest"), welErr=$("#wel-err");
+function showWelcome(){ welErr.textContent=""; wel.hidden=false; document.body.classList.add("lock"); wel.querySelector(".wel-card").focus({preventScroll:true}); }
+function hideWelcome(mode){ GBStore.set(SEEN,mode); wel.hidden=true; document.documentElement.classList.remove("first-run"); if(!document.querySelector(".sheet:not([hidden])")) document.body.classList.remove("lock"); }
 welGuest.addEventListener("click",()=>hideWelcome("guest"));
-wel.addEventListener("keydown",e=>{                       // mantém o foco dentro da tela
-  if(e.key!=="Tab") return;
-  const f=[welLogin,welGuest].filter(b=>!b.disabled), i=f.indexOf(document.activeElement);
-  if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); }
-  else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); }
-});
 
 /* Aparece na primeira visita. Não aparece para quem já escolheu, já tem conta
    ou abriu um link compartilhado (que vai direto para a obra). */
@@ -43,21 +31,25 @@ function avatar(el,a){
 function render(){
   const a=account();
   avatar($("#pav"),a); avatar($("#pm-av"),a);
-  $("#pm-name").textContent=a.signedIn?(a.name||"Conta Google"):"Visitante";
-  $("#pm-sub").textContent=a.signedIn?a.email:"Entre para sincronizar suas favoritas.";
-  $("#pm-auth-t").textContent=a.signedIn?"Sair":"Entrar com Google";
+  $("#pm-name").textContent=a.signedIn?(a.name||"Sua conta"):"Visitante";
+  $("#pm-sub").textContent=a.signedIn?a.email:"Crie uma conta para não perder suas favoritas.";
+  $("#pm-auth-t").textContent=a.signedIn?"Sair da conta":"Entrar ou criar conta";
   const n=G.favs.list().length; $("#pm-count").textContent=n?String(n):"";
+  $("#fav-note").textContent=a.signedIn?"Guardadas na sua conta e em todos os seus aparelhos.":"Ficam guardadas neste aparelho.";
+  $("#fav-cta").hidden=!!a.signedIn||!n;
 }
 function openMenu(){
   render();
   const r=btn.getBoundingClientRect();
   menu.style.top=(r.bottom+8)+"px"; menu.style.right=Math.max(12,innerWidth-r.right)+"px";
   menu.hidden=false; back.hidden=false; btn.setAttribute("aria-expanded","true");
+  GBNav.open("menu",o=>closeMenu(false,o));
   menu.querySelector(".pm-item").focus({preventScroll:true});
 }
-function closeMenu(focusBtn){
+function closeMenu(focusBtn,o){
   if(menu.hidden) return;
   menu.hidden=true; back.hidden=true; btn.setAttribute("aria-expanded","false");
+  if(!(o&&o.fromHistory)) GBNav.closed("menu");
   if(focusBtn) btn.focus({preventScroll:true});
 }
 btn.addEventListener("click",()=>menu.hidden?openMenu():closeMenu(true));
@@ -77,8 +69,8 @@ menu.addEventListener("click",async e=>{
   const act=it.dataset.pm; closeMenu(false);
   if(act==="favs") goto("favoritas");
   else if(act==="settings") goto("ajustes");
-  else if(account().signedIn){ await GBCloud.signOut(); G.toast("Você saiu da conta"); }
-  else { const r=await GBCloud.signIn(); if(r.ok) GBStore.set(SEEN,"user"); else G.toast(GBCloud.errorText(r.code)); }
+  else if(account().signedIn){ await GBCloud.signOut(); G.toast("Você saiu. Suas favoritas continuam salvas na sua conta."); }
+  else GBNav.after(()=>GBAuth.open());
 });
 
 /* Mantém tudo em dia quando a conta ou as favoritas mudam. */
