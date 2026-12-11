@@ -28,7 +28,11 @@ galeria/
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v6` por `galeria-v5`) para ele funcionar offline.
+Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v7` por `galeria-v5`) para ele funcionar offline.
+
+## Visual
+
+Paleta e tipografia do Manual da marca v1.0: tema escuro único (Verde Museu), Cormorant Garamond nos títulos e Manrope na interface. A navegação é a barra inferior flutuante (`.tabbar`), com Hoje, Épocas, Artistas, Acervo e Favoritas. Ajustes e Conta ficam no menu do perfil.
 
 ## Funções
 
