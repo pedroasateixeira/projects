@@ -2,12 +2,15 @@
    a obra ocupa a parede, e a plaqueta ao lado funciona como etiqueta de museu. */
 /* Paleta do Manual da marca v1.0 (p. 8): Verde Museu, Bege Exposição, Vinho Galeria,
    Sálvia, Preto Quadro, Rosa Pigmento, Dourado Antigo. Tema único, escuro. */
+/* Paleta do Manual da marca v1.0, com o bege como cor principal:
+   Bege Exposição (fundo e texto claro sobre o verde), Verde Museu (texto e marca),
+   Vinho Galeria (botões e seleção), Sálvia (apoio), Dourado Antigo (detalhes). */
 :root{
-  color-scheme:dark;
-  --paper:#14251F; --paper-2:#1B2F28; --card:#1B2F28; --ink:#E9E0CF; --muted:#879487; --line:#2C4238;
-  --wine:#D38B9B; --vinho:#6E2438; --gold:#B89A5A; --ok:#7FBF92; --bad:#E48A7F;
+  color-scheme:light;
+  --paper:#E9E0CF; --paper-2:#DED3BE; --card:#F4EFE4; --ink:#14251F; --muted:#56635B; --line:#CDC1A9;
+  --wine:#6E2438; --vinho:#6E2438; --gold:#6F5524; --ok:#3D6B4A; --bad:#9C372D;
   --wall-l:#7d2e26; --wall-d:#3a1612; --wall-ink-l:#f3ece0; --wall-ink-d:#efe6d6;
-  --mat:#E9E0CF; --shadow:rgba(0,0,0,.6);
+  --mat:#E9E0CF; --shadow:rgba(20,37,31,.22);
   --f-disp:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
   --f-text:"Source Serif 4","Source Serif Pro",Georgia,serif;
   --f-label:"Manrope","Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
@@ -39,11 +42,11 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:600;line-height:1.08;text-wrap:ba
 .brand small{font:500 10px/1.4 var(--f-label);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 /* Barra inferior flutuante (manual, p. 14): cinco destinos, vidro só no controle. */
 body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:50;width:min(420px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:999px;background:rgba(27,47,40,.80);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(233,224,207,.18);box-shadow:0 14px 40px -12px rgba(0,0,0,.6)}
-.tabbar a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;min-height:56px;border-radius:999px;text-decoration:none;color:var(--ink);opacity:.72;font:600 10.5px/1 var(--f-label);letter-spacing:.02em;text-align:center;transition:background .25s var(--ease),opacity .25s var(--ease)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:50;width:min(420px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:999px;background:rgba(244,239,228,.86);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(20,37,31,.12);box-shadow:0 14px 40px -12px rgba(20,37,31,.35)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;min-height:56px;border-radius:999px;text-decoration:none;color:var(--ink);opacity:.74;font:600 10.5px/1 var(--f-label);letter-spacing:.02em;text-align:center;transition:background .25s var(--ease),opacity .25s var(--ease)}
 .tabbar a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a:hover{opacity:1}
-.tabbar a[aria-current="true"]{background:var(--vinho);color:#fff;opacity:1}
+.tabbar a[aria-current="true"]{background:var(--vinho);color:#F4EFE4;opacity:1}
 .tabbar a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){ .tabbar a{transition:none} }
 .brand{display:flex;align-items:center;text-decoration:none}
@@ -326,8 +329,8 @@ body.lock{overflow:hidden}
 .wel-card h1 em{font-style:italic;color:var(--wine)}
 .wel-card p{margin:0;color:var(--muted)}
 /* Botão do Google em versão escura (diretriz de marca do Google para fundo escuro) */
-.gbtn{width:100%;justify-content:center;min-height:52px;font-size:14px;background:#131314;color:#E3E3E3;border:1px solid #8E918F}
-.gbtn:hover{background:#1f1f20;border-color:#c4c7c5}
+.gbtn{width:100%;justify-content:center;min-height:52px;font-size:14px;background:var(--ink);color:#F4EFE4;border:1px solid var(--ink)}
+.gbtn:hover{background:#22382F;border-color:#22382F}
 .gbtn svg{width:20px;height:20px}
 .gbtn:disabled{opacity:.6}
 .wel-skip{background:none;border:0;padding:12px;font:500 13px/1 var(--f-label);letter-spacing:.08em;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
@@ -342,3 +345,15 @@ body.lock{overflow:hidden}
 .story-prev img{width:auto;max-width:100%;max-height:min(58dvh,560px);aspect-ratio:9/16;border-radius:12px;box-shadow:0 12px 36px -12px var(--shadow)}
 .btn.gold{background:var(--wine);color:#fff;border-color:var(--wine)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- Artistas: busca e retratos ---------- */
+.artist-search{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);margin:0 0 22px;max-width:520px}
+.artist-search svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.artist-search input{flex:1;min-width:0;border:0;background:none;font:500 15px/1 var(--f-label);color:var(--ink);padding:14px 0;outline:none}
+.artist-search input::placeholder{color:var(--muted)}
+.artist-search:focus-within{border-color:var(--ink)}
+.artist-empty{grid-column:1/-1;color:var(--muted);margin:8px 0 0}
+.artist .sw{width:56px;height:68px;display:grid;place-items:center;background-size:cover;background-position:center;font:italic 600 22px/1 var(--f-disp);color:var(--ink);border-radius:4px;overflow:hidden}
+.artist .sw.has-photo{color:transparent}
+.artist .sw .ini{opacity:.8}
+.artist-credit{font-size:12px;color:var(--muted);margin-top:14px}
