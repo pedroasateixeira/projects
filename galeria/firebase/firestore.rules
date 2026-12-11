@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// Regras do banco de dados (Cloud Firestore) da Galeria de Bolso.
+// Princípio: cada pessoa só lê e grava os próprios documentos, e só com os campos
+// e tipos esperados. Tudo o que não está liberado aqui é recusado.
+// Publicar: Firebase → Firestore Database → Regras → colar este arquivo → Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function data() { return request.resource.data; }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function optStr(v, max) { return v == null || str(v, max); }
+
+    // Favoritas: users/{uid} = { favs: [ids], updatedAt }
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && data().keys().hasOnly(['favs', 'updatedAt'])
+        && data().favs is list && data().favs.size() <= 500
+        && data().updatedAt == request.time;
+    }
+
+    // Cadastro (lead) com o registro do consentimento de marketing.
+    // A leitura em massa para o marketing é feita só pelo painel ou por funções no servidor.
+    match /leads/{uid} {
+      function validLead() {
+        return data().keys().hasOnly(['email', 'name', 'provider', 'emailVerified', 'locale', 'platform',
+                                       'lastLoginAt', 'createdAt', 'termsVersion', 'source',
+                                       'marketingOptIn', 'marketingAsked', 'marketingOptInAt',
+                                       'marketingTextVersion', 'marketingUpdatedAt'])
+          && data().email == request.auth.token.get('email', '')
+          && str(data().name, 100)
+          && data().provider in ['google', 'apple', 'email']
+          && data().emailVerified is bool
+          && str(data().locale, 20)
+          && data().platform in ['app', 'web']
+          && str(data().termsVersion, 20)
+          && str(data().source, 40)
+          && data().marketingOptIn is bool
+          && data().marketingAsked is bool
+          && optStr(data().marketingTextVersion, 20)
+          // quem aceita recebe a data do servidor; quem recusa fica sem data
+          && (data().marketingOptIn == false || data().marketingOptInAt == request.time
+              || (resource != null && resource.data.marketingOptIn == true && data().marketingOptInAt == resource.data.marketingOptInAt));
+      }
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && validLead()
+        && data().createdAt == request.time
+        && data().lastLoginAt == request.time;
+      allow update: if isOwner(uid) && validLead()
+        && data().createdAt == resource.data.createdAt
+        && data().termsVersion == resource.data.termsVersion
+        && data().source == resource.data.source;
+    }
+
+    // Qualquer outro caminho: fechado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

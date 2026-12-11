@@ -1,0 +1,65 @@
+# Imagens próprias da Galeria de Bolso.
+# Busca no Wikimedia Commons as imagens das obras novas (só domínio público e licenças livres),
+# gera WebP e prévias de link, atualiza os créditos e as páginas de compartilhamento
+# e grava tudo de volta no mesmo branch.
+# Roda sozinho quando o acervo (galeria/js/data.js) muda, ou à mão na aba Actions.
+name: Galeria · imagens
+
+on:
+  push:
+    paths: ["galeria/js/data.js", "tools/galeria/scripts/**", "tools/galeria/site.json", ".github/workflows/galeria-imagens.yml"]
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Refazer todas as imagens (não só as novas)"
+        type: boolean
+        default: false
+      so:
+        description: "Só estas obras (ids separados por vírgula)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: galeria-imagens-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  imagens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: tools/galeria
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/galeria/package-lock.json
+      - run: npm ci
+      - name: Buscar e converter imagens
+        env:
+          WIKI_UA: ${{ vars.WIKI_UA }}
+          FORCAR: ${{ inputs.forcar && '--forcar' || '' }}
+          SO: ${{ inputs.so && format('--so={0}', inputs.so) || '' }}
+        # o Wikimedia libera poucos downloads por minuto: o script para sozinho antes do limite do job
+        run: node scripts/imagens.mjs --minutos=70 $FORCAR $SO
+      - name: Atualizar páginas de compartilhamento
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/paginas.mjs
+      - name: Gravar no branch
+        working-directory: .
+        run: |
+          git add -A galeria/img/obras galeria/js/imagens.js galeria/o galeria/sitemap.xml galeria/robots.txt galeria/index.html galeria/js/story.js tools/galeria/dados
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Galeria: imagens próprias e páginas de compartilhamento (automático)"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep $((i*5)); done
+          exit 1

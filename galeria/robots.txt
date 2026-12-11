@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pedroasateixeira.github.io/projects/galeria/sitemap.xml

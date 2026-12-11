@@ -1,0 +1,100 @@
+# Testes e publicação da Galeria de Bolso no Firebase Hosting.
+#  - pull request: roda os testes e publica uma prévia (link temporário, 7 dias) comentada no PR
+#  - main: roda os testes e publica o site, as regras do banco e (se ligadas) as funções do servidor
+# Sem o segredo FIREBASE_SERVICE_ACCOUNT, só os testes rodam. Ver galeria/firebase/LEIA-ME.md.
+name: Galeria · testes e publicação
+
+on:
+  push:
+    branches: [main]
+    paths: ["galeria/**", "tools/galeria/**", "firebase.json", ".firebaserc", ".github/workflows/galeria-*.yml"]
+  pull_request:
+    paths: ["galeria/**", "tools/galeria/**", "firebase.json", ".firebaserc", ".github/workflows/galeria-*.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+concurrency:
+  group: galeria-publicar-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PROJETO: galeria-de-bolso
+  FIREBASE_TOOLS: firebase-tools@15
+
+jobs:
+  testes:
+    uses: ./.github/workflows/galeria-testes.yml
+
+  publicar:
+    needs: testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TEM_CHAVE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+      FUNCOES: ${{ vars.GALERIA_FUNCOES == 'true' }}
+      PRINCIPAL: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    steps:
+      - name: Publicação configurada?
+        if: env.TEM_CHAVE != 'true'
+        run: echo "::notice::Testes ok. Publicação no Firebase desligada até criar o segredo FIREBASE_SERVICE_ACCOUNT (galeria/firebase/LEIA-ME.md)."
+
+      - uses: actions/checkout@v4
+        if: env.TEM_CHAVE == 'true'
+      - uses: actions/setup-node@v4
+        if: env.TEM_CHAVE == 'true'
+        with:
+          node-version: 22
+
+      - name: Endereço do site nas páginas de compartilhamento
+        if: env.TEM_CHAVE == 'true' && vars.SITE_URL != ''
+        run: node tools/galeria/scripts/paginas.mjs --base="${{ vars.SITE_URL }}"
+
+      - name: Sem funções no servidor, o site publica sem as rotas /api
+        if: env.TEM_CHAVE == 'true' && env.FUNCOES != 'true'
+        run: jq 'del(.hosting.rewrites)' firebase.json > firebase.tmp && mv firebase.tmp firebase.json
+
+      - name: Credenciais do Google Cloud
+        if: env.TEM_CHAVE == 'true' && env.PRINCIPAL == 'true'
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Chave do Brevo (lista de e-mails)
+        if: env.TEM_CHAVE == 'true' && env.PRINCIPAL == 'true' && env.FUNCOES == 'true'
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LISTA: ${{ vars.BREVO_LISTA }}
+        run: |
+          if [ -z "$BREVO_API_KEY" ] || [ -z "$BREVO_LISTA" ]; then echo "Brevo ainda não configurado: cadastros não vão para a lista."; exit 0; fi
+          ATUAL=$(npx -y $FIREBASE_TOOLS functions:secrets:access BREVO_API_KEY --project $PROJETO 2>/dev/null || true)
+          if [ "$ATUAL" != "$BREVO_API_KEY" ]; then
+            printf '%s' "$BREVO_API_KEY" | npx -y $FIREBASE_TOOLS functions:secrets:set BREVO_API_KEY --data-file=- --project $PROJETO --non-interactive --force
+          fi
+          sed -i "s/^BREVO_ATIVO=.*/BREVO_ATIVO=true/; s/^BREVO_LISTA=.*/BREVO_LISTA=$BREVO_LISTA/" tools/galeria/functions/.env
+
+      - name: Regras do banco e funções do servidor
+        if: env.TEM_CHAVE == 'true' && env.PRINCIPAL == 'true'
+        run: |
+          ALVOS="firestore:rules"
+          if [ "$FUNCOES" = "true" ]; then (cd tools/galeria/functions && npm ci --omit=dev); ALVOS="$ALVOS,functions:galeria"; fi
+          npx -y $FIREBASE_TOOLS deploy --only "$ALVOS" --project $PROJETO --non-interactive --force
+
+      - name: Site (prévia no pull request ou publicação no main)
+        if: env.TEM_CHAVE == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: galeria-de-bolso
+          channelId: ${{ env.PRINCIPAL == 'true' && 'live' || '' }}
+          expires: 7d
+
+      - name: Apagar credenciais
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"

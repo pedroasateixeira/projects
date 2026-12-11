@@ -6,72 +6,95 @@ App instalável (PWA) com uma obra de arte por dia. Páginas estáticas, sem bui
 
 ```
 galeria/
-├── index.html              só a estrutura da página
-├── css/style.css           todo o visual
+├── index.html              estrutura da página (metadados, telas, folhas de conta)
+├── privacidade.html        Política de Privacidade (LGPD) — rascunho para revisão jurídica
+├── termos.html             Termos de Uso — rascunho para revisão jurídica
+├── o/<id>.html             página de cada obra para compartilhar (prévia no WhatsApp/redes); gerada
+├── sitemap.xml, robots.txt gerados junto com as páginas das obras
+├── css/
+│   ├── fonts.css           fontes do manual servidas pelo próprio app (fonts/)
+│   ├── style.css           todo o visual do app
+│   └── doc.css             páginas de texto (privacidade e termos)
+├── fonts/                  Cormorant Garamond e Manrope (woff2) + licenças SIL OFL
 ├── js/
-│   ├── data.js             acervo: PERIODS, ARTISTS, WORKS (para incluir uma obra, edite aqui)
+│   ├── boot.js             roda antes de a página aparecer: tela inicial e boas-vindas (sem saltos)
+│   ├── erros.js            envia erros inesperados ao servidor (sem dados pessoais), se ligado
+│   ├── data.js             acervo: PERIODS, ARTISTS, WORKS e SENSITIVE (obras com nudez artística)
+│   ├── imagens.js          imagens próprias das obras com créditos e licenças (gerado)
+│   ├── abrir.js            páginas o/<id>.html: levam direto à obra no app
 │   ├── daily.js            obra do dia + texto do aviso (usado também pelo sw.js)
-│   ├── storage.js          leitura e gravação no aparelho (favoritas, visitas...)
-│   ├── firebase-config.js  configuração pública do projeto Firebase
-│   ├── cloud.js            login Google e sincronização das favoritas
+│   ├── storage.js          leitura e gravação no aparelho
 │   ├── share.js            compartilhar uma obra
 │   ├── story.js            imagem do story (1080×1920) com a obra, explicação e marca
-│   ├── pwa.js              registra o service worker
-│   ├── notify.js           lembrete diário
-│   ├── views.js            navegação por telas (cada aba é uma tela inteira, não uma página longa)
-│   ├── profile.js          tela de entrada (login) e menu do perfil no topo
-│   ├── app.js              a galeria em si: telas, visualizador, quiz, favoritas
-│   └── settings.js         seção Ajustes: lembrete e backup das favoritas
-├── img/logo.png            logotipo oficial (branco, fundo transparente), extraído do manual da marca
-├── sw.js                   modo offline e aviso diário em segundo plano
-├── manifest.webmanifest    nome, cores e ícones do app
-└── icon-*.png, apple-touch-icon.png
+│   ├── firebase-config.js  configuração pública do Firebase, formas de entrar (GB_AUTH) e servidor (GB_SERVER)
+│   ├── pwa.js              service worker, aviso de versão nova e origem da visita (?origem=)
+│   ├── nav.js              histórico: o botão voltar fecha o que está aberto e depois volta a Hoje
+│   ├── notify.js           lembrete diário (pelo servidor, ou pelo próprio aparelho)
+│   ├── cloud.js            conta (Google, Apple, e-mail), favoritas na nuvem, cadastro (lead), exclusão
+│   ├── app.js              a galeria: telas, visualizador, quiz, favoritas, imagens, filtro de nudez
+│   ├── settings.js         Ajustes: lembrete, conteúdo, backup e conta
+│   ├── views.js            navegação por telas (cada aba é uma tela inteira)
+│   ├── auth.js             telas de conta: entrar, criar conta, novidades por e-mail, excluir conta
+│   └── profile.js          boas-vindas e menu do perfil
+├── firebase/
+│   ├── firestore.rules     regras do banco (cada pessoa só acessa os próprios dados, com validação)
+│   └── LEIA-ME.md          o que configurar no Firebase, passo a passo
+├── img/                    logotipos, imagem de compartilhamento (og.png)
+│   └── obras/              imagens próprias das obras (WebP 480 e 1200, prévias og/), geradas
+├── sw.js                   modo offline, cache de imagens com limite e aviso diário
+└── manifest.webmanifest    nome, cores, ícones e atalhos do app
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v9` por `galeria-v5`) para ele funcionar offline.
+Ao criar um arquivo novo, inclua-o na lista `SHELL` do `sw.js` e troque o número da versão (`galeria-v13`).
+
+Fora desta pasta:
+
+```
+firebase.json, .firebaserc      hospedagem (cabeçalhos de segurança, rotas /api), regras e funções
+tools/galeria/
+├── tests/                      testes de ponta a ponta (Playwright) com Firebase e Wikipédia simulados
+├── scripts/imagens.mjs         imagens próprias a partir do Wikimedia Commons (só licenças livres)
+├── scripts/paginas.mjs         páginas o/<id>.html, sitemap e endereço do site (site.json)
+├── functions/                  funções do servidor: aviso diário, cadastros no Brevo, limpeza, erros
+└── dados/imagens.json          créditos e licenças de cada imagem (gerado)
+.github/workflows/
+├── galeria-publicar.yml        testes + publicação no Firebase Hosting (prévia em cada PR)
+├── galeria-testes.yml          testes (chamado pelo de cima, ou à mão)
+└── galeria-imagens.yml         busca e converte imagens novas quando o acervo muda
+```
+
+Rodar os testes: `cd tools/galeria && npm ci && npm test` (e `npm run test:unidade`).
+Depois de mudar o acervo: `npm run paginas` (o workflow de imagens faz isso sozinho).
 
 ## Visual
 
-Paleta e tipografia do Manual da marca v1.0: o bege (Bege Exposição) é a cor principal do app; o verde aparece no texto e na marca. Cormorant Garamond nos títulos e Manrope na interface. A navegação é a barra inferior flutuante (`.tabbar`), com Hoje, Épocas, Artistas, Acervo e Favoritas. Cada aba mostra uma tela inteira (`js/views.js`), sem rolar a página inteira para encontrar outra seção. Ajustes e Conta ficam no menu do perfil.
+Manual da marca v1.0: bege (Bege Exposição) como cor principal; verde no texto e na marca; vinho nos botões
+principais. Cormorant Garamond nos títulos e Manrope na interface e nos textos. Logotipo com 120 px de largura
+(mínimo do manual). Barra inferior flutuante com rótulos de 12 px. Contraste WCAG AA em todas as telas (axe).
 
 ## Funções
 
-- **Publicar no story:** botão na plaqueta da obra. Monta uma imagem 1080 × 1920: a obra em tela cheia, com um cartão de vidro (explicação e uma curiosidade, "Você sabia?") e o logotipo oficial. Mostra a prévia e abre o compartilhar do celular com a imagem pronta; sem suporte, salva o arquivo. Mantém ~270 px livres no topo e na base por causa da interface do Instagram. Se a imagem da obra não carregar, usa o estudo de cores.
-- **Artistas:** busca por nome, nacionalidade ou período, e retrato do artista pela Wikipédia (carregado ao aparecer na tela). Sem retrato, aparece a inicial.
-- **Favoritas:** botão "Guardar" na plaqueta de cada obra. Ficam no aparelho.
-- **Compartilhar:** abre a folha de compartilhar do celular; o link abre direto na obra.
-- **Lembrete diário:** seção Ajustes. Funciona sem servidor, mas só com o app instalado no Chrome do Android, e o Chrome decide o minuto exato. Quem já abriu o app naquele dia não recebe o aviso. Não funciona no iPhone sem servidor.
-- **Backup das favoritas:** salva e importa um arquivo `.json`.
+- **Telas por aba** e **botão voltar** de app: fecha obra, story, menu ou login; depois volta para Hoje; só então sai.
+- **Conta:** Apple, Google ou e-mail e senha (com confirmação de e-mail e "esqueci minha senha"). Opcional.
+- **Cadastro para marketing (lead):** `leads/{uid}` com nome, e-mail, forma de entrar, origem e o consentimento de
+  marketing (aceite, data e versão do texto). O convite aparece uma vez depois do login, desmarcado por padrão,
+  e pode ser mudado em Ajustes. Use só quem tem `marketingOptIn = true`.
+- **Excluir conta** (LGPD e exigência das lojas): Ajustes → Conta. Apaga cadastro, favoritas na nuvem e o login.
+- **Sair da conta:** limpa as favoritas do aparelho; elas continuam na conta.
+- **Ocultar nudez artística:** Ajustes. 30 obras marcadas pela curadoria aparecem desfocadas até a pessoa tocar.
+- **Sem internet:** aviso claro, estudos de cor no lugar das imagens, e as imagens voltam sozinhas.
+- **Publicar no story**, **compartilhar**, **lembrete diário**, **backup das favoritas**, **busca de artistas**.
 
-## Tela de entrada e menu do perfil
+## Firebase
 
-- Na primeira visita aparece a tela de entrada: **Entrar com Google** ou **Continuar sem entrar**. Não aparece para quem já escolheu, já tem conta ou abriu um link de obra compartilhado. Ao sair da conta, ela volta.
-- O ícone de perfil no topo abre o menu: Obras favoritas, Configurações e Entrar/Sair.
-- A tela de entrada é uma conveniência, não uma trava: o conteúdo da galeria é público e está no próprio site.
+Passo a passo em `firebase/LEIA-ME.md`: regras, login com e-mail, chave restrita, publicação
+automática no Firebase Hosting, plano Blaze com alerta de custo, funções do servidor, aviso diário,
+Brevo, App Check, erros e login com a Apple.
 
-## Conta e sincronização (Firebase)
+## Curadoria
 
-Login com Google e favoritas sincronizadas entre aparelhos. É opcional: sem login o app funciona igual, só neste aparelho.
-
-- `js/firebase-config.js`: configuração do projeto `galeria-de-bolso`. É pública por natureza; quem protege os dados são as regras do Firestore.
-- `js/cloud.js`: login e sincronização. O Firebase só é baixado quando a pessoa entra (ou já estava logada).
-- Na nuvem fica só `users/{uid}` com `favs` (ids das obras) e `updatedAt`.
-- No primeiro login, as favoritas do aparelho e as da conta são somadas.
-
-Regras do Firestore (Firebase Console → Firestore → Regras):
-
-```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
-    }
-  }
-}
-```
-
-Também é preciso, no Firebase: Authentication com o provedor Google ativo e `pedroasateixeira.github.io` em Domínios autorizados.
-
-Próximo passo possível: aviso diário garantido (push) com o Firebase Cloud Messaging.
+Relatório da revisão de conteúdo em `design/revisao/curadoria.md` (na raiz do repositório). As correções de
+alta confiança já estão em `js/data.js`. Ficaram de fora, por decisão: a troca do id `ancião-dos-dias`
+(quebraria favoritas e links já compartilhados) e a liberação da imagem de "As Duas Fridas" (domínio público
+no Brasil desde 2025, mas protegida no México até 2054; o app é distribuído fora do Brasil).

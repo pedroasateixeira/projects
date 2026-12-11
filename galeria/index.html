@@ -1,28 +1,46 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Galeria de Bolso · Uma obra de arte por dia</title>
+<meta name="description" content="Uma obra de arte por dia, com a história por trás dela, um jogo de três perguntas, a linha do tempo da pintura e um acervo para explorar.">
+<link rel="canonical" href="https://pedroasateixeira.github.io/projects/galeria/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Galeria de Bolso">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Galeria de Bolso · Uma obra de arte por dia">
+<meta property="og:description" content="Uma obra por dia, com a história por trás dela. Guarde as favoritas, jogue o quiz do dia e passeie por sete séculos de pintura.">
+<meta property="og:url" content="https://pedroasateixeira.github.io/projects/galeria/">
+<meta property="og:image" content="https://pedroasateixeira.github.io/projects/galeria/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Galeria de Bolso: uma obra de arte por dia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#E9E0CF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Galeria">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-</head><body><title>Galeria de Bolso</title>
-<meta name="description" content="Uma obra de arte por dia, uma linha do tempo da pintura e um acervo para explorar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/boot.js"></script>
+</head><body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#hoje"><img src="img/logo-verde.png" alt="Galeria de Bolso" width="49" height="44"></a>
+    <a class="brand" href="#hoje" aria-label="Galeria de Bolso: ir para Hoje"><img src="img/logo-verde.png" alt="Galeria de Bolso" width="120" height="106"></a>
     <button class="pbtn" id="profile-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="pmenu" aria-label="Perfil e menu"><span class="pav" id="pav"></span></button>
   </div>
 </header>
 
 <main>
-  <section id="hoje" aria-labelledby="today-title">
+  <section data-screen="hoje" id="hoje" aria-labelledby="today-title">
     <div class="wall" id="today-wall">
       <div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap hero">
@@ -39,7 +57,7 @@
     </div>
   </section>
 
-  <section class="block" id="quiz-sec" aria-labelledby="quiz-title">
+  <section data-screen="hoje" class="block" id="quiz-sec" aria-labelledby="quiz-title">
     <div class="wrap">
       <div class="sec-head rv">
         <div><span class="label">Três perguntas</span><h2 id="quiz-title">O jogo <em>do dia</em></h2><p>Teste o olhar. As perguntas mudam a cada dia.</p></div>
@@ -48,7 +66,7 @@
     </div>
   </section>
 
-  <section class="block" id="arquivo" aria-labelledby="arch-title">
+  <section data-screen="hoje" class="block" id="arquivo" aria-labelledby="arch-title">
     <div class="wrap">
       <div class="sec-head rv">
         <div><span class="label">Arquivo</span><h2 id="arch-title">Dias <em>anteriores</em></h2><p>As obras da última semana. Perdeu alguma? Ela continua aqui.</p></div>
@@ -58,7 +76,7 @@
     </div>
   </section>
 
-  <section class="block" id="salas" aria-labelledby="tl-title">
+  <section data-screen="epocas" class="block" id="salas" aria-labelledby="tl-title">
     <div class="wrap">
       <div class="sec-head rv">
         <div><span class="label">Linha do tempo</span><h2 id="tl-title">Sete séculos, <em>onze salas</em></h2><p>Cada ponto na régua é uma obra. Arraste para percorrer os períodos e toque em um para entrar na sala.</p></div>
@@ -69,7 +87,7 @@
     </div>
   </section>
 
-  <section class="block" id="artistas" aria-labelledby="art-title">
+  <section data-screen="artistas" class="block" id="artistas" aria-labelledby="art-title">
     <div class="wrap">
       <div class="sec-head rv">
         <div><span class="label">Quem pintou</span><h2 id="art-title">Os <em>artistas</em></h2><p>Em ordem cronológica. Toque em um nome para ver a biografia e as obras.</p></div>
@@ -80,7 +98,7 @@
     </div>
   </section>
 
-  <section class="block" id="acervo" aria-labelledby="col-title">
+  <section data-screen="acervo" class="block" id="acervo" aria-labelledby="col-title">
     <div class="wrap">
       <div class="sec-head rv">
         <div><span class="label">Acervo completo</span><h2 id="col-title">Todas as <em>obras</em></h2></div>
@@ -95,18 +113,19 @@
     </div>
   </section>
 
-  <section class="block" id="favoritas" aria-labelledby="fav-title">
+  <section data-screen="favoritas" class="block" id="favoritas" aria-labelledby="fav-title">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="label">Sua coleção</span><h2 id="fav-title">Obras <em>favoritas</em></h2><p>Ficam guardadas neste navegador.</p></div>
+        <div><span class="label">Sua coleção</span><h2 id="fav-title">Obras <em>favoritas</em></h2><p id="fav-note">Ficam guardadas neste aparelho.</p></div>
       </div>
+      <div class="fav-cta" id="fav-cta" hidden><p>Crie uma conta grátis para não perder suas favoritas e vê-las em todos os seus aparelhos.</p><button class="btn gold" type="button" data-auth-open>Entrar ou criar conta</button></div>
       <div class="grid" id="favs"></div>
     </div>
   </section>
-  <section class="block" id="ajustes" aria-labelledby="set-title">
+  <section data-screen="ajustes" class="block" id="ajustes" aria-labelledby="set-title">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="label">Ajustes</span><h2 id="set-title">Seu <em>cantinho</em></h2><p>Os ajustes ficam neste aparelho. As favoritas também ficam na sua conta, se você entrar.</p></div>
+        <div><span class="label">Ajustes</span><h2 id="set-title">Seu <em>cantinho</em></h2><p>Lembrete, conta, privacidade e backup.</p></div>
       </div>
       <div class="set-grid">
         <div class="set-card">
@@ -115,6 +134,10 @@
           </div>
           <p id="rem-note" class="set-note" aria-live="polite">Receba um aviso por dia com a obra do dia.</p>
           <div class="set-row"><label for="rem-hour">Horário do aviso</label><select id="rem-hour"></select></div>
+        </div>
+        <div class="set-card">
+          <div class="set-row set-line"><label for="veil-on">Ocultar nudez artística<small>Obras com nudez aparecem desfocadas até você tocar nelas. Útil para usar com crianças ou no trabalho.</small></label>
+            <label class="switch"><input type="checkbox" id="veil-on"><span class="sr">Ocultar nudez artística</span><i aria-hidden="true"></i></label></div>
         </div>
         <div class="set-card">
           <b>Backup das favoritas</b>
@@ -127,16 +150,24 @@
         <div class="set-card">
           <b>Conta</b>
           <div id="acc-out">
-            <p class="set-note">Entre com o Google para ter suas favoritas em todos os seus aparelhos. É opcional.</p>
-            <div class="set-row" style="margin-top:12px"><button class="btn" id="acc-login" type="button">Entrar com Google</button></div>
-            <p class="set-note set-err" id="acc-err" role="alert"></p>
+            <p class="set-note">Com uma conta grátis, suas favoritas ficam salvas e aparecem em todos os seus aparelhos.</p>
+            <div class="set-row" style="margin-top:12px"><button class="btn gold" id="acc-login" type="button" data-auth-open>Entrar ou criar conta</button></div>
           </div>
           <div id="acc-in" hidden>
-            <div class="acc-who"><img id="acc-photo" alt="" width="44" height="44" referrerpolicy="no-referrer" hidden><div><b id="acc-name"></b><p class="set-note" id="acc-mail"></p></div></div>
+            <div class="acc-who"><span class="pav big" id="acc-av" aria-hidden="true"></span><div><b id="acc-name"></b><p class="set-note" id="acc-mail"></p></div></div>
             <p class="set-note" id="acc-status" aria-live="polite"></p>
-            <div class="set-row" style="margin-top:12px"><button class="btn" id="acc-logout" type="button">Sair</button></div>
+            <p class="set-note set-warn" id="acc-verify" hidden>Confirme seu e-mail pelo link que enviamos. <button class="linkbtn" id="acc-resend" type="button">Reenviar e-mail</button></p>
+            <div class="set-row set-line"><label for="acc-mkt">Novidades por e-mail<small>Uma carta por mês com exposições e curiosidades. Cancele quando quiser.</small></label>
+              <label class="switch"><input type="checkbox" id="acc-mkt"><span class="sr">Receber novidades por e-mail</span><i aria-hidden="true"></i></label></div>
+            <div class="set-row" style="margin-top:14px"><button class="btn" id="acc-logout" type="button">Sair da conta</button><button class="linkbtn danger" id="acc-delete" type="button">Excluir conta</button></div>
           </div>
         </div>
+        <div class="set-card">
+          <b>Privacidade</b>
+          <p class="set-note">Como cuidamos dos seus dados e as regras de uso do app.</p>
+          <div class="set-links"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="privacidade.html#direitos">Seus direitos (LGPD)</a></div>
+        </div>
+        <p class="app-ver">Galeria de Bolso · versão <span id="app-ver">1.1.0</span></p>
       </div>
     </div>
   </section>
@@ -144,8 +175,8 @@
 
 <footer>
   <div class="wrap">
-    <div><b>Sobre os textos</b><p>Os textos foram escritos para este site a partir de informações públicas de museus e enciclopédias. Datas e locais seguem as referências mais comuns; onde há dúvida entre especialistas, o texto diz isso. As paletas de cor são aproximadas.</p></div>
-    <div><b>Sobre as imagens</b><p id="img-about">As imagens vêm da Wikipédia e do Wikimedia Commons, com obras em domínio público. Obras ainda protegidas por direito autoral aparecem só com ficha e texto.</p></div>
+    <div><b>Sobre os textos</b><p>Os textos foram escritos para este app a partir de informações públicas de museus e enciclopédias. Datas e locais seguem as referências mais comuns; onde há dúvida entre especialistas, o texto diz isso. As paletas de cor são aproximadas.</p></div>
+    <div><b>Sobre as imagens</b><p id="img-about">As imagens vêm da Wikipédia e do Wikimedia Commons, com obras em domínio público. Obras ainda protegidas por direito autoral aparecem só com ficha e texto. Os créditos de cada imagem estão na página dela no Wikimedia Commons.</p></div>
   </div>
 </footer>
 
@@ -161,7 +192,7 @@
   <div class="pm-head"><span class="pav big" id="pm-av"></span><div><b id="pm-name">Visitante</b><small id="pm-sub"></small></div></div>
   <button class="pm-item" role="menuitem" type="button" data-pm="favs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/></svg><span>Obras favoritas</span><em class="pm-count" id="pm-count"></em></button>
   <button class="pm-item" role="menuitem" type="button" data-pm="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Configurações</span></button>
-  <button class="pm-item" role="menuitem" type="button" data-pm="auth" id="pm-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></svg><span id="pm-auth-t">Entrar com Google</span></button>
+  <button class="pm-item" role="menuitem" type="button" data-pm="auth" id="pm-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></svg><span id="pm-auth-t">Entrar ou criar conta</span></button>
 </div>
 <div class="pm-backdrop" id="pm-backdrop" hidden></div>
 
@@ -175,31 +206,78 @@
 </div>
 
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wel-title" hidden>
-  <div class="wel-card">
-    <img src="icon-192.png" width="72" height="72" alt="">
+  <div class="wel-card" tabindex="-1">
+    <img class="wel-logo" src="img/logo-verde.png" width="150" height="133" alt="Galeria de Bolso">
     <span class="label">Uma obra por dia</span>
-    <h1 id="wel-title">Galeria de <em>Bolso</em></h1>
-    <p>Entre para guardar suas obras favoritas e vê-las em todos os seus aparelhos.</p>
-    <button class="btn gbtn" id="wel-login" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Entrar com Google</button>
-    <button class="wel-skip" id="wel-guest" type="button">Continuar sem entrar</button>
+    <h1 id="wel-title" class="sr">Galeria de Bolso</h1>
+    <p>Todo dia, uma pintura e a história por trás dela. Crie sua conta para guardar favoritas e manter sua sequência em todos os aparelhos.</p>
+    <div class="auth-btns" data-auth-btns></div>
+    <button class="wel-skip" id="wel-guest" type="button">Agora não</button>
+    <p class="legal">Ao continuar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>.</p>
     <p class="set-note set-err" id="wel-err" role="alert"></p>
+  </div>
+</div>
+
+<div class="sheet" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-t" hidden>
+  <div class="sheet-card auth-card">
+    <div class="sheet-head"><b id="auth-t">Entrar ou criar conta</b><button class="iconbtn" data-close type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="auth-pick">
+      <p class="set-note">Guarde suas favoritas e mantenha sua sequência em todos os aparelhos.</p>
+      <div class="auth-btns" data-auth-btns></div>
+    </div>
+    <form id="auth-form" novalidate hidden>
+      <div class="seg" role="group" aria-label="Ação">
+        <button type="button" data-mode="in" aria-pressed="true">Entrar</button>
+        <button type="button" data-mode="up" aria-pressed="false">Criar conta</button>
+      </div>
+      <label class="field" id="f-name" hidden><span>Nome</span><input name="name" autocomplete="name" maxlength="60" enterkeyhint="next"></label>
+      <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required enterkeyhint="next"></label>
+      <label class="field"><span>Senha</span><input name="password" type="password" autocomplete="current-password" minlength="8" required enterkeyhint="go"></label>
+      <p class="field-hint" id="pw-hint" hidden>Use pelo menos 8 caracteres.</p>
+      <button class="btn gold wide" type="submit" id="auth-submit">Entrar</button>
+      <div class="auth-links"><button class="linkbtn" type="button" id="auth-forgot">Esqueci minha senha</button><button class="linkbtn" type="button" id="auth-back">Outras formas de entrar</button></div>
+    </form>
+    <p class="set-note set-err" id="auth-err" role="alert"></p>
+    <p class="legal">Ao continuar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>.</p>
+  </div>
+</div>
+
+<div class="sheet" id="optin" role="dialog" aria-modal="true" aria-labelledby="optin-t" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><b id="optin-t">Quer receber novidades?</b></div>
+    <p class="set-note">Uma carta por mês com exposições, curiosidades e novas salas da Galeria. Sem excesso de e-mails, e você cancela quando quiser em Ajustes.</p>
+    <div class="set-row"><button class="btn gold" id="optin-yes" type="button">Quero receber</button><button class="btn" id="optin-no" type="button">Agora não</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="del" role="alertdialog" aria-modal="true" aria-labelledby="del-t" aria-describedby="del-d" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><b id="del-t">Excluir sua conta?</b><button class="iconbtn" data-close type="button" aria-label="Cancelar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="set-note" id="del-d">Vamos apagar seu cadastro e as favoritas salvas na conta. Isso não pode ser desfeito. Se quiser guardar as favoritas, salve um backup antes.</p>
+    <label class="field" id="del-pw" hidden><span>Sua senha, para confirmar</span><input type="password" autocomplete="current-password"></label>
+    <p class="set-note set-err" id="del-err" role="alert"></p>
+    <div class="set-row"><button class="btn danger" id="del-yes" type="button">Excluir conta</button><button class="btn" data-close type="button">Cancelar</button></div>
   </div>
 </div>
 
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Obra"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/erros.js"></script>
 <script src="js/data.js"></script>
+<script src="js/imagens.js"></script>
 <script src="js/daily.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/share.js"></script>
 <script src="js/story.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/pwa.js"></script>
+<script src="js/nav.js"></script>
 <script src="js/notify.js"></script>
 <script src="js/cloud.js"></script>
 <script src="js/app.js"></script>
 <script src="js/settings.js"></script>
 <script src="js/views.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/profile.js"></script>
 </body></html>

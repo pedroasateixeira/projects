@@ -1,0 +1,41 @@
+# Testes automáticos da Galeria de Bolso.
+# Rodam antes de cada publicação (workflow "Galeria · testes e publicação", a cada pull request
+# e a cada mudança no main) e podem ser disparados à mão na aba Actions.
+name: Galeria · testes
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tools/galeria
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/galeria/package-lock.json
+      - run: npm ci
+      - name: Páginas de compartilhamento em dia com o acervo
+        run: npm run paginas:checar
+      - name: Testes de unidade (scripts e funções do servidor)
+        run: npm run test:unidade
+      - run: npx playwright install --with-deps chromium
+      - name: Testes de ponta a ponta (navegação, conta, conteúdo, servidor, acessibilidade, offline)
+        run: npx playwright test --trace off
+      - name: Relatório dos testes que falharam
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes
+          path: tools/galeria/test-results
+          retention-days: 7

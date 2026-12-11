@@ -23,7 +23,7 @@ const GBStory=(()=>{
   }
   /* Primeira imagem que carrega com CORS (necessário para o canvas poder exportar). */
   async function artwork(w,dep){
-    try{ for(const u of await dep.imageUrls(w)){ try{ return {img:await loadImg(u,true),credit:"Imagem: Wikimedia Commons"}; }catch(e){} } }catch(e){}
+    try{ for(const u of await dep.imageUrls(w)){ try{ return {img:await loadImg(u,true),credit:typeof OWN_IMG!=="undefined"&&OWN_IMG[w.id]?"Imagem: "+OWN_IMG[w.id].cr:"Imagem: Wikimedia Commons"}; }catch(e){} } }catch(e){}
     const cv=document.createElement("canvas"); cv.width=904; cv.height=620; dep.drawStudy(cv,w);
     return {img:cv,credit:"Estudo de cores inspirado na obra"};
   }
@@ -91,7 +91,8 @@ const GBStory=(()=>{
   /* ---------- Folha de prévia ---------- */
   const $=s=>document.querySelector(s);
   let url=null, file=null, opener=null;
-  function close(){ const s=$("#story"); if(s.hidden) return; s.hidden=true; document.body.classList.remove("lock"); if(url){ URL.revokeObjectURL(url); url=null; } file=null; if(opener) opener.focus({preventScroll:true}); }
+  function close(o){ const s=$("#story"); if(s.hidden) return; s.hidden=true; document.body.classList.remove("lock");
+    if(!(o&&o.fromHistory)&&typeof GBNav!=="undefined") GBNav.closed("story"); if(url){ URL.revokeObjectURL(url); url=null; } file=null; if(opener) opener.focus({preventScroll:true}); }
   function save(){
     if(!file) return false;
     const a=document.createElement("a"); a.href=URL.createObjectURL(file); a.download=file.name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); return true;
@@ -99,6 +100,7 @@ const GBStory=(()=>{
   async function open(w,dep){
     const s=$("#story"), img=$("#story-img"), st=$("#story-status"), bs=$("#story-share"), bd=$("#story-save");
     opener=document.activeElement; s.hidden=false; document.body.classList.add("lock");
+    if(typeof GBNav!=="undefined") GBNav.open("story",close);
     img.hidden=true; bs.disabled=bd.disabled=true; st.textContent="Preparando a imagem..."; $("#story-close").focus({preventScroll:true});
     s.dataset.work=w.id;
     try{
@@ -124,7 +126,7 @@ const GBStory=(()=>{
 
   /* Liga os botões uma vez; `dep` vem do app (js/app.js). */
   function bind(getDep){
-    $("#story-close").addEventListener("click",close);
+    $("#story-close").addEventListener("click",()=>close());
     $("#story").addEventListener("click",e=>{ if(e.target.id==="story") close(); });
     addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("#story").hidden){ e.stopPropagation(); close(); } },true);
     $("#story-save").addEventListener("click",()=>{ if(save()) getDep().toast("Imagem salva na galeria do celular"); });

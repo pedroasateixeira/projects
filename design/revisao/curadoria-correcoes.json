@@ -1,0 +1,911 @@
+[
+ {
+  "id": "homem-vitruviano",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "da esquerda para a direita, em espelho, como em todos os seus cadernos",
+  "sugerido": "da direita para a esquerda, em escrita espelhada, como na maior parte de seus cadernos",
+  "gravidade": "alta",
+  "nota": "A escrita espelhada de Leonardo corre da direita para a esquerda; e nem todos os seus escritos são espelhados (cartas a terceiros não eram)."
+ },
+ {
+  "id": "guidoriccio",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "Está na mesma sala do Palazzo Pubblico onde mais tarde Lorenzetti pintaria o Bom e o Mau Governo.",
+  "sugerido": "Fica na Sala del Mappamondo do Palazzo Pubblico, diante da Maestà de Simone Martini; o Bom e o Mau Governo, de Lorenzetti, está na sala vizinha, a Sala dei Nove.",
+  "gravidade": "alta",
+  "nota": "Guidoriccio está na Sala del Mappamondo; os afrescos de Lorenzetti, na Sala dei Nove (ou della Pace)."
+ },
+ {
+  "id": "sabinas",
+  "tipo": "obra",
+  "campo": "o",
+  "atual": "L’Enlèvement des Sabines",
+  "sugerido": "Les Sabines (L’Intervention des Sabines)",
+  "gravidade": "alta",
+  "nota": "“L’Enlèvement des Sabines” é o Rapto das Sabinas (outro episódio, pintado por Poussin, entre outros). O título do Louvre para o quadro de David é “Les Sabines”."
+ },
+ {
+  "id": "coroacao-napoleao",
+  "tipo": "obra",
+  "campo": "about",
+  "atual": "O papa assiste, sentado e de mãos no colo.",
+  "sugerido": "O papa Pio VII, sentado atrás, ergue a mão em bênção.",
+  "gravidade": "alta",
+  "nota": "Contradiz o próprio campo look[2]. Na versão final o papa abençoa com a mão direita erguida; segundo relatos, Napoleão pediu a David que mudasse o gesto."
+ },
+ {
+  "id": "baile-moulin",
+  "tipo": "obra",
+  "campo": "facts[1]",
+  "atual": "recorde na época.",
+  "sugerido": "o segundo maior preço pago por uma pintura em leilão até então; dois dias antes, o “Retrato do Dr. Gachet”, de Van Gogh, tinha alcançado 82,5 milhões.",
+  "gravidade": "alta",
+  "nota": "Leilão Sotheby’s, 17/5/1990 (US$ 78,1 mi com taxa). O recorde da semana foi o Gachet (Christie’s, 15/5/1990)."
+ },
+ {
+  "id": "maesta-cimabue-louvre",
+  "tipo": "obra",
+  "campo": "about",
+  "atual": "cercada por seis anjos, e embaixo oito profetas.",
+  "sugerido": "cercada por seis anjos. A moldura original traz 26 medalhões pintados, com Cristo, anjos, profetas e santos.",
+  "gravidade": "alta",
+  "nota": "Não há profetas sob o trono nesta Maestà (isso é da Maestà de Santa Trinita, nos Uffizi). Os profetas estão nos medalhões da moldura."
+ },
+ {
+  "id": "maesta-cimabue-louvre",
+  "tipo": "obra",
+  "campo": "look[2]",
+  "atual": "Os profetas na base, em pequenos medalhões.",
+  "sugerido": "Os 26 medalhões da moldura, com Cristo, anjos, profetas e santos.",
+  "gravidade": "alta",
+  "nota": "Mesmo erro do about."
+ },
+ {
+  "id": "leonor-toledo",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "A roupa de Eleonora foi encontrada em seu túmulo, e as cores e os padrões foram estudados e reconstruídos.",
+  "sugerido": "Por muito tempo se disse que ela foi enterrada com este vestido. Não é verdade: o traje achado em seu túmulo é outro, hoje estudado e conservado no Palácio Pitti, em Florença.",
+  "gravidade": "alta",
+  "nota": "Mito desfeito pela análise do traje funerário (Galleria del Costume, Palazzo Pitti; S. R. Hall, revista Costume, 2025)."
+ },
+ {
+  "id": "execucao-jane-grey",
+  "tipo": "obra",
+  "campo": "about",
+  "atual": "guiada por um carrasco de roupa preta.",
+  "sugerido": "guiada por um oficial da Torre de Londres; o carrasco espera à direita, com o machado.",
+  "gravidade": "alta",
+  "nota": "Quem a conduz é o tenente da Torre (Sir John Brydges, segundo a National Gallery); o carrasco está de pé à direita."
+ },
+ {
+  "id": "comedores-batatas",
+  "tipo": "obra",
+  "campo": "about",
+  "atual": "e bebem chá",
+  "sugerido": "e bebem café",
+  "gravidade": "alta",
+  "nota": "Van Gogh Museum e literatura: batatas e café (de chicória), servido pela mulher à direita."
+ },
+ {
+  "id": "menina-poltrona-azul",
+  "tipo": "obra",
+  "campo": "facts[1]",
+  "atual": "O Salão de Paris recusou esta obra, que ela exibiu com os impressionistas.",
+  "sugerido": "O júri da seção americana da Exposição Universal de 1878 recusou a obra; Cassatt a mostrou no ano seguinte, na quarta exposição impressionista.",
+  "gravidade": "alta",
+  "nota": "A recusa foi da seção dos EUA na Exposição Universal de 1878, não do Salão (relato da própria Cassatt, carta de c. 1903)."
+ },
+ {
+  "id": "duas-fridas",
+  "tipo": "obra",
+  "campo": "rights",
+  "atual": "true",
+  "sugerido": "false",
+  "gravidade": "alta",
+  "nota": "Frida Kahlo morreu em 1954: domínio público no Brasil desde 1º/1/2025 (Lei 9.610/98, art. 41). Atenção: no México a proteção vai até 2054 e a imagem pode não estar em fontes como o Wikimedia Commons. Ver seção de direitos."
+ },
+ {
+  "id": "barqueiros-volga",
+  "tipo": "obra",
+  "campo": "look[0]",
+  "atual": "O jovem de camisa azul-clara, que ajeita a corda.",
+  "sugerido": "O jovem de camisa rosa, no centro, que ajeita a corda.",
+  "gravidade": "alta",
+  "nota": "A camisa do rapaz (Larka) é rosa; Stasov (1873) já a destacava como o ponto que atrai o olhar."
+ },
+ {
+  "id": "maesta-santa-trinita",
+  "tipo": "obra",
+  "campo": "y",
+  "atual": "c. 1280–1290",
+  "sugerido": "c. 1290–1300",
+  "gravidade": "media",
+  "nota": "Datação adotada pela Galleria degli Uffizi (por estilo, sem documento)."
+ },
+ {
+  "id": "maesta-santa-trinita",
+  "tipo": "obra",
+  "campo": "yr",
+  "atual": "1285",
+  "sugerido": "1295",
+  "gravidade": "media",
+  "nota": "Datação adotada pela Galleria degli Uffizi (por estilo, sem documento)."
+ },
+ {
+  "id": "venus-urbino",
+  "tipo": "obra",
+  "campo": "y",
+  "atual": "1534",
+  "sugerido": "1538",
+  "gravidade": "media",
+  "nota": "Data dos Uffizi; carta de Guidobaldo della Rovere de março de 1538 sobre “la donna nuda”."
+ },
+ {
+  "id": "venus-urbino",
+  "tipo": "obra",
+  "campo": "yr",
+  "atual": "1534",
+  "sugerido": "1538",
+  "gravidade": "media",
+  "nota": "Data dos Uffizi; carta de Guidobaldo della Rovere de março de 1538 sobre “la donna nuda”."
+ },
+ {
+  "id": "assuncao-ticiano",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "com mais de sete metros de altura.",
+  "sugerido": "com quase sete metros de altura (6,90 m).",
+  "gravidade": "media",
+  "nota": "Dimensões: 690 × 360 cm."
+ },
+ {
+  "id": "menina-chocolate",
+  "tipo": "obra",
+  "campo": "facts[1]",
+  "atual": "Foi comprada na Itália por Francesco Algarotti para a coleção do rei da Saxônia, em Dresden.",
+  "sugerido": "Foi comprada em Veneza, em 1745, por Francesco Algarotti para Augusto III, eleitor da Saxônia e rei da Polônia; está em Dresden desde então.",
+  "gravidade": "media",
+  "nota": "Em 1745 a Saxônia era um eleitorado; o Reino da Saxônia só surge em 1806."
+ },
+ {
+  "id": "o-pesadelo",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "A palavra inglesa “nightmare” inclui “mare”, égua, um termo que já foi usado para espíritos do pesadelo.",
+  "sugerido": "Em inglês, “nightmare” vem de “mare”, nome antigo de um espírito que sufocava quem dormia; a cabeça de égua (“mare”) brinca com a coincidência das palavras.",
+  "gravidade": "media",
+  "nota": "Etimologia: o “mare” de nightmare (inglês antigo mære) não tem relação com “mare”, égua. Fuseli explora o trocadilho."
+ },
+ {
+  "id": "pastores-arcadia",
+  "tipo": "obra",
+  "campo": "about",
+  "atual": "“Et in Arcadia ego”: “Eu também estive na Arcádia”. A morte também vive nos lugares mais felizes.",
+  "sugerido": "“Et in Arcadia ego”, em geral lida como a voz da Morte: “Também na Arcádia eu estou”. A morte alcança até os lugares mais felizes.",
+  "gravidade": "media",
+  "nota": "A tradução atual contradiz a frase seguinte. Leitura consagrada (Panofsky): quem fala é a Morte. “Eu também vivi na Arcádia” é a leitura alternativa, que pode ser citada como tal."
+ },
+ {
+  "id": "ninfeias-chicago",
+  "tipo": "obra",
+  "campo": "facts[1]",
+  "atual": "Ele mandou construir o jardim, com a ponte japonesa, justamente para ter o que pintar.",
+  "sugerido": "Ele mandou construir o lago, com a ponte japonesa, e mais tarde contou que plantou as ninfeias por prazer, sem pensar em pintá-las.",
+  "gravidade": "media",
+  "nota": "Contraria declaração atribuída ao próprio Monet (1924): “plantei-as por prazer… sem pensar em pintá-las”."
+ },
+ {
+  "id": "corrente-golfo",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "Homer deixou o final da história em aberto, em resposta às perguntas do público.",
+  "sugerido": "Quando lhe pediram que explicasse a cena, Homer respondeu com ironia, numa carta de 1902 ao seu marchand, que o homem seria resgatado e viveria feliz para sempre.",
+  "gravidade": "media",
+  "nota": "Carta a M. Knoedler & Co., 19/2/1902. Homer respondeu, com sarcasmo; o texto atual diz o contrário."
+ },
+ {
+  "id": "catedral-rouen",
+  "tipo": "obra",
+  "campo": "o",
+  "atual": "Cathédrale de Rouen, le portail, plein soleil",
+  "sugerido": "La Cathédrale de Rouen. Le Portail et la Tour Saint-Romain, plein soleil",
+  "gravidade": "media",
+  "nota": "Título do Musée d’Orsay (subtítulo: “Harmonie bleue et or”). Legado Camondo, 1911."
+ },
+ {
+  "id": "catedral-rouen",
+  "tipo": "obra",
+  "campo": "y",
+  "atual": "1894",
+  "sugerido": "1893",
+  "gravidade": "media",
+  "nota": "O Orsay data a tela de 1893."
+ },
+ {
+  "id": "catedral-rouen",
+  "tipo": "obra",
+  "campo": "yr",
+  "atual": "1894",
+  "sugerido": "1893",
+  "gravidade": "media",
+  "nota": "O Orsay data a tela de 1893."
+ },
+ {
+  "id": "altar-merode",
+  "tipo": "obra",
+  "campo": "about",
+  "atual": "Cada detalhe doméstico carrega um significado religioso.",
+  "sugerido": "Cada detalhe doméstico carrega um significado religioso. O Met atribui a obra ao ateliê de Robert Campin.",
+  "gravidade": "media",
+  "nota": "Ficha do Met: “Workshop of Robert Campin”, c. 1427–32. A atribuição só a Campin é apresentada como certa."
+ },
+ {
+  "id": "tondo-doni",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "É a única pintura de cavalete de Michelangelo que sobreviveu e que é considerada com segurança sua.",
+  "sugerido": "É a única pintura de cavalete terminada de Michelangelo que se conhece com segurança.",
+  "gravidade": "media",
+  "nota": "Há outras pinturas de cavalete inacabadas ou atribuídas (Sepultamento e Madona de Manchester, na National Gallery; Tormento de Santo Antônio, no Kimbell)."
+ },
+ {
+  "id": "doge-loredan",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "Loredan governou Veneza por mais de vinte anos",
+  "sugerido": "Loredan governou Veneza por quase vinte anos (1501–1521)",
+  "gravidade": "media",
+  "nota": "Dogado de outubro de 1501 a junho de 1521."
+ },
+ {
+  "id": "doge-loredan",
+  "tipo": "obra",
+  "campo": "facts[1]",
+  "atual": "Bellini foi o pintor mais importante de Veneza na geração de Giorgione e Ticiano.",
+  "sugerido": "Bellini foi o pintor mais importante de Veneza na virada para o século XVI e é tido como mestre de Giorgione e Ticiano.",
+  "gravidade": "media",
+  "nota": "Bellini é da geração anterior: foi mestre dos dois."
+ },
+ {
+  "id": "bodas-cana",
+  "tipo": "obra",
+  "campo": "about",
+  "atual": "No centro, quase escondido, Cristo transforma a água em vinho.",
+  "sugerido": "No centro, Cristo, em quem quase ninguém na festa repara, transforma a água em vinho.",
+  "gravidade": "media",
+  "nota": "Cristo está no eixo central, de frente e com auréola; não está escondido."
+ },
+ {
+  "id": "liberdade-povo",
+  "tipo": "obra",
+  "campo": "facts[1]",
+  "atual": "A figura da Liberdade com barrete frígio virou a Marianne, símbolo da República Francesa.",
+  "sugerido": "A Liberdade de barrete frígio, chamada de Marianne desde a Revolução de 1789, ganhou aqui uma de suas imagens mais famosas.",
+  "gravidade": "media",
+  "nota": "Marianne é anterior ao quadro (anos 1790); o quadro não a criou."
+ },
+ {
+  "id": "o-balanco",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "A encomenda veio de um barão que queria ver a amante no balanço; outro pintor recusou o trabalho antes de Fragonard aceitar.",
+  "sugerido": "Segundo um relato da época, do dramaturgo Charles Collé, um nobre pediu ao pintor Gabriel-François Doyen um quadro da amante no balanço; Doyen recusou e indicou Fragonard.",
+  "gravidade": "media",
+  "nota": "Anedota de fonte única (diário de Collé, 1767) contada como fato; o comprador é só identificado como provável (barão de Saint-Julien)."
+ },
+ {
+  "id": "eu-e-a-aldeia",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "com saudade da aldeia russa em que nasceu.",
+  "sugerido": "com saudade de Vitebsk, onde nasceu, então no Império Russo e hoje em Belarus.",
+  "gravidade": "media",
+  "nota": "Chagall nasceu em Liozna/Vitebsk (Belarus atual), cidade e não aldeia."
+ },
+ {
+  "id": "rendicao-breda",
+  "tipo": "obra",
+  "campo": "about",
+  "atual": "ao general espanhol,",
+  "sugerido": "ao general genovês Ambrogio Spinola, que comandava o exército espanhol,",
+  "gravidade": "media",
+  "nota": "Spinola era genovês, a serviço da Espanha."
+ },
+ {
+  "id": "ancião-dos-dias",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "Blake fez o desenho para a capa do livro “Europe: A Prophecy”.",
+  "sugerido": "A imagem é o frontispício do livro “Europe: A Prophecy” (1794).",
+  "gravidade": "media",
+  "nota": "Frontispício (página de abertura), não capa."
+ },
+ {
+  "id": "rousseau",
+  "tipo": "artista",
+  "campo": "bio",
+  "atual": "Funcionário da alfândega que pintava por conta própria",
+  "sugerido": "Funcionário do posto de cobrança de taxas (octroi) de Paris, daí o apelido “Douanier”, que pintava por conta própria",
+  "gravidade": "media",
+  "nota": "Rousseau trabalhava no octroi municipal, não na alfândega; o apelido vem daí."
+ },
+ {
+  "id": "mar-gelo",
+  "tipo": "obra",
+  "campo": "facts[1]",
+  "atual": "A pintura foi vista por muito tempo como uma imagem do fracasso.",
+  "sugerido": "A tela não foi vendida em vida do artista e só entrou para a Hamburger Kunsthalle em 1905.",
+  "gravidade": "baixa",
+  "nota": "Fato verificável no lugar de uma generalização vaga."
+ },
+ {
+  "id": "catedral-rouen",
+  "tipo": "obra",
+  "campo": "t",
+  "atual": "Catedral de Rouen, Fachada Oeste ao Sol",
+  "sugerido": "A Catedral de Rouen: o Portal e a Torre Saint-Romain em Pleno Sol",
+  "gravidade": "baixa",
+  "nota": "Alinha o título ao do museu."
+ },
+ {
+  "id": "vertumno",
+  "tipo": "obra",
+  "campo": "city",
+  "atual": "Suécia",
+  "sugerido": "Skokloster (Suécia)",
+  "gravidade": "baixa",
+  "nota": "O campo é de cidade; Skokloster fica no município de Håbo."
+ },
+ {
+  "id": "blue-boy",
+  "tipo": "obra",
+  "campo": "city",
+  "atual": "San Marino",
+  "sugerido": "San Marino (Califórnia, EUA)",
+  "gravidade": "baixa",
+  "nota": "Evita confusão com a República de San Marino."
+ },
+ {
+  "id": "venus-espelho",
+  "tipo": "obra",
+  "campo": "facts[1]",
+  "atual": "Em 1914, uma sufragista a atacou com uma faca, em protesto.",
+  "sugerido": "Em 1914, a sufragista Mary Richardson a atacou com um cutelo, em protesto.",
+  "gravidade": "baixa",
+  "nota": "Arma: cutelo de carne."
+ },
+ {
+  "id": "familia-carlos-iv",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "Goya foi a esse retrato inspirado por “As Meninas”, de Velázquez, que também mostra o pintor no quadro.",
+  "sugerido": "Goya teria se inspirado em “As Meninas”, de Velázquez, que também mostra o pintor dentro do quadro.",
+  "gravidade": "baixa",
+  "nota": "Frase truncada (português) e interpretação apresentada como fato."
+ },
+ {
+  "id": "laocoonte-greco",
+  "tipo": "obra",
+  "campo": "facts[1]",
+  "atual": "Os corpos de El Greco foram pintados à luz de um céu de tempestade, e não de ouro.",
+  "sugerido": "Os corpos aparecem sob um céu de tempestade, e não sobre um fundo de ouro como nos ícones que El Greco aprendeu a pintar em Creta.",
+  "gravidade": "baixa",
+  "nota": "Frase confusa."
+ },
+ {
+  "id": "maquina-gorjeadora",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "Klee fez a obra num pequeno formato, e o lado desenhado parece uma criação de criança, porém muito calculada.",
+  "sugerido": "A obra é pequena, com cerca de 41 × 30 cm, e tem um traço que parece infantil, mas é muito calculado.",
+  "gravidade": "baixa",
+  "nota": "Frase confusa (“o lado desenhado”)."
+ },
+ {
+  "id": "maquina-gorjeadora",
+  "tipo": "obra",
+  "campo": "tech",
+  "atual": "Aquarela e tinta sobre papel",
+  "sugerido": "Aquarela e tinta sobre desenho de transferência a óleo, em papel montado em cartão",
+  "gravidade": "baixa",
+  "nota": "Técnica segundo o MoMA."
+ },
+ {
+  "id": "saturno",
+  "tipo": "obra",
+  "campo": "tech",
+  "atual": "Pintura mural transferida para tela",
+  "sugerido": "Óleo sobre reboco, transferido para tela",
+  "gravidade": "baixa",
+  "nota": "Mais preciso."
+ },
+ {
+  "id": "navio-negreiro",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "Turner se inspirou num caso real de 1781",
+  "sugerido": "Acredita-se que Turner tenha se inspirado num caso real de 1781, o massacre do navio Zong,",
+  "gravidade": "baixa",
+  "nota": "A ligação é aceita, mas não declarada por Turner."
+ },
+ {
+  "id": "jogadores-cartas",
+  "tipo": "obra",
+  "campo": "facts[0]",
+  "atual": "uma delas foi vendida em 2011 para o Catar, por cerca de 250 milhões de dólares.",
+  "sugerido": "uma delas teria sido vendida em 2011 à família real do Catar por cerca de 250 milhões de dólares, segundo a imprensa.",
+  "gravidade": "baixa",
+  "nota": "Venda privada; valor nunca confirmado oficialmente."
+ },
+ {
+  "id": "ancião-dos-dias",
+  "tipo": "obra",
+  "campo": "id",
+  "atual": "ancião-dos-dias",
+  "sugerido": "anciao-dos-dias",
+  "gravidade": "baixa",
+  "nota": "Único id com caractere não ASCII (vai para links compartilhados). Se mudar, migrar favoritas e links antigos."
+ },
+ {
+  "id": "angelus-millet",
+  "tipo": "obra",
+  "campo": "t",
+  "atual": "O Angelus",
+  "sugerido": "O Ângelus",
+  "gravidade": "baixa",
+  "nota": "Grafia dicionarizada em português."
+ },
+ {
+  "id": "criacao-adao",
+  "tipo": "obra",
+  "campo": "city",
+  "atual": "Vaticano",
+  "sugerido": "Cidade do Vaticano",
+  "gravidade": "baixa",
+  "nota": "Nome oficial do Estado."
+ },
+ {
+  "id": "juizo-final",
+  "tipo": "obra",
+  "campo": "city",
+  "atual": "Vaticano",
+  "sugerido": "Cidade do Vaticano",
+  "gravidade": "baixa",
+  "nota": "Nome oficial do Estado."
+ },
+ {
+  "id": "escola-atenas",
+  "tipo": "obra",
+  "campo": "city",
+  "atual": "Vaticano",
+  "sugerido": "Cidade do Vaticano",
+  "gravidade": "baixa",
+  "nota": "Nome oficial do Estado."
+ },
+ {
+  "id": "execucao-jane-grey",
+  "tipo": "obra",
+  "campo": "facts[+]",
+  "atual": "",
+  "sugerido": "Delaroche imaginou a cena num interior escuro; a execução real foi ao ar livre, dentro da Torre de Londres.",
+  "gravidade": "baixa",
+  "nota": "Acrescentar ao fim de facts. Distingue fato de encenação, como pede o manual."
+ },
+ {
+  "id": "clinica-gross",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Philadelphia Museum of Art",
+  "sugerido": "Philadelphia Museum of Art (em copropriedade com a Pennsylvania Academy of the Fine Arts)",
+  "gravidade": "baixa",
+  "nota": "Obra comprada em conjunto em 2007. O museu usou o nome “Philadelphia Art Museum” entre out./2025 e fev./2026 e voltou ao nome antigo: manter."
+ },
+ {
+  "id": "visao-apos-sermao",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "National Galleries of Scotland",
+  "sugerido": "Scottish National Gallery (Galeria Nacional da Escócia)",
+  "gravidade": "baixa",
+  "nota": "National Galleries of Scotland é a instituição; a obra fica na Scottish National Gallery."
+ },
+ {
+  "id": "guidoriccio",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.55",
+  "sugerido": "2.85",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 340 × 968 cm."
+ },
+ {
+  "id": "madona-chanceler-rolin",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.06",
+  "sugerido": "0.94",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 66 × 62 cm (vertical)."
+ },
+ {
+  "id": "eu-e-a-aldeia",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.0",
+  "sugerido": "0.79",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 192 × 151 cm."
+ },
+ {
+  "id": "corrente-golfo",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.4",
+  "sugerido": "1.75",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 71,4 × 124,8 cm."
+ },
+ {
+  "id": "altar-merode",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.6",
+  "sugerido": "1.83",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 64,5 × c. 118 cm aberto."
+ },
+ {
+  "id": "navio-negreiro",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.52",
+  "sugerido": "1.35",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 90,8 × 122,6 cm."
+ },
+ {
+  "id": "banquete-cleopatra",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.2",
+  "sugerido": "1.43",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 250 × 357 cm."
+ },
+ {
+  "id": "pastores-arcadia",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.3",
+  "sugerido": "1.42",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 85 × 121 cm."
+ },
+ {
+  "id": "trapaceiro-ouros",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.3",
+  "sugerido": "1.38",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 106 × 146 cm."
+ },
+ {
+  "id": "laocoonte-greco",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.36",
+  "sugerido": "1.25",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 137,5 × 172,5 cm."
+ },
+ {
+  "id": "ponte-villeneuve",
+  "tipo": "obra",
+  "campo": "ar",
+  "atual": "1.24",
+  "sugerido": "1.32",
+  "gravidade": "baixa",
+  "nota": "Técnico (layout do estudo de cor). Dimensões: 49,5 × 65,4 cm."
+ },
+ {
+  "id": "jardim-delicias",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Museo del Prado",
+  "sugerido": "Museu do Prado",
+  "gravidade": "baixa",
+  "nota": "Outras 5 obras já usam “Museu do Prado”; o manual da marca dá este exemplo."
+ },
+ {
+  "id": "as-meninas",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Museo del Prado",
+  "sugerido": "Museu do Prado",
+  "gravidade": "baixa",
+  "nota": "Outras 5 obras já usam “Museu do Prado”; o manual da marca dá este exemplo."
+ },
+ {
+  "id": "tres-de-maio",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Museo del Prado",
+  "sugerido": "Museu do Prado",
+  "gravidade": "baixa",
+  "nota": "Outras 5 obras já usam “Museu do Prado”; o manual da marca dá este exemplo."
+ },
+ {
+  "id": "saturno",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Museo del Prado",
+  "sugerido": "Museu do Prado",
+  "gravidade": "baixa",
+  "nota": "Outras 5 obras já usam “Museu do Prado”; o manual da marca dá este exemplo."
+ },
+ {
+  "id": "enterro-ornans",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Musée d’Orsay",
+  "sugerido": "Museu d’Orsay",
+  "gravidade": "baixa",
+  "nota": "Outras 7 obras já usam “Museu d’Orsay”."
+ },
+ {
+  "id": "respigadeiras",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Musée d’Orsay",
+  "sugerido": "Museu d’Orsay",
+  "gravidade": "baixa",
+  "nota": "Outras 7 obras já usam “Museu d’Orsay”."
+ },
+ {
+  "id": "almoco-relva",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Musée d’Orsay",
+  "sugerido": "Museu d’Orsay",
+  "gravidade": "baixa",
+  "nota": "Outras 7 obras já usam “Museu d’Orsay”."
+ },
+ {
+  "id": "olympia",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Musée d’Orsay",
+  "sugerido": "Museu d’Orsay",
+  "gravidade": "baixa",
+  "nota": "Outras 7 obras já usam “Museu d’Orsay”."
+ },
+ {
+  "id": "mae-whistler",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Musée d’Orsay",
+  "sugerido": "Museu d’Orsay",
+  "gravidade": "baixa",
+  "nota": "Outras 7 obras já usam “Museu d’Orsay”."
+ },
+ {
+  "id": "baile-moulin",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Musée d’Orsay",
+  "sugerido": "Museu d’Orsay",
+  "gravidade": "baixa",
+  "nota": "Outras 7 obras já usam “Museu d’Orsay”."
+ },
+ {
+  "id": "aula-danca",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Musée d’Orsay",
+  "sugerido": "Museu d’Orsay",
+  "gravidade": "baixa",
+  "nota": "Outras 7 obras já usam “Museu d’Orsay”."
+ },
+ {
+  "id": "o-berco",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Musée d’Orsay",
+  "sugerido": "Museu d’Orsay",
+  "gravidade": "baixa",
+  "nota": "Outras 7 obras já usam “Museu d’Orsay”."
+ },
+ {
+  "id": "maesta-santa-trinita",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "anunciacao-martini",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "nascimento-venus",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "venus-urbino",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "madona-pescoco",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "judite-holofernes",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "madona-ognissanti",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "adoracao-magos-gentile",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "primavera-botticelli",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "tondo-doni",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "leonor-toledo",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "baco-caravaggio",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Galleria degli Uffizi",
+  "sugerido": "Galeria Uffizi",
+  "gravidade": "baixa",
+  "nota": "Forma pedida no manual da marca."
+ },
+ {
+  "id": "de-onde-viemos",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Museum of Fine Arts",
+  "sugerido": "Museum of Fine Arts, Boston",
+  "gravidade": "baixa",
+  "nota": "Há vários “Museum of Fine Arts” (Houston, Boston...)."
+ },
+ {
+  "id": "navio-negreiro",
+  "tipo": "obra",
+  "campo": "mus",
+  "atual": "Museum of Fine Arts",
+  "sugerido": "Museum of Fine Arts, Boston",
+  "gravidade": "baixa",
+  "nota": "Há vários “Museum of Fine Arts” (Houston, Boston...)."
+ },
+ {
+  "id": "wilton",
+  "tipo": "artista",
+  "campo": "nat",
+  "atual": "anônimo",
+  "sugerido": "desconhecida",
+  "gravidade": "baixa",
+  "nota": "“Anônimo” não é nacionalidade."
+ },
+ {
+  "id": "malevich",
+  "tipo": "artista",
+  "campo": "nat",
+  "atual": "russo, nascido em Kiev",
+  "sugerido": "nascido em Kiev (hoje Ucrânia), de família polonesa; atuou na Rússia e na URSS",
+  "gravidade": "baixa",
+  "nota": "Nacionalidade disputada; descrever em vez de rotular."
+ },
+ {
+  "id": "kandinsky",
+  "tipo": "artista",
+  "campo": "nat",
+  "atual": "russo",
+  "sugerido": "russo, naturalizado alemão (1928) e francês (1939)",
+  "gravidade": "baixa",
+  "nota": ""
+ },
+ {
+  "id": "sisley",
+  "tipo": "artista",
+  "campo": "nat",
+  "atual": "anglo-francês",
+  "sugerido": "britânico, nascido em Paris",
+  "gravidade": "baixa",
+  "nota": "Teve a cidadania francesa recusada duas vezes."
+ },
+ {
+  "id": "chagall",
+  "tipo": "artista",
+  "campo": "nat",
+  "atual": "russo-francês",
+  "sugerido": "nascido no Império Russo (hoje Belarus), naturalizado francês",
+  "gravidade": "baixa",
+  "nota": ""
+ },
+ {
+  "id": "pedroamerico",
+  "tipo": "artista",
+  "campo": "bio",
+  "atual": "Pintor paraibano formado na Europa",
+  "sugerido": "Pintor paraibano formado na Academia Imperial de Belas Artes, no Rio, e depois em Paris",
+  "gravidade": "baixa",
+  "nota": "Começou a formação no Brasil."
+ },
+ {
+  "id": "giotto",
+  "tipo": "artista",
+  "campo": "bio",
+  "atual": "Considerado o pai da pintura ocidental moderna.",
+  "sugerido": "Muitas vezes chamado de pai da pintura ocidental moderna.",
+  "gravidade": "baixa",
+  "nota": "Atribuir o juízo."
+ }
+]

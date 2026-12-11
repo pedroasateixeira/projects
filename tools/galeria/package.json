@@ -1,0 +1,18 @@
+{
+  "name": "galeria-ferramentas",
+  "private": true,
+  "description": "Testes e scripts de build da Galeria de Bolso (não são publicados no app).",
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "imagens": "node scripts/imagens.mjs",
+    "paginas": "node scripts/paginas.mjs",
+    "paginas:checar": "node scripts/paginas.mjs --checar",
+    "test:unidade": "node --test \"scripts/*.test.mjs\" \"functions/test/*.test.js\""
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "axe-core": "4.10.3",
+    "sharp": "^0.34.5"
+  }
+}
