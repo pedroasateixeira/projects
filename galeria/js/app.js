@@ -322,7 +322,7 @@ function renderRoom(scroll){
   document.querySelectorAll("[data-room]").forEach(b=>{ if(b.getAttribute("aria-pressed")!=null) b.setAttribute("aria-pressed",b.dataset.room===ROOM); });
   observeReveal(box);
   if(scroll==="room") box.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
-  else if(scroll) $("#salas").scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
+  else if(scroll){ if(window.GBViews) GBViews.show("epocas",{scroll:false}); $("#salas").scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"}); }
   const band=$(`#ruler [data-room="${ROOM}"]`), rs=$("#ruler-scroll"); if(band) rs.scrollTo({left:band.offsetLeft-rs.clientWidth/2+band.offsetWidth/2,behavior:motionOK&&scroll?"smooth":"auto"});
   const card=$(`#rooms [data-room="${ROOM}"]`); if(card){ const bx=$("#rooms"); bx.scrollTo({left:card.offsetLeft-bx.offsetLeft-4,behavior:motionOK?"smooth":"auto"}); }
 }
@@ -438,7 +438,7 @@ document.addEventListener("click",e=>{
   const open=t.closest("[data-open]"); if(open){ openViewer(open.dataset.open,open.dataset.list); return; }
   const room=t.closest("[data-room]"); if(room){ const inViewer=!!t.closest("#viewer"); ROOM=room.dataset.room; if(inViewer) closeViewer(); renderRoom(room.closest("#salas")&&!inViewer?"room":true); return; }
   const ar=t.closest("[data-artist]"); if(ar){ openArtist(ar.dataset.artist); return; }
-  const th=t.closest("[data-theme-go]"); if(th){ closeViewer(); THEME=th.dataset.themeGo; $("#fp").value=""; $("#q").value=""; document.querySelectorAll("#themes [data-th]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.th===THEME)); renderGrid(); $("#acervo").scrollIntoView({behavior:motionOK?"smooth":"auto"}); return; }
+  const th=t.closest("[data-theme-go]"); if(th){ closeViewer(); THEME=th.dataset.themeGo; $("#fp").value=""; $("#q").value=""; document.querySelectorAll("#themes [data-th]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.th===THEME)); renderGrid(); if(window.GBViews) GBViews.show("acervo"); else $("#acervo").scrollIntoView({behavior:motionOK?"smooth":"auto"}); return; }
   const fav=t.closest("[data-fav]"); if(fav){ const on=toggleFav(fav.dataset.fav); if(on&&motionOK){ fav.classList.remove("stamp"); void fav.offsetWidth; fav.classList.add("stamp"); } toast(on?"Guardada nas favoritas":"Removida das favoritas"); return; }
   const sh=t.closest("[data-share]"); if(sh){ const w=W[sh.dataset.share]; GBShare.share(w,artistOf(w)).then(r=>{ if(r==="copied") toast("Link copiado. É só colar na conversa."); else if(r==="fail") toast("Não foi possível compartilhar"); }); return; }
   const stb=t.closest("[data-story]"); if(stb){ const w=W[stb.dataset.story]; GBStory.open(w,storyDeps(w)); return; }
@@ -460,9 +460,6 @@ $("#btn-another").addEventListener("click",()=>{ const w=POOL[Math.floor(Math.ra
 /* ============ parallax e navegação ativa ============ */
 function onScroll(){
   if(heroFrame&&motionOK){ const y=Math.min(scrollY,900); heroFrame.style.setProperty("--py",(y*.07).toFixed(1)+"px"); }
-  const secs=["hoje","salas","artistas","acervo","favoritas","ajustes"]; let cur="hoje";
-  for(const id of secs){ const s=document.getElementById(id); if(s&&s.getBoundingClientRect().top<innerHeight*.35) cur=id; }
-  document.querySelectorAll(".tabbar a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+cur));
 }
 let ticking=false; addEventListener("scroll",()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ onScroll(); ticking=false; }); },{passive:true});
 

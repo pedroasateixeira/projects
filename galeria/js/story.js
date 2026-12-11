@@ -28,51 +28,63 @@ const GBStory=(()=>{
     return {img:cv,credit:"Estudo de cores inspirado na obra"};
   }
 
+  /* Capa em tela cheia, com um cartão de vidro (blur, véu translúcido e borda
+     de luz) onde ficam a explicação e uma curiosidade da obra. */
+  function roundRect(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
   async function render(w,dep){
     await fonts();
     const [logo,art]=await Promise.all([loadImg("img/logo.png"),artwork(w,dep)]);
-    const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const g=cv.getContext("2d");
-    const ls=(px)=>{ if("letterSpacing" in g) g.letterSpacing=px+"px"; };
-    g.fillStyle=C.verde; g.fillRect(0,0,W,H);
-
-    // topo: marca à esquerda, assinatura à direita
-    const LW=190, lg=tint(logo,C.bege,LW), top=270;
-    g.drawImage(lg,M,top);
-    g.textAlign="right"; g.textBaseline="alphabetic"; g.fillStyle=C.dourado; g.font=`italic 500 46px ${SERIF}`; ls(0);
-    g.fillText("Uma obra por dia.",W-M,top+lg.height);
-    g.fillStyle=C.salvia; g.font=`600 24px ${SANS}`; ls(5); g.fillText("OBRA DO DIA",W-M,top+lg.height-62); ls(0);
-
-    // bloco de texto, de baixo para cima
-    g.textAlign="left"; const maxW=W-2*M, bottom=1600;
-    g.font=`500 72px ${SERIF}`; const title=wrap(g,w.t,maxW,2);
-    g.font=`italic 500 44px ${SERIF}`; const about=wrap(g,w.about,maxW,5);
-    const tH=title.length*80, aH=about.length*58;
-    const total=tH+14+38+44+4+34+aH;
-    let y=bottom-total;
-    const textTop=y;
-
-    // obra: ocupa o espaço entre a marca e o texto
-    const artTop=top+lg.height+60, artBottom=textTop-64, boxW=maxW, boxH=Math.min(780,artBottom-artTop);
     const iw=art.img.width||art.img.naturalWidth, ih=art.img.height||art.img.naturalHeight;
-    const s=Math.min(boxW/iw,boxH/ih), dw=Math.round(iw*s), dh=Math.round(ih*s);
-    const dx=Math.round((W-dw)/2), dy=Math.round(artTop+(boxH-dh)/2);
-    g.save(); g.shadowColor="rgba(0,0,0,.5)"; g.shadowBlur=60; g.shadowOffsetY=18; g.fillStyle="#000"; g.fillRect(dx,dy,dw,dh); g.restore();
-    g.drawImage(art.img,dx,dy,dw,dh);
 
-    // título, ficha e explicação
-    g.fillStyle=C.bege; g.font=`500 72px ${SERIF}`;
-    title.forEach((l,i)=>g.fillText(l,M,y+66+i*80)); y+=tH+14;
-    g.fillStyle=C.salvia; g.font=`500 30px ${SANS}`;
-    g.fillText(`${dep.artist.name} · ${w.y}`,M,y+28); y+=38+44;
-    g.fillStyle=C.vinho; g.fillRect(M,y-30,120,4); y+=4+34-30+30;
-    g.fillStyle=C.bege; g.font=`italic 500 44px ${SERIF}`;
-    about.forEach((l,i)=>g.fillText(l,M,y+i*58));
+    // fundo: a obra cobrindo a tela inteira, com véus para o texto e a marca
+    const bg=document.createElement("canvas"); bg.width=W; bg.height=H; const bgc=bg.getContext("2d");
+    const s=Math.max(W/iw,H/ih), dw=iw*s, dh=ih*s;
+    bgc.drawImage(art.img,(W-dw)/2,(H-dh)/2,dw,dh);
+    const vb=bgc.createLinearGradient(0,0,0,H); vb.addColorStop(0,"rgba(20,37,31,.55)"); vb.addColorStop(.42,"rgba(20,37,31,0)"); vb.addColorStop(1,"rgba(20,37,31,.25)"); bgc.fillStyle=vb; bgc.fillRect(0,0,W,H);
 
-    // rodapé discreto: museu, crédito da imagem e endereço
-    g.fillStyle=C.salvia; g.font=`500 22px ${SANS}`; g.textAlign="left";
-    g.fillText(`${w.mus}, ${w.city}`,M,1640);
-    g.fillText(art.credit,M,1676);
-    g.textAlign="right"; g.fillText(SITE,W-M,1676);
+    const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const g=cv.getContext("2d");
+    const ls=px=>{ if("letterSpacing" in g) g.letterSpacing=px+"px"; };
+    g.drawImage(bg,0,0);
+
+    // topo: marca e rótulo
+    const lg=tint(logo,C.bege,150); g.drawImage(lg,M,150);
+    g.textAlign="right"; g.fillStyle=C.dourado; g.font=`600 24px ${SANS}`; ls(5); g.fillText("OBRA DO DIA",W-M,190); ls(0);
+
+    // medidas do texto (a fonte já está carregada)
+    const PAD=56, TW=W-2*64-2*PAD, CARD_X=64, CARD_W=W-128, CARD_BOTTOM=1640;
+    g.textAlign="left";
+    g.font=`600 58px ${SERIF}`; const title=wrap(g,w.t,TW,2);
+    g.font=`500 31px ${SANS}`; const about=wrap(g,w.about,TW,4);
+    const curio=(w.facts&&w.facts[0])||"";
+    g.font=`italic 500 42px ${SERIF}`; const curioLines=curio?wrap(g,curio,TW,3):[];
+    const H_TITLE=title.length*66, H_META=34, H_ABOUT=about.length*46, H_CURIO=curioLines.length*52;
+    const innerH=H_TITLE+14+H_META+36+H_ABOUT+(curioLines.length?40+30+14+H_CURIO:0)+36+24;
+    const CARD_H=innerH+2*PAD, CARD_Y=CARD_BOTTOM-CARD_H;
+
+    // cartão de vidro: borra o fundo por baixo, tinge de verde e acende a borda
+    g.save(); roundRect(g,CARD_X,CARD_Y,CARD_W,CARD_H,56); g.clip();
+    g.filter="blur(34px)"; g.drawImage(bg,0,0); g.filter="none";
+    g.fillStyle="rgba(27,47,40,.58)"; g.fillRect(CARD_X,CARD_Y,CARD_W,CARD_H);
+    const hl=g.createLinearGradient(CARD_X,CARD_Y,CARD_X+CARD_W*.6,CARD_Y+CARD_H*.5); hl.addColorStop(0,"rgba(233,224,207,.22)"); hl.addColorStop(1,"rgba(233,224,207,0)"); g.fillStyle=hl; g.fillRect(CARD_X,CARD_Y,CARD_W,CARD_H);
+    g.restore();
+    roundRect(g,CARD_X,CARD_Y,CARD_W,CARD_H,56); g.strokeStyle="rgba(233,224,207,.38)"; g.lineWidth=2.5; g.stroke();
+
+    // conteúdo do cartão
+    let y=CARD_Y+PAD;
+    g.fillStyle=C.bege; g.font=`600 58px ${SERIF}`;
+    title.forEach((l,i)=>g.fillText(l,CARD_X+PAD,y+50+i*66)); y+=H_TITLE+14;
+    g.fillStyle=C.salvia; g.font=`500 26px ${SANS}`;
+    g.fillText(`${dep.artist.name} · ${w.y}`,CARD_X+PAD,y+26); y+=H_META+36;
+    g.fillStyle=C.bege; g.font=`500 31px ${SANS}`;
+    about.forEach((l,i)=>g.fillText(l,CARD_X+PAD,y+i*46+24)); y+=H_ABOUT;
+    if(curioLines.length){
+      y+=40; g.fillStyle=C.dourado; g.font=`600 22px ${SANS}`; ls(5); g.fillText("VOCÊ SABIA?",CARD_X+PAD,y+22); ls(0); y+=30+14;
+      g.fillStyle=C.bege; g.font=`italic 500 42px ${SERIF}`;
+      curioLines.forEach((l,i)=>g.fillText(l,CARD_X+PAD,y+i*52+36));
+    }
+    // rodapé do cartão: crédito e endereço
+    g.fillStyle=C.salvia; g.font=`500 20px ${SANS}`;
+    g.fillText(`${w.mus}, ${w.city} · ${art.credit}`,CARD_X+PAD,CARD_BOTTOM-PAD-4);
     return cv;
   }
 
