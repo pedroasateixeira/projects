@@ -1,10 +1,10 @@
 /* Service worker da Galeria de Bolso: modo offline e aviso diário. */
 importScripts("js/data.js","js/daily.js");
 
-const V="galeria-v11", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
+const V="galeria-v12", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
 const SHELL=["./","index.html","manifest.webmanifest","privacidade.html","termos.html",
   "css/style.css","css/fonts.css","css/doc.css","fonts/manrope.woff2","fonts/cormorant-garamond.woff2","fonts/cormorant-garamond-italic.woff2",
-  "js/boot.js","js/data.js","js/daily.js","js/storage.js","js/share.js","js/story.js","js/firebase-config.js","js/pwa.js","js/nav.js","js/notify.js",
+  "js/boot.js","js/data.js","js/imagens.js","js/daily.js","js/storage.js","js/share.js","js/story.js","js/firebase-config.js","js/pwa.js","js/nav.js","js/notify.js",
   "js/cloud.js","js/app.js","js/settings.js","js/views.js","js/auth.js","js/profile.js",
   "img/logo.png","img/logo-verde.png","icon-192.png","icon-512.png"];
 
@@ -35,6 +35,16 @@ self.addEventListener("fetch",e=>{
     return;
   }
   if(u.origin!==location.origin) return;     // login, banco de dados e demais sites: direto na rede
+  if(u.pathname.includes("/img/obras/")){    // imagens próprias das obras: cache limitado, como as da Wikipédia
+    e.respondWith((async()=>{
+      const c=await caches.open(RT), hit=await c.match(r);
+      if(hit) return hit;
+      const res=await fetch(r);
+      if(res.ok){ c.put(r,res.clone()).then(trim); }
+      return res;
+    })());
+    return;
+  }
   const fresh=r.mode==="navigate"||["script","style","manifest"].includes(r.destination);
   e.respondWith((async()=>{
     const c=await caches.open(V), hit=await c.match(r,{ignoreSearch:r.mode==="navigate"});

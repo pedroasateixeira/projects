@@ -1,7 +1,8 @@
 /* Compartilhar uma obra: abre a folha de compartilhar do celular (WhatsApp,
    Instagram, mensagens...). Sem suporte, copia o link. O link abre direto na obra. */
 const GBShare={
-  link(id){ return location.origin+location.pathname+"#obra-"+id; },
+  /* Página própria da obra (o/<id>.html): mostra a prévia da obra no WhatsApp e nas redes. */
+  link(id){ return location.origin+location.pathname.replace(/[^/]*$/,"")+"o/"+id+".html"; },
   text(w,artist){ return `${w.t} (${w.y}), de ${artist.name}. Vi na Galeria de Bolso:`; },
   /* Resultado: "shared" | "cancel" | "copied" | "fail" */
   async share(w,artist){

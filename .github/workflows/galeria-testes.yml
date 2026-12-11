@@ -4,6 +4,7 @@ name: Galeria · testes
 
 on:
   push:
+    branches: [main]
     paths: ["galeria/**", "tools/galeria/**", ".github/workflows/galeria-*.yml"]
   pull_request:
     paths: ["galeria/**", "tools/galeria/**", ".github/workflows/galeria-*.yml"]
@@ -31,6 +32,8 @@ jobs:
           cache: npm
           cache-dependency-path: tools/galeria/package-lock.json
       - run: npm ci
+      - name: Páginas de compartilhamento em dia com o acervo
+        run: npm run paginas:checar
       - run: npx playwright install --with-deps chromium
       - name: Testes de ponta a ponta (navegação, conta, conteúdo, acessibilidade, offline)
         run: npx playwright test --trace off

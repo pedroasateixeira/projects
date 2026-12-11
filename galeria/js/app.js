@@ -72,6 +72,7 @@ function slot(){ return new Promise(r=>{ if(active<4){ active++; r(); } else wai
 function release(){ const n=waiting.shift(); if(n) n(); else active--; }
 function urlFor(res,want){
   if(!res) return [];
+  if(res.own) return [`${res.own}-${want<=500?480:1200}.webp?v=${res.v}`];      // imagem própria (img/obras)
   const out=[];
   if(res.ow&&res.ow<=want) out.push(res.orig);
   else if(res.thumb) out.push(res.thumb.replace(/\/\d+px-([^/]+)$/,`/${want}px-$1`));
@@ -79,7 +80,9 @@ function urlFor(res,want){
   if(res.orig&&res.ow&&res.ow<=3000) out.push(res.orig);
   return [...new Set(out)];
 }
+const ownImg=w=>typeof OWN_IMG!=="undefined"&&OWN_IMG[w.id]||null;
 async function imageFor(w){
+  const own=ownImg(w); if(own) return {own:"img/obras/"+w.id,v:own.v};       // servida pelo próprio app: rápida e offline
   if(w.rights||IMG_BLOCKED) return null;
   if(IMG[w.id]!==undefined) return IMG[w.id];
   if(imgWaiters.has(w.id)) return imgWaiters.get(w.id);
@@ -241,6 +244,7 @@ function placardHTML(w){
     <h1 class="p-title">${esc(w.t)}</h1>
     ${w.o&&norm(w.o)!==norm(w.t)?`<p class="p-orig">${esc(w.o)}</p>`:`<p class="p-orig"></p>`}
     <dl class="p-meta"><dt>Data</dt><dd>${esc(w.y)}</dd><dt>Técnica</dt><dd>${esc(w.tech)}</dd><dt>Onde está</dt><dd>${esc(w.mus)}, ${esc(w.city)}</dd></dl>
+    ${ownImg(w)?`<p class="p-credit">Imagem: ${esc(ownImg(w).cr)} · <a href="${esc(ownImg(w).src)}" target="_blank" rel="noopener">ver fonte</a></p>`:""}
     <div class="p-tags"><button class="tag" data-room="${p.id}" style="--c:${p.wall}"><i></i>${esc(p.name)}</button><button class="tag" data-theme-go="${esc(w.th)}">${esc(w.th[0].toUpperCase()+w.th.slice(1))}</button><button class="tag" data-artist="${w.a}">Mais de ${esc(a.name.split(",")[0])}</button></div>
     <div class="p-actions">
       <button class="btn seal" data-fav="${w.id}" aria-pressed="${FAV.has(w.id)}"><span class="wax">${ICON.seal}</span><span class="fav-t">${FAV.has(w.id)?"Obra guardada":"Guardar obra"}</span></button>

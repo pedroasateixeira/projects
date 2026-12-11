@@ -23,7 +23,7 @@ const GBStory=(()=>{
   }
   /* Primeira imagem que carrega com CORS (necessário para o canvas poder exportar). */
   async function artwork(w,dep){
-    try{ for(const u of await dep.imageUrls(w)){ try{ return {img:await loadImg(u,true),credit:"Imagem: Wikimedia Commons"}; }catch(e){} } }catch(e){}
+    try{ for(const u of await dep.imageUrls(w)){ try{ return {img:await loadImg(u,true),credit:typeof OWN_IMG!=="undefined"&&OWN_IMG[w.id]?"Imagem: "+OWN_IMG[w.id].cr:"Imagem: Wikimedia Commons"}; }catch(e){} } }catch(e){}
     const cv=document.createElement("canvas"); cv.width=904; cv.height=620; dep.drawStudy(cv,w);
     return {img:cv,credit:"Estudo de cores inspirado na obra"};
   }

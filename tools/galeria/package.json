@@ -6,10 +6,12 @@
   "scripts": {
     "test": "playwright test",
     "imagens": "node scripts/imagens.mjs",
-    "paginas": "node scripts/paginas.mjs"
+    "paginas": "node scripts/paginas.mjs",
+    "paginas:checar": "node scripts/paginas.mjs --checar"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
-    "axe-core": "4.10.3"
+    "axe-core": "4.10.3",
+    "sharp": "^0.34.5"
   }
 }
