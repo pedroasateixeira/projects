@@ -124,6 +124,19 @@
             <label class="btn" for="bk-import">Importar arquivo</label><input type="file" id="bk-import" accept=".json,application/json" hidden>
           </div>
         </div>
+        <div class="set-card">
+          <b>Conta</b>
+          <div id="acc-out">
+            <p class="set-note">Entre com o Google para ter suas favoritas em todos os seus aparelhos. É opcional.</p>
+            <div class="set-row" style="margin-top:12px"><button class="btn" id="acc-login" type="button">Entrar com Google</button></div>
+            <p class="set-note set-err" id="acc-err" role="alert"></p>
+          </div>
+          <div id="acc-in" hidden>
+            <div class="acc-who"><img id="acc-photo" alt="" width="44" height="44" referrerpolicy="no-referrer" hidden><div><b id="acc-name"></b><p class="set-note" id="acc-mail"></p></div></div>
+            <p class="set-note" id="acc-status" aria-live="polite"></p>
+            <div class="set-row" style="margin-top:12px"><button class="btn" id="acc-logout" type="button">Sair</button></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -143,8 +156,10 @@
 <script src="js/daily.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/share.js"></script>
+<script src="js/firebase-config.js"></script>
 <script src="js/pwa.js"></script>
 <script src="js/notify.js"></script>
+<script src="js/cloud.js"></script>
 <script src="js/app.js"></script>
 <script src="js/settings.js"></script>
 </body></html>
