@@ -63,24 +63,13 @@ if(exp){
 /* ---------- Conta (login Google) ---------- */
 const accOut=$("#acc-out"), accIn=$("#acc-in");
 if(accOut){
-  const ERR={
-    "auth/popup-closed-by-user":"Login cancelado.",
-    "auth/cancelled-popup-request":"Login cancelado.",
-    "auth/popup-blocked":"O navegador bloqueou a janela de login. Libere pop-ups para este site e tente de novo.",
-    "auth/unauthorized-domain":"Falta autorizar este endereço no Firebase (Authentication → Configurações → Domínios autorizados).",
-    "auth/operation-not-allowed":"O login com Google ainda não foi ativado no Firebase.",
-    "auth/network-request-failed":"Sem conexão. Tente de novo quando estiver online.",
-    network:"Sem conexão. Tente de novo quando estiver online.",
-    "permission-denied":"O Firebase recusou salvar. Confira as regras do Firestore.",
-    "not-found":"O banco de dados do Firebase ainda não foi criado (Firestore Database).",
-    unavailable:"Sem conexão com o servidor. Suas favoritas continuam salvas neste aparelho."
-  };
   const render=st=>{
+    if(!st.signedIn&&!st.known&&GBCloud.cached()) return;   // ainda confirmando a sessão
     accOut.hidden=!!st.signedIn; accIn.hidden=!st.signedIn;
     if(st.signedIn){
       $("#acc-name").textContent=st.name||"Conta Google"; $("#acc-mail").textContent=st.email;
       const ph=$("#acc-photo"); if(st.photo){ ph.src=st.photo; ph.hidden=false; } else ph.hidden=true;
-      $("#acc-status").textContent=st.error?(ERR[st.error]||"Não foi possível sincronizar agora."):st.syncing?"Sincronizando...":"Favoritas sincronizadas entre seus aparelhos.";
+      $("#acc-status").textContent=st.error?GBCloud.errorText(st.error):st.syncing?"Sincronizando...":"Favoritas sincronizadas entre seus aparelhos.";
     }
   };
   GBCloud.subscribe(render);
@@ -89,7 +78,7 @@ if(accOut){
   $("#acc-login").addEventListener("click",async e=>{
     const b=e.currentTarget; b.disabled=true; $("#acc-err").textContent="";
     const r=await GBCloud.signIn(); b.disabled=false;
-    if(!r.ok) $("#acc-err").textContent=ERR[r.code]||"Não foi possível entrar ("+r.code+").";
+    if(!r.ok) $("#acc-err").textContent=GBCloud.errorText(r.code);
   });
   $("#acc-logout").addEventListener("click",async()=>{ await GBCloud.signOut(); G.toast("Você saiu da conta"); });
   GBCloud.init(G);
