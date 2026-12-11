@@ -109,3 +109,32 @@ test("manifesto do app instalável", async ({ request }) => {
   expect(m.icons.map(i => i.sizes)).toEqual(expect.arrayContaining(["192x192", "512x512"]));
   for (const i of m.icons) expect((await request.get(i.src)).ok(), i.src).toBe(true);
 });
+
+test.describe("cabeçalhos de segurança do Firebase Hosting", () => {
+  // aplica a política de segurança (CSP) do firebase.json em cada resposta do servidor local
+  const cfg = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../../../firebase.json"), "utf8"));
+  const csp = cfg.hosting.headers[0].headers.find(h => h.key === "Content-Security-Policy").value
+    .replace(/;\s*upgrade-insecure-requests/, "");   // o servidor local é http
+  test.use({ comImagens: true, serviceWorkers: "allow" });
+
+  test("a política de segurança não bloqueia nada do app", async ({ page, context }) => {
+    await context.route("http://127.0.0.1:*/**", async r => {
+      const res = await r.fetch();
+      const h = { ...res.headers() };
+      if ((h["content-type"] || "").includes("text/html")) h["content-security-policy"] = csp;
+      r.fulfill({ response: res, headers: h });
+    });
+    await page.addInitScript(() => { window.__csp = []; addEventListener("securitypolicyviolation", e => __csp.push(`${e.violatedDirective} ${e.blockedURI}`)); });
+    await page.goto("./");
+    await page.click('#welcome [data-provider="google"]');
+    await expect(page.locator("#welcome")).toBeHidden();
+    await page.click('.tabbar a[href="#acervo"]');
+    await expect(page.locator("#grid img.on").first()).toBeVisible();
+    await page.goto("o/mona-lisa.html");
+    await expect(page.locator("#viewer")).toBeVisible();
+    expect(await page.evaluate(() => window.__csp)).toEqual([]);
+    // e a política está mesmo ativa: um endereço fora da lista é bloqueado
+    await page.evaluate(() => fetch("https://exemplo.invalid/x").catch(() => {}));
+    await expect.poll(() => page.evaluate(() => window.__csp.join())).toContain("connect-src");
+  });
+});

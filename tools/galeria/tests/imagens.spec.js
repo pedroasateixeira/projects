@@ -23,7 +23,7 @@ test.describe("imagens próprias", () => {
     await visitante(page);
     await page.goto("./");
     const problemas = await page.evaluate(() => Object.entries(OWN_IMG).flatMap(([id, o]) => {
-      const w = W[id] || WORKS.find(x => x.id === id), p = [];
+      const w = WORKS.find(x => x.id === id), p = [];
       if (!w) p.push(`${id}: obra não existe`);
       else if (w.rights) p.push(`${id}: obra protegida não pode ter imagem`);
       if (!o.cr || !o.src || !o.v) p.push(`${id}: sem crédito, fonte ou versão`);

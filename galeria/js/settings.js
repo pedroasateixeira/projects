@@ -12,8 +12,9 @@ if(on){
   hour.value=GBNotify.settings().hour;
 
   const NOTES={
-    unsupported:"Este navegador não permite avisos. No Android, use o Chrome.",
-    denied:"As notificações estão bloqueadas. Libere em Configurações do site, no Chrome, e tente de novo.",
+    unsupported:"Este navegador não permite avisos. No iPhone, adicione o app à Tela de Início (Compartilhar → Adicionar à Tela de Início) e ative por lá. No Android, use o Chrome.",
+    push:"Ativo. A obra do dia chega no horário escolhido, mesmo com o app fechado.",
+    denied:"As notificações estão bloqueadas. Libere nos ajustes do navegador (ou do iPhone, em Ajustes → Notificações) e tente de novo.",
     off:"Receba um aviso por dia com a obra do dia.",
     on:"Ativo. O Chrome decide o minuto exato, então o aviso pode chegar um pouco depois do horário.",
     "on-limited":"Ligado, mas o aviso com o app fechado só funciona com o app instalado no Chrome. Instale e ligue de novo."

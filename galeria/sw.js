@@ -1,10 +1,10 @@
 /* Service worker da Galeria de Bolso: modo offline e aviso diário. */
 importScripts("js/data.js","js/daily.js");
 
-const V="galeria-v12", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
+const V="galeria-v13", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
 const SHELL=["./","index.html","manifest.webmanifest","privacidade.html","termos.html",
   "css/style.css","css/fonts.css","css/doc.css","fonts/manrope.woff2","fonts/cormorant-garamond.woff2","fonts/cormorant-garamond-italic.woff2",
-  "js/boot.js","js/data.js","js/imagens.js","js/daily.js","js/storage.js","js/share.js","js/story.js","js/firebase-config.js","js/pwa.js","js/nav.js","js/notify.js",
+  "js/boot.js","js/erros.js","js/data.js","js/imagens.js","js/daily.js","js/storage.js","js/share.js","js/story.js","js/firebase-config.js","js/pwa.js","js/nav.js","js/notify.js",
   "js/cloud.js","js/app.js","js/settings.js","js/views.js","js/auth.js","js/profile.js",
   "img/logo.png","img/logo-verde.png","icon-192.png","icon-512.png"];
 
@@ -60,7 +60,7 @@ async function readState(n,d){ try{ const c=await caches.open(STATE), r=await c.
 async function writeState(n,o){ const c=await caches.open(STATE); await c.put(stateUrl(n),new Response(JSON.stringify(o),{headers:{"content-type":"application/json"}})); }
 
 async function dailyNotice(){
-  const s=await readState("settings",null); if(!s||!s.on) return;
+  const s=await readState("settings",null); if(!s||!s.on||s.push) return;   // com o servidor, quem avisa é ele
   const now=new Date(); if(now.getHours()<(s.hour??8)) return;
   const n=dayNum(now); if(await readState("last",0)===n) return;
   const m=noticeFor(n);
@@ -68,6 +68,17 @@ async function dailyNotice(){
   await writeState("last",n);
 }
 self.addEventListener("periodicsync",e=>{ if(e.tag===TAG) e.waitUntil(dailyNotice()); });
+
+/* Aviso enviado pelo servidor (Firebase Cloud Messaging, mensagem só com dados). */
+self.addEventListener("push",e=>{
+  let p={}; try{ p=e.data?e.data.json():{}; }catch(_){ p={body:e.data&&e.data.text()}; }
+  const d=p.data||p.notification||p;
+  const n=dayNum(new Date());
+  e.waitUntil(self.registration.showNotification(d.title||"Galeria de Bolso",{
+    body:d.body||"", icon:"icon-192.png", badge:"icon-192.png", tag:d.tag||TAG,
+    image:d.image||undefined, data:{url:d.url||"./"}
+  }).then(()=>writeState("last",n)));
+});
 
 self.addEventListener("notificationclick",e=>{
   e.notification.close();

@@ -59,7 +59,13 @@ const GBCloud=(()=>{
     if(fb) return fb;
     const [A,Au,F]=await Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-auth.js"),import(SDK+"firebase-firestore.js")]);
     const app=A.initializeApp(GB_FIREBASE);
-    fb={Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};
+    let appCheck=null, AC=null;
+    // App Check: prova para o Firebase que o pedido vem do app de verdade (antes de abrir o banco)
+    if(typeof GB_SERVER!=="undefined"&&GB_SERVER.appCheckKey){
+      try{ AC=await import(SDK+"firebase-app-check.js"); appCheck=AC.initializeAppCheck(app,{provider:new AC.ReCaptchaEnterpriseProvider(GB_SERVER.appCheckKey),isTokenAutoRefreshEnabled:true}); }
+      catch(e){ console.warn("App Check indisponível:",e); }
+    }
+    fb={app,Au,F,AC,appCheck,auth:Au.getAuth(app),db:F.getFirestore(app)};
     try{ fb.auth.languageCode="pt-BR"; }catch(e){}            // e-mails do Firebase em português
     Au.onAuthStateChanged(fb.auth,async u=>{
       user=u; known=true;
@@ -130,9 +136,22 @@ const GBCloud=(()=>{
     const p=new fb.Au.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"}); return p;
   }
 
+  /* ---------- aviso diário pelo servidor (Firebase Cloud Messaging) ---------- */
+  async function messaging(){
+    const f=await load(); const M=await import(SDK+"firebase-messaging.js");
+    if(!(await M.isSupported())) return null;
+    f.M=M; f.msg=f.msg||M.getMessaging(f.app); return f;
+  }
+
   return {
     state,
     providers:()=>AUTH,
+    /* Token deste aparelho para receber avisos; null se o navegador não aceita. */
+    async pushToken(reg,vapidKey){ const f=await messaging(); return f?f.M.getToken(f.msg,{vapidKey,serviceWorkerRegistration:reg}):null; },
+    async deletePushToken(){ const f=await messaging(); if(f) await f.M.deleteToken(f.msg); },
+    /* Credenciais para chamar as funções do servidor. */
+    async idToken(){ return fb&&fb.auth.currentUser?fb.auth.currentUser.getIdToken():null; },
+    async appCheckToken(){ if(!fb||!fb.appCheck) return null; try{ return (await fb.AC.getToken(fb.appCheck,false)).token; }catch(e){ return null; } },
     errorText:code=>ERR[code]||"Não foi possível concluir agora. Tente de novo em instantes.",
     cached:()=>GBStore.get(ACCOUNT,null),
     subscribe(f){ subs.add(f); return ()=>subs.delete(f); },

@@ -9,6 +9,8 @@ galeria/
 ├── index.html              estrutura da página (metadados, telas, folhas de conta)
 ├── privacidade.html        Política de Privacidade (LGPD) — rascunho para revisão jurídica
 ├── termos.html             Termos de Uso — rascunho para revisão jurídica
+├── o/<id>.html             página de cada obra para compartilhar (prévia no WhatsApp/redes); gerada
+├── sitemap.xml, robots.txt gerados junto com as páginas das obras
 ├── css/
 │   ├── fonts.css           fontes do manual servidas pelo próprio app (fonts/)
 │   ├── style.css           todo o visual do app
@@ -16,15 +18,18 @@ galeria/
 ├── fonts/                  Cormorant Garamond e Manrope (woff2) + licenças SIL OFL
 ├── js/
 │   ├── boot.js             roda antes de a página aparecer: tela inicial e boas-vindas (sem saltos)
+│   ├── erros.js            envia erros inesperados ao servidor (sem dados pessoais), se ligado
 │   ├── data.js             acervo: PERIODS, ARTISTS, WORKS e SENSITIVE (obras com nudez artística)
+│   ├── imagens.js          imagens próprias das obras com créditos e licenças (gerado)
+│   ├── abrir.js            páginas o/<id>.html: levam direto à obra no app
 │   ├── daily.js            obra do dia + texto do aviso (usado também pelo sw.js)
 │   ├── storage.js          leitura e gravação no aparelho
 │   ├── share.js            compartilhar uma obra
 │   ├── story.js            imagem do story (1080×1920) com a obra, explicação e marca
-│   ├── firebase-config.js  configuração pública do Firebase e formas de entrar ativas (GB_AUTH)
+│   ├── firebase-config.js  configuração pública do Firebase, formas de entrar (GB_AUTH) e servidor (GB_SERVER)
 │   ├── pwa.js              service worker, aviso de versão nova e origem da visita (?origem=)
 │   ├── nav.js              histórico: o botão voltar fecha o que está aberto e depois volta a Hoje
-│   ├── notify.js           lembrete diário
+│   ├── notify.js           lembrete diário (pelo servidor, ou pelo próprio aparelho)
 │   ├── cloud.js            conta (Google, Apple, e-mail), favoritas na nuvem, cadastro (lead), exclusão
 │   ├── app.js              a galeria: telas, visualizador, quiz, favoritas, imagens, filtro de nudez
 │   ├── settings.js         Ajustes: lembrete, conteúdo, backup e conta
@@ -34,14 +39,33 @@ galeria/
 ├── firebase/
 │   ├── firestore.rules     regras do banco (cada pessoa só acessa os próprios dados, com validação)
 │   └── LEIA-ME.md          o que configurar no Firebase, passo a passo
-├── firebase.json           hospedagem no Firebase com cabeçalhos de segurança (fase de produção)
 ├── img/                    logotipos, imagem de compartilhamento (og.png)
+│   └── obras/              imagens próprias das obras (WebP 480 e 1200, prévias og/), geradas
 ├── sw.js                   modo offline, cache de imagens com limite e aviso diário
 └── manifest.webmanifest    nome, cores, ícones e atalhos do app
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo, inclua-o na lista `SHELL` do `sw.js` e troque o número da versão (`galeria-v10`).
+Ao criar um arquivo novo, inclua-o na lista `SHELL` do `sw.js` e troque o número da versão (`galeria-v13`).
+
+Fora desta pasta:
+
+```
+firebase.json, .firebaserc      hospedagem (cabeçalhos de segurança, rotas /api), regras e funções
+tools/galeria/
+├── tests/                      testes de ponta a ponta (Playwright) com Firebase e Wikipédia simulados
+├── scripts/imagens.mjs         imagens próprias a partir do Wikimedia Commons (só licenças livres)
+├── scripts/paginas.mjs         páginas o/<id>.html, sitemap e endereço do site (site.json)
+├── functions/                  funções do servidor: aviso diário, cadastros no Brevo, limpeza, erros
+└── dados/imagens.json          créditos e licenças de cada imagem (gerado)
+.github/workflows/
+├── galeria-publicar.yml        testes + publicação no Firebase Hosting (prévia em cada PR)
+├── galeria-testes.yml          testes (chamado pelo de cima, ou à mão)
+└── galeria-imagens.yml         busca e converte imagens novas quando o acervo muda
+```
+
+Rodar os testes: `cd tools/galeria && npm ci && npm test` (e `npm run test:unidade`).
+Depois de mudar o acervo: `npm run paginas` (o workflow de imagens faz isso sozinho).
 
 ## Visual
 
@@ -64,8 +88,9 @@ principais. Cormorant Garamond nos títulos e Manrope na interface e nos textos.
 
 ## Firebase
 
-Passo a passo em `firebase/LEIA-ME.md`: publicar as regras novas, ligar o login com e-mail,
-configurar a Apple, restringir a chave e ver os leads.
+Passo a passo em `firebase/LEIA-ME.md`: regras, login com e-mail, chave restrita, publicação
+automática no Firebase Hosting, plano Blaze com alerta de custo, funções do servidor, aviso diário,
+Brevo, App Check, erros e login com a Apple.
 
 ## Curadoria
 

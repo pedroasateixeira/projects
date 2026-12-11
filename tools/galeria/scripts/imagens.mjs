@@ -71,21 +71,28 @@ async function pedir(url, tipo = "json", tentativas = 4) {
   }
 }
 
-/* Acha o arquivo do Commons da obra. Devolve o título "File:..." ou um motivo. */
-export async function acharArquivo(w, artista) {
+/* Nome do arquivo no Commons a partir de um endereço de imagem (original ou miniatura). */
+export function arquivoDaUrl(src) {
+  const m = String(src || "").match(/\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/);
+  return m ? "File:" + decodeURIComponent(m[1]).replace(/_/g, " ") : null;
+}
+
+/* Candidatos a arquivo do Commons para a obra, na ordem de preferência:
+   a imagem principal do verbete da Wikipédia e, depois, a busca no Commons. */
+export async function candidatos(w, artista) {
+  const lista = [], notas = [];
   if (w.wiki) {
     const j = await pedir(`https://${w.wl || "en"}.wikipedia.org/api/rest_v1/page/summary/` + encodeURIComponent(w.wiki.replace(/ /g, "_")));
-    const src = j && j.originalimage && j.originalimage.source;
-    if (src) {
-      // arquivos guardados na própria Wikipédia (fora do Commons) costumam ser de uso restrito
-      if (!/\/wikipedia\/commons\//.test(src)) return { motivo: "imagem fora do Commons (uso restrito)" };
-      return { titulo: "File:" + decodeURIComponent(src.split("/").pop()) };
-    }
+    const src = j && ((j.originalimage && j.originalimage.source) || (j.thumbnail && j.thumbnail.source));
+    const t = arquivoDaUrl(src);
+    // arquivos guardados na própria Wikipédia (fora do Commons) costumam ser de uso restrito
+    if (t) lista.push(t); else if (src) notas.push("imagem do verbete fora do Commons");
   }
   const q = encodeURIComponent(w.cq || `${w.o || w.t} ${artista}`);
-  const j = await pedir(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrsearch=${q}&gsrlimit=1`);
-  const pg = j && j.query && Object.values(j.query.pages)[0];
-  return pg ? { titulo: pg.title } : { motivo: "imagem não encontrada" };
+  const j = await pedir(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrsearch=${q}&gsrlimit=2`);
+  const achados = j && j.query ? Object.values(j.query.pages).sort((a, b) => (a.index || 0) - (b.index || 0)).map(p => p.title) : [];
+  for (const t of achados) if (!lista.includes(t)) lista.push(t);
+  return { lista, notas };
 }
 
 async function infoArquivo(titulo) {
@@ -152,17 +159,26 @@ async function principal() {
   for (const w of fila) {
     try {
       const art = ARTISTS[w.a] ? ARTISTS[w.a].name : "";
-      const achou = await acharArquivo(w, art);
-      if (!achou.titulo) { ind.puladas[w.id] = achou.motivo; rel.puladas.push(`${w.id}: ${achou.motivo}`); continue; }
-      const info = await infoArquivo(achou.titulo);
-      if (!info) { ind.puladas[w.id] = "arquivo sem dados no Commons"; rel.puladas.push(`${w.id}: arquivo sem dados`); continue; }
-      const lic = licenca(info.extmetadata);
-      if (!lic.ok) { ind.puladas[w.id] = lic.motivo; rel.puladas.push(`${w.id}: ${lic.motivo}`); continue; }
+      const { lista, notas } = await candidatos(w, art);
+      let titulo = null, info = null, lic = null;
+      const motivos = [...notas];
+      for (const t of lista) {
+        const i = await infoArquivo(t);
+        if (!i || !i.url) { motivos.push(`sem dados: ${t}`); continue; }
+        if (!/^image\/(jpeg|png|tiff|webp)/.test(i.mime || "image/jpeg")) { motivos.push(`formato ${i.mime}: ${t}`); continue; }
+        const l = licenca(i.extmetadata);
+        if (!l.ok) { motivos.push(`${l.motivo}: ${t}`); continue; }
+        titulo = t; info = i; lic = l; break;
+      }
+      if (!info) {
+        const m = motivos.length ? motivos.join("; ").slice(0, 300) : "imagem não encontrada";
+        ind.puladas[w.id] = m; rel.puladas.push(`${w.id}: ${m}`); continue;
+      }
       const url = info.thumburl && info.width > 1920 ? info.thumburl : info.url;
       const buf = await pedir(url, "bin");
       if (!buf) throw new Error("download falhou");
       const img = await gerar(buf, w.id, logo);
-      ind.obras[w.id] = { ...img, arquivo: achou.titulo, pagina: info.descriptionurl, licenca: lic.nome, autor: lic.autor, url_licenca: lic.url_lic, credito: credito(lic) };
+      ind.obras[w.id] = { ...img, arquivo: titulo, pagina: info.descriptionurl, licenca: lic.nome, autor: lic.autor, url_licenca: lic.url_lic, credito: credito(lic) };
       delete ind.puladas[w.id];
       rel.novas.push(w.id);
       console.log(`✓ ${w.id} (${lic.nome})`);

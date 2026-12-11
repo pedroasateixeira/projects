@@ -1,0 +1,47 @@
+{
+  "firestore": { "rules": "galeria/firebase/firestore.rules" },
+  "hosting": {
+    "public": "galeria",
+    "ignore": ["firebase/**", "README.md", "**/.*", "**/node_modules/**"],
+    "cleanUrls": false,
+    "trailingSlash": false,
+    "rewrites": [
+      { "source": "/api/registrarAviso", "function": { "functionId": "registrarAviso", "region": "southamerica-east1" } },
+      { "source": "/api/registrarErro", "function": { "functionId": "registrarErro", "region": "southamerica-east1" } }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://appleid.cdn-apple.com https://www.google.com/recaptcha/; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://southamerica-east1-galeria-de-bolso.cloudfunctions.net https://*.wikipedia.org https://commons.wikimedia.org https://upload.wikimedia.org; img-src 'self' data: blob: https://upload.wikimedia.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://galeria-de-bolso.firebaseapp.com https://accounts.google.com https://appleid.apple.com https://www.google.com/recaptcha/ https://recaptcha.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" },
+          { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+          { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" }
+        ]
+      },
+      {
+        "source": "**/*.@(html|js|css|webmanifest|json|xml|txt)",
+        "headers": [ { "key": "Cache-Control", "value": "no-cache" } ]
+      },
+      {
+        "source": "**/*.@(woff2|png|jpg|webp|svg)",
+        "headers": [ { "key": "Cache-Control", "value": "public, max-age=2592000" } ]
+      },
+      {
+        "source": "img/obras/**",
+        "headers": [ { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" } ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "source": "tools/galeria/functions",
+      "codebase": "galeria",
+      "runtime": "nodejs22",
+      "ignore": ["node_modules", "test", ".git", "*.log", ".env.local"],
+      "predeploy": ["node \"$RESOURCE_DIR/copiar-acervo.mjs\""]
+    }
+  ]
+}

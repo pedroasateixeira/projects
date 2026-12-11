@@ -3,7 +3,7 @@ const mods={
 'firebase-app.js':`export const initializeApp=()=>({});`,
 'firebase-auth.js':`const F=globalThis.__fake=globalThis.__fake||{};
 let cb=null; const cur=()=>{const u=localStorage.getItem('fake-user');return u?mk(JSON.parse(u)):null};
-const mk=u=>Object.assign(u,{providerData:[{providerId:u.pid||'google.com'}],metadata:{lastSignInTime:new Date(u.t||Date.now()).toUTCString()}});
+const mk=u=>Object.assign(u,{getIdToken:async()=>'id-falso-'+u.uid,providerData:[{providerId:u.pid||'google.com'}],metadata:{lastSignInTime:new Date(u.t||Date.now()).toUTCString()}});
 const auth={currentUser:null,languageCode:null};
 const set=u=>{ if(u) localStorage.setItem('fake-user',JSON.stringify({uid:u.uid,displayName:u.displayName,email:u.email,emailVerified:u.emailVerified,pid:u.pid,t:u.t})); else localStorage.removeItem('fake-user'); auth.currentUser=u; cb&&cb(u); };
 export const getAuth=()=>auth;
@@ -30,5 +30,15 @@ export const getDoc=async p=>{const d=load(p);return {exists:()=>!!d,data:()=>d}
 export const setDoc=async(p,data,o)=>{ if(F.denyLeads&&p.startsWith('leads/')){const e=new Error('x');e.code='permission-denied';throw e} const prev=(o&&o.merge&&load(p))||{}; localStorage.setItem(key(p),JSON.stringify(Object.assign(prev,data))); F.writes.push(p);};
 export const deleteDoc=async p=>{localStorage.removeItem(key(p));(F.dels=F.dels||[]).push(p)};
 export const onSnapshot=(p,cb)=>{const d=load(p);d&&setTimeout(()=>cb({metadata:{hasPendingWrites:false},exists:()=>true,data:()=>d}),10);return ()=>{}};`
+,
+'firebase-messaging.js':`const F=globalThis.__fake=globalThis.__fake||{};
+export const isSupported=async()=>true;
+export const getMessaging=()=>({});
+export const getToken=async(m,o)=>{ F.vapid=o.vapidKey; F.tokenReg=!!o.serviceWorkerRegistration; return "token-falso-do-aparelho-0123456789"; };
+export const deleteToken=async()=>{ F.tokenApagado=true; return true; };`,
+'firebase-app-check.js':`const F=globalThis.__fake=globalThis.__fake||{};
+export class ReCaptchaEnterpriseProvider{ constructor(k){ F.appCheckKey=k; } }
+export const initializeAppCheck=()=>({});
+export const getToken=async()=>({token:"appcheck-falso"});`
 };
 module.exports=mods;
