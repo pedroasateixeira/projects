@@ -28,7 +28,7 @@ galeria/
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v5` por `galeria-v5`) para ele funcionar offline.
+Ao criar um arquivo novo em `js/` ou `css/`, inclua-o também na lista `SHELL` do `sw.js` (e troque `galeria-v6` por `galeria-v5`) para ele funcionar offline.
 
 ## Funções
 

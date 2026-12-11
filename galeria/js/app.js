@@ -485,5 +485,5 @@ GBStory.bind(()=>storyDeps(W[document.querySelector("#story").dataset.work]));
 
 /* Ponte para js/settings.js (backup das favoritas). */
 function setFavs(ids){ FAV=new Set(ids.filter(id=>W[id])); store.set("gb-favs",[...FAV]); renderFavs(); }
-window.GALERIA={WORKS,PERIODS,ARTISTS,todayWork,imageFor,workForDay,TODAY,W,favs:{list:()=>[...FAV],set:setFavs},toast};
+window.GALERIA={WORKS,PERIODS,ARTISTS,todayWork,imageFor,workForDay,TODAY,W,drawStudy,favs:{list:()=>[...FAV],set:setFavs},toast};
 })();
