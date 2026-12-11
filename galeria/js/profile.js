@@ -72,7 +72,7 @@ addEventListener("keydown",e=>{
     items[(i+(e.key==="ArrowDown"?1:-1)+items.length)%items.length].focus();
   }
 });
-const goto=id=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); };
+const goto=id=>GBViews.show(id);
 menu.addEventListener("click",async e=>{
   const it=e.target.closest("[data-pm]"); if(!it) return;
   const act=it.dataset.pm; closeMenu(false);
