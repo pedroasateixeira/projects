@@ -1,5 +1,155 @@
 {
  "obras": {
+  "a-pega": {
+   "w": 1200,
+   "h": 814,
+   "v": "ba98767e",
+   "orig": {
+    "w": 1920,
+    "h": 1302
+   },
+   "arquivo": "File:Claude Monet - The Magpie - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Claude Monet",
+   "url_licenca": null,
+   "credito": "Claude Monet · Domínio público · Wikimedia Commons"
+  },
+  "a-raia": {
+   "w": 1200,
+   "h": 936,
+   "v": "31157f35",
+   "orig": {
+    "w": 1920,
+    "h": 1498
+   },
+   "arquivo": "File:La Raie - Jean Baptiste Siméon Chardin - Musée du Louvre Peintures INV 3197.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:La_Raie_-_Jean_Baptiste_Sim%C3%A9on_Chardin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3197.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jean-Baptiste-Siméon Chardin",
+   "url_licenca": null,
+   "credito": "Jean-Baptiste-Siméon Chardin · Domínio público · Wikimedia Commons"
+  },
+  "a-tempestade": {
+   "w": 1200,
+   "h": 1333,
+   "v": "f2365918",
+   "orig": {
+    "w": 1920,
+    "h": 2132
+   },
+   "arquivo": "File:Giorgione - Das Gewitter.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Das_Gewitter.jpg",
+   "licenca": "Domínio público",
+   "autor": "Giorgione",
+   "url_licenca": null,
+   "credito": "Giorgione · Domínio público · Wikimedia Commons"
+  },
+  "absinto-degas": {
+   "w": 1093,
+   "h": 1500,
+   "v": "7a60aeaf",
+   "orig": {
+    "w": 1920,
+    "h": 2634
+   },
+   "arquivo": "File:Edgar Degas - In a Café - Google Art Project 2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_In_a_Caf%C3%A9_-_Google_Art_Project_2.jpg",
+   "licenca": "Domínio público",
+   "autor": "Edgar Degas",
+   "url_licenca": null,
+   "credito": "Edgar Degas · Domínio público · Wikimedia Commons"
+  },
+  "adele-bloch-bauer": {
+   "w": 1200,
+   "h": 1199,
+   "v": "4050df11",
+   "orig": {
+    "w": 1920,
+    "h": 1919
+   },
+   "arquivo": "File:Gustav Klimt, 1907, Adele Bloch-Bauer I, Neue Galerie New York.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt,_1907,_Adele_Bloch-Bauer_I,_Neue_Galerie_New_York.jpg",
+   "licenca": "Domínio público",
+   "autor": "Gustav Klimt",
+   "url_licenca": null,
+   "credito": "Gustav Klimt · Domínio público · Wikimedia Commons"
+  },
+  "adoracao-magos-gentile": {
+   "w": 1200,
+   "h": 1312,
+   "v": "b32f88fa",
+   "orig": {
+    "w": 1920,
+    "h": 2099
+   },
+   "arquivo": "File:Gentile da Fabriano - Adorazione dei Magi - Google Art ProjectFXD.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gentile_da_Fabriano_-_Adorazione_dei_Magi_-_Google_Art_ProjectFXD.jpg",
+   "licenca": "Domínio público",
+   "autor": "Gentile da Fabriano",
+   "url_licenca": null,
+   "credito": "Gentile da Fabriano · Domínio público · Wikimedia Commons"
+  },
+  "alegoria-bronzino": {
+   "w": 1189,
+   "h": 1500,
+   "v": "3bf30a79",
+   "orig": {
+    "w": 1920,
+    "h": 2423
+   },
+   "arquivo": "File:Angelo Bronzino - Venus, Cupid, Folly and Time - National Gallery, London.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Angelo_Bronzino_-_Venus,_Cupid,_Folly_and_Time_-_National_Gallery,_London.jpg",
+   "licenca": "Domínio público",
+   "autor": "Bronzino",
+   "url_licenca": null,
+   "credito": "Bronzino · Domínio público · Wikimedia Commons"
+  },
+  "almoco-relva": {
+   "w": 1200,
+   "h": 933,
+   "v": "a4ff8644",
+   "orig": {
+    "w": 1920,
+    "h": 1492
+   },
+   "arquivo": "File:Edouard Manet - Luncheon on the Grass - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Édouard Manet",
+   "url_licenca": null,
+   "credito": "Édouard Manet · Domínio público · Wikimedia Commons"
+  },
+  "almoco-remadores": {
+   "w": 1200,
+   "h": 889,
+   "v": "aaa2d272",
+   "orig": {
+    "w": 1920,
+    "h": 1422
+   },
+   "arquivo": "File:Pierre-Auguste Renoir - Luncheon of the Boating Party - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Pierre-Auguste Renoir",
+   "url_licenca": null,
+   "credito": "Pierre-Auguste Renoir · Domínio público · Wikimedia Commons"
+  },
+  "altar-merode": {
+   "w": 1200,
+   "h": 1158,
+   "v": "1af4a0d0",
+   "orig": {
+    "w": 1576,
+    "h": 1521
+   },
+   "arquivo": "File:Robert Campin 006.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Robert_Campin_006.jpg",
+   "licenca": "Domínio público",
+   "autor": "Master of Flémalle / Robert Campin",
+   "url_licenca": null,
+   "credito": "Master of Flémalle / Robert Campin · Domínio público · Wikimedia Commons"
+  },
   "amarelo-vermelho-azul": {
    "w": 1200,
    "h": 772,
@@ -14,6 +164,21 @@
    "autor": "Wassily Kandinsky",
    "url_licenca": null,
    "credito": "Wassily Kandinsky · Domínio público · Wikimedia Commons"
+  },
+  "ancião-dos-dias": {
+   "w": 1107,
+   "h": 1500,
+   "v": "c8f1e2a6",
+   "orig": {
+    "w": 1920,
+    "h": 2602
+   },
+   "arquivo": "File:Europe a Prophecy copy K plate 01.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Europe_a_Prophecy_copy_K_plate_01.jpg",
+   "licenca": "Domínio público",
+   "autor": "William Blake",
+   "url_licenca": null,
+   "credito": "William Blake · Domínio público · Wikimedia Commons"
   },
   "angelus-millet": {
    "w": 1200,
@@ -30,6 +195,246 @@
    "url_licenca": null,
    "credito": "Jean-François Millet · Domínio público · Wikimedia Commons"
   },
+  "anunciacao-martini": {
+   "w": 1200,
+   "h": 1042,
+   "v": "0596030b",
+   "orig": {
+    "w": 1920,
+    "h": 1667
+   },
+   "arquivo": "File:Simone Martini — Annunciation with St. Margaret and St. Ansanus.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Simone_Martini_%E2%80%94_Annunciation_with_St._Margaret_and_St._Ansanus.jpg",
+   "licenca": "CC0",
+   "autor": "Gleb Simonov",
+   "url_licenca": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credito": "Gleb Simonov · CC0 · Wikimedia Commons"
+  },
+  "arte-pintura": {
+   "w": 1200,
+   "h": 1426,
+   "v": "8f0eb803",
+   "orig": {
+    "w": 1920,
+    "h": 2281
+   },
+   "arquivo": "File:Jan Vermeer - The Art of Painting - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Johannes Vermeer",
+   "url_licenca": null,
+   "credito": "Johannes Vermeer · Domínio público · Wikimedia Commons"
+  },
+  "as-meninas": {
+   "w": 1200,
+   "h": 1381,
+   "v": "1dddb1b0",
+   "orig": {
+    "w": 1920,
+    "h": 2210
+   },
+   "arquivo": "File:Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Las_Meninas,_by_Diego_Vel%C3%A1zquez,_from_Prado_in_Google_Earth.jpg",
+   "licenca": "Domínio público",
+   "autor": "Diego Velázquez",
+   "url_licenca": null,
+   "credito": "Diego Velázquez · Domínio público · Wikimedia Commons"
+  },
+  "assuncao-ticiano": {
+   "w": 815,
+   "h": 1500,
+   "v": "b332b4b2",
+   "orig": {
+    "w": 1050,
+    "h": 1932
+   },
+   "arquivo": "File:Tizian 041.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tizian_041.jpg",
+   "licenca": "Domínio público",
+   "autor": "Titian",
+   "url_licenca": null,
+   "credito": "Titian · Domínio público · Wikimedia Commons"
+  },
+  "atelie-courbet": {
+   "w": 1200,
+   "h": 707,
+   "v": "8f0db07c",
+   "orig": {
+    "w": 1920,
+    "h": 1131
+   },
+   "arquivo": "File:Courbet LAtelier du peintre.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Courbet_LAtelier_du_peintre.jpg",
+   "licenca": "Domínio público",
+   "autor": "Gustave Courbet",
+   "url_licenca": null,
+   "credito": "Gustave Courbet · Domínio público · Wikimedia Commons"
+  },
+  "aula-danca": {
+   "w": 1200,
+   "h": 1378,
+   "v": "62162504",
+   "orig": {
+    "w": 1920,
+    "h": 2204
+   },
+   "arquivo": "File:Edgar Degas - La Classe de danse.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_La_Classe_de_danse.jpg",
+   "licenca": "Domínio público",
+   "autor": "Edgar Degas",
+   "url_licenca": null,
+   "credito": "Edgar Degas · Domínio público · Wikimedia Commons"
+  },
+  "autorretrato-dois-circulos": {
+   "w": 1200,
+   "h": 1446,
+   "v": "5bc0de92",
+   "orig": {
+    "w": 1920,
+    "h": 2314
+   },
+   "arquivo": "File:Rembrandt Self-portrait (Kenwood).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rembrandt_Self-portrait_(Kenwood).jpg",
+   "licenca": "Domínio público",
+   "autor": "Rembrandt",
+   "url_licenca": null,
+   "credito": "Rembrandt · Domínio público · Wikimedia Commons"
+  },
+  "autorretrato-durer-1500": {
+   "w": 1064,
+   "h": 1500,
+   "v": "6d7a3e95",
+   "orig": {
+    "w": 1920,
+    "h": 2707
+   },
+   "arquivo": "File:Dürer Alte Pinakothek.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCrer_Alte_Pinakothek.jpg",
+   "licenca": "Domínio público",
+   "autor": "Albrecht Dürer",
+   "url_licenca": null,
+   "credito": "Albrecht Dürer · Domínio público · Wikimedia Commons"
+  },
+  "baco-caravaggio": {
+   "w": 1200,
+   "h": 1399,
+   "v": "bb562baa",
+   "orig": {
+    "w": 1920,
+    "h": 2239
+   },
+   "arquivo": "File:Bacchus by Caravaggio 1.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bacchus_by_Caravaggio_1.jpg",
+   "licenca": "Domínio público",
+   "autor": "Caravaggio",
+   "url_licenca": null,
+   "credito": "Caravaggio · Domínio público · Wikimedia Commons"
+  },
+  "baile-moulin": {
+   "w": 1200,
+   "h": 892,
+   "v": "f320a65f",
+   "orig": {
+    "w": 1920,
+    "h": 1427
+   },
+   "arquivo": "File:Renoir, Pierre-Auguste - Dance at Le Moulin de la Galette, 1876.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Renoir,_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette,_1876.jpg",
+   "licenca": "Domínio público",
+   "autor": "Pierre-Auguste Renoir",
+   "url_licenca": null,
+   "credito": "Pierre-Auguste Renoir · Domínio público · Wikimedia Commons"
+  },
+  "banhista-valpincon": {
+   "w": 1005,
+   "h": 1500,
+   "v": "4f87c0ef",
+   "orig": {
+    "w": 1920,
+    "h": 2865
+   },
+   "arquivo": "File:Jean-Auguste-Dominique Ingres - La Baigneuse Valpinçon.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jean-Auguste-Dominique_Ingres_-_La_Baigneuse_Valpin%C3%A7on.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jean-Auguste-Dominique Ingres",
+   "url_licenca": null,
+   "credito": "Jean-Auguste-Dominique Ingres · Domínio público · Wikimedia Commons"
+  },
+  "banhistas-asnieres": {
+   "w": 1200,
+   "h": 796,
+   "v": "89ba9b56",
+   "orig": {
+    "w": 1920,
+    "h": 1274
+   },
+   "arquivo": "File:Baigneurs a Asnieres.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Baigneurs_a_Asnieres.jpg",
+   "licenca": "Domínio público",
+   "autor": "Georges Seurat",
+   "url_licenca": null,
+   "credito": "Georges Seurat · Domínio público · Wikimedia Commons"
+  },
+  "banho-crianca": {
+   "w": 983,
+   "h": 1500,
+   "v": "8ea421ac",
+   "orig": {
+    "w": 1920,
+    "h": 2930
+   },
+   "arquivo": "File:Mary Cassatt - The Child's Bath - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Mary Cassatt",
+   "url_licenca": null,
+   "credito": "Mary Cassatt · Domínio público · Wikimedia Commons"
+  },
+  "banquete-cleopatra": {
+   "w": 1200,
+   "h": 839,
+   "v": "d6e241c4",
+   "orig": {
+    "w": 1920,
+    "h": 1342
+   },
+   "arquivo": "File:Giambattista Tiepolo - The Banquet of Cleopatra - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Giambattista_Tiepolo_-_The_Banquet_of_Cleopatra_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Giovanni Battista Tiepolo",
+   "url_licenca": null,
+   "credito": "Giovanni Battista Tiepolo · Domínio público · Wikimedia Commons"
+  },
+  "bar-folies-bergere": {
+   "w": 1200,
+   "h": 881,
+   "v": "6e2cccb1",
+   "orig": {
+    "w": 1920,
+    "h": 1410
+   },
+   "arquivo": "File:\"Un Bar aux Folies-Bergère\" by Édouard Manet (1882).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:%22Un_Bar_aux_Folies-Berg%C3%A8re%22_by_%C3%89douard_Manet_(1882).jpg",
+   "licenca": "Domínio público",
+   "autor": "Édouard Manet",
+   "url_licenca": null,
+   "credito": "Édouard Manet · Domínio público · Wikimedia Commons"
+  },
+  "barqueiros-volga": {
+   "w": 1200,
+   "h": 555,
+   "v": "a93362e5",
+   "orig": {
+    "w": 1920,
+    "h": 888
+   },
+   "arquivo": "File:Ilia Efimovich Repin (1844-1930) - Volga Boatmen (1870-1873).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ilia_Efimovich_Repin_(1844-1930)_-_Volga_Boatmen_(1870-1873).jpg",
+   "licenca": "Domínio público",
+   "autor": "Ilya Repin",
+   "url_licenca": null,
+   "credito": "Ilya Repin · Domínio público · Wikimedia Commons"
+  },
   "batalha-avai": {
    "w": 1200,
    "h": 800,
@@ -44,6 +449,51 @@
    "autor": "Halley Pacheco de Oliveira",
    "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0",
    "credito": "Halley Pacheco de Oliveira · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  "blue-boy": {
+   "w": 872,
+   "h": 1289,
+   "v": "10288d73",
+   "orig": {
+    "w": 872,
+    "h": 1289
+   },
+   "arquivo": "File:The Blue Boy.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Blue_Boy.jpg",
+   "licenca": "Domínio público",
+   "autor": "Thomas Gainsborough",
+   "url_licenca": null,
+   "credito": "Thomas Gainsborough · Domínio público · Wikimedia Commons"
+  },
+  "bodas-cana": {
+   "w": 987,
+   "h": 1127,
+   "v": "839935a8",
+   "orig": {
+    "w": 987,
+    "h": 1127
+   },
+   "arquivo": "File:Marten de Vos Cana.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Marten_de_Vos_Cana.jpg",
+   "licenca": "Domínio público",
+   "autor": "Maerten de Vos",
+   "url_licenca": null,
+   "credito": "Maerten de Vos · Domínio público · Wikimedia Commons"
+  },
+  "bolhas-sabao": {
+   "w": 1200,
+   "h": 1160,
+   "v": "31c14074",
+   "orig": {
+    "w": 1920,
+    "h": 1856
+   },
+   "arquivo": "File:Soap Bubbles MET DP356133.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Soap_Bubbles_MET_DP356133.jpg",
+   "licenca": "CC0",
+   "autor": "Jean-Baptiste-Siméon Chardin",
+   "url_licenca": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credito": "Jean-Baptiste-Siméon Chardin · CC0 · Wikimedia Commons"
   },
   "bom-mau-governo": {
    "w": 840,
@@ -60,6 +510,81 @@
    "url_licenca": null,
    "credito": "Ambrogio Lorenzetti · Domínio público · Wikimedia Commons"
   },
+  "branco-sobre-branco": {
+   "w": 1200,
+   "h": 1200,
+   "v": "c4f8cb2d",
+   "orig": {
+    "w": 1920,
+    "h": 1920
+   },
+   "arquivo": "File:White on White (Malevich, 1918).png",
+   "pagina": "https://commons.wikimedia.org/wiki/File:White_on_White_(Malevich,_1918).png",
+   "licenca": "Domínio público",
+   "autor": "Kazimir Malevich",
+   "url_licenca": null,
+   "credito": "Kazimir Malevich · Domínio público · Wikimedia Commons"
+  },
+  "broadway-boogie-woogie": {
+   "w": 1200,
+   "h": 1202,
+   "v": "dceb0074",
+   "orig": {
+    "w": 1920,
+    "h": 1923
+   },
+   "arquivo": "File:Piet Mondrian, 1942 - Broadway Boogie Woogie.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Piet_Mondrian,_1942_-_Broadway_Boogie_Woogie.jpg",
+   "licenca": "Domínio público",
+   "autor": "Piet Mondrian",
+   "url_licenca": null,
+   "credito": "Piet Mondrian · Domínio público · Wikimedia Commons"
+  },
+  "cacadores-neve": {
+   "w": 1200,
+   "h": 854,
+   "v": "9b4eb3b4",
+   "orig": {
+    "w": 1920,
+    "h": 1366
+   },
+   "arquivo": "File:Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Pieter Bruegel the Elder",
+   "url_licenca": null,
+   "credito": "Pieter Bruegel the Elder · Domínio público · Wikimedia Commons"
+  },
+  "caipira-fumo": {
+   "w": 1054,
+   "h": 1500,
+   "v": "272f9c87",
+   "orig": {
+    "w": 1920,
+    "h": 2732
+   },
+   "arquivo": "File:Almeida Júnior - Caipira Cutting Tobacco - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Almeida_J%C3%BAnior_-_Caipira_Cutting_Tobacco_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "José Ferraz de Almeida Júnior",
+   "url_licenca": null,
+   "credito": "José Ferraz de Almeida Júnior · Domínio público · Wikimedia Commons"
+  },
+  "campo-trigo-corvos": {
+   "w": 1200,
+   "h": 575,
+   "v": "c9ac2f47",
+   "orig": {
+    "w": 1920,
+    "h": 920
+   },
+   "arquivo": "File:Korenveld met kraaien - s0149V1962 - Van Gogh Museum.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Korenveld_met_kraaien_-_s0149V1962_-_Van_Gogh_Museum.jpg",
+   "licenca": "Domínio público",
+   "autor": "Vincent van Gogh",
+   "url_licenca": null,
+   "credito": "Vincent van Gogh · Domínio público · Wikimedia Commons"
+  },
   "canto-cotovia": {
    "w": 1158,
    "h": 1500,
@@ -74,6 +599,66 @@
    "autor": "Jules Breton",
    "url_licenca": null,
    "credito": "Jules Breton · Domínio público · Wikimedia Commons"
+  },
+  "carroca-feno": {
+   "w": 1200,
+   "h": 828,
+   "v": "74e414ea",
+   "orig": {
+    "w": 1920,
+    "h": 1324
+   },
+   "arquivo": "File:John Constable - The Hay Wain (1821).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg",
+   "licenca": "Domínio público",
+   "autor": "John Constable",
+   "url_licenca": null,
+   "credito": "John Constable · Domínio público · Wikimedia Commons"
+  },
+  "casal-arnolfini": {
+   "w": 1096,
+   "h": 1500,
+   "v": "bd0e3b71",
+   "orig": {
+    "w": 1920,
+    "h": 2627
+   },
+   "arquivo": "File:The Arnolfini portrait (1434).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Arnolfini_portrait_(1434).jpg",
+   "licenca": "Domínio público",
+   "autor": "Jan van Eyck",
+   "url_licenca": null,
+   "credito": "Jan van Eyck · Domínio público · Wikimedia Commons"
+  },
+  "catedral-rouen": {
+   "w": 559,
+   "h": 874,
+   "v": "ea555487",
+   "orig": {
+    "w": 559,
+    "h": 874
+   },
+   "arquivo": "File:RouenCathedral Monet 1894.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:RouenCathedral_Monet_1894.jpg",
+   "licenca": "Domínio público",
+   "autor": "Claude Monet",
+   "url_licenca": null,
+   "credito": "Claude Monet · Domínio público · Wikimedia Commons"
+  },
+  "cavaleiro-sorridente": {
+   "w": 1200,
+   "h": 1462,
+   "v": "c056dabd",
+   "orig": {
+    "w": 1920,
+    "h": 2339
+   },
+   "arquivo": "File:Cavalier soldier Hals-1624x.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cavalier_soldier_Hals-1624x.jpg",
+   "licenca": "Domínio público",
+   "autor": "Frans Hals",
+   "url_licenca": null,
+   "credito": "Frans Hals · Domínio público · Wikimedia Commons"
   },
   "cavalos-azuis": {
    "w": 1200,
@@ -90,6 +675,141 @@
    "url_licenca": null,
    "credito": "Franz Marc · Domínio público · Wikimedia Commons"
   },
+  "cesta-macas": {
+   "w": 1200,
+   "h": 961,
+   "v": "e53c205a",
+   "orig": {
+    "w": 1920,
+    "h": 1537
+   },
+   "arquivo": "File:Paul Cézanne - The Basket of Apples - 1926.252 - Art Institute of Chicago.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg",
+   "licenca": "Domínio público",
+   "autor": "Paul Cézanne",
+   "url_licenca": null,
+   "credito": "Paul Cézanne · Domínio público · Wikimedia Commons"
+  },
+  "cesto-frutas": {
+   "w": 1200,
+   "h": 949,
+   "v": "35439df8",
+   "orig": {
+    "w": 1920,
+    "h": 1519
+   },
+   "arquivo": "File:Canestra di frutta (Caravaggio).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Canestra_di_frutta_(Caravaggio).jpg",
+   "licenca": "Domínio público",
+   "autor": "Caravaggio",
+   "url_licenca": null,
+   "credito": "Caravaggio · Domínio público · Wikimedia Commons"
+  },
+  "chuva-vapor-velocidade": {
+   "w": 1200,
+   "h": 896,
+   "v": "126402b3",
+   "orig": {
+    "w": 1920,
+    "h": 1433
+   },
+   "arquivo": "File:Rain Steam and Speed the Great Western Railway.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rain_Steam_and_Speed_the_Great_Western_Railway.jpg",
+   "licenca": "Domínio público",
+   "autor": "J. M. W. Turner",
+   "url_licenca": null,
+   "credito": "J. M. W. Turner · Domínio público · Wikimedia Commons"
+  },
+  "ciclope-redon": {
+   "w": 1193,
+   "h": 1500,
+   "v": "6159cfb9",
+   "orig": {
+    "w": 1920,
+    "h": 2415
+   },
+   "arquivo": "File:Odilon Redon - The Cyclops, c. 1914.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_The_Cyclops,_c._1914.jpg",
+   "licenca": "Domínio público",
+   "autor": "Odilon Redon",
+   "url_licenca": null,
+   "credito": "Odilon Redon · Domínio público · Wikimedia Commons"
+  },
+  "cigana-adormecida": {
+   "w": 1200,
+   "h": 767,
+   "v": "1bd12447",
+   "orig": {
+    "w": 1920,
+    "h": 1227
+   },
+   "arquivo": "File:La Bohémienne endormie.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:La_Boh%C3%A9mienne_endormie.jpg",
+   "licenca": "Domínio público",
+   "autor": "Henri Rousseau",
+   "url_licenca": null,
+   "credito": "Henri Rousseau · Domínio público · Wikimedia Commons"
+  },
+  "clinica-gross": {
+   "w": 1200,
+   "h": 1488,
+   "v": "11a04658",
+   "orig": {
+    "w": 1920,
+    "h": 2381
+   },
+   "arquivo": "File:Thomas Eakins, American - Portrait of Dr. Samuel D. Gross (The Gross Clinic) - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Thomas_Eakins,_American_-_Portrait_of_Dr._Samuel_D._Gross_(The_Gross_Clinic)_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Thomas Eakins, American, 1844 - 1916 (1844 - 1916) – Artist/Maker (American) Born in Philadelphia, Pennsylvania, Unit…",
+   "url_licenca": null,
+   "credito": "Thomas Eakins, American, 1844 - 1916 (1844 - 1916) – Artist/Maker (American) Born in Philadelphia, Pennsylvania, Unit… · Domínio público · Wikimedia Commons"
+  },
+  "comedores-batatas": {
+   "w": 1200,
+   "h": 849,
+   "v": "5b02b4c8",
+   "orig": {
+    "w": 1920,
+    "h": 1358
+   },
+   "arquivo": "File:De aardappeleters - s0005V1962 - Van Gogh Museum.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg",
+   "licenca": "Domínio público",
+   "autor": "Vincent van Gogh",
+   "url_licenca": null,
+   "credito": "Vincent van Gogh · Domínio público · Wikimedia Commons"
+  },
+  "composicao-mondrian": {
+   "w": 1200,
+   "h": 1217,
+   "v": "e1700003",
+   "orig": {
+    "w": 1920,
+    "h": 1947
+   },
+   "arquivo": "File:Piet Mondriaan, 1930 - Mondrian Composition II in Red, Blue, and Yellow.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg",
+   "licenca": "Domínio público",
+   "autor": "Piet Mondrian",
+   "url_licenca": null,
+   "credito": "Piet Mondrian · Domínio público · Wikimedia Commons"
+  },
+  "composicao-vii": {
+   "w": 1200,
+   "h": 798,
+   "v": "4691e702",
+   "orig": {
+    "w": 1920,
+    "h": 1276
+   },
+   "arquivo": "File:Composition VII - Wassily Kandinsky, GAC.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Composition_VII_-_Wassily_Kandinsky,_GAC.jpg",
+   "licenca": "Domínio público",
+   "autor": "Wassily Kandinsky",
+   "url_licenca": null,
+   "credito": "Wassily Kandinsky · Domínio público · Wikimedia Commons"
+  },
   "cornelia-gracos": {
    "w": 1200,
    "h": 883,
@@ -104,6 +824,456 @@
    "autor": "Angelica Kauffmann",
    "url_licenca": null,
    "credito": "Angelica Kauffmann · Domínio público · Wikimedia Commons"
+  },
+  "coroacao-napoleao": {
+   "w": 1200,
+   "h": 754,
+   "v": "fa191f21",
+   "orig": {
+    "w": 1920,
+    "h": 1207
+   },
+   "arquivo": "File:Jacques-Louis David - The Coronation of Napoleon (1805-1807).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Coronation_of_Napoleon_(1805-1807).jpg",
+   "licenca": "Domínio público",
+   "autor": "Jacques-Louis David / Georges Rouget",
+   "url_licenca": null,
+   "credito": "Jacques-Louis David / Georges Rouget · Domínio público · Wikimedia Commons"
+  },
+  "corrente-golfo": {
+   "w": 363,
+   "h": 363,
+   "v": "4f3a3f60",
+   "orig": {
+    "w": 363,
+    "h": 363
+   },
+   "arquivo": "File:Golfstrom.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Golfstrom.jpg",
+   "licenca": "Domínio público",
+   "autor": "User Sommerstoffel on de.wikipedia",
+   "url_licenca": null,
+   "credito": "User Sommerstoffel on de.wikipedia · Domínio público · Wikimedia Commons"
+  },
+  "criacao-adao": {
+   "w": 1200,
+   "h": 544,
+   "v": "2d9ae29a",
+   "orig": {
+    "w": 1920,
+    "h": 871
+   },
+   "arquivo": "File:Michelangelo - Creation of Adam (cropped).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg",
+   "licenca": "Domínio público",
+   "autor": "Michelangelo",
+   "url_licenca": null,
+   "credito": "Michelangelo · Domínio público · Wikimedia Commons"
+  },
+  "dama-arminho": {
+   "w": 1115,
+   "h": 1500,
+   "v": "4574d2df",
+   "orig": {
+    "w": 1920,
+    "h": 2582
+   },
+   "arquivo": "File:Lady with an Ermine - Leonardo da Vinci (adjusted levels).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_(adjusted_levels).jpg",
+   "licenca": "Domínio público",
+   "autor": "Leonardo da Vinci",
+   "url_licenca": null,
+   "credito": "Leonardo da Vinci · Domínio público · Wikimedia Commons"
+  },
+  "danca-matisse": {
+   "w": 1200,
+   "h": 805,
+   "v": "ea99efd2",
+   "orig": {
+    "w": 1920,
+    "h": 1288
+   },
+   "arquivo": "File:Henri Matisse - Dance II (Hermitage Museum).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Henri_Matisse_-_Dance_II_(Hermitage_Museum).jpg",
+   "licenca": "Domínio público",
+   "autor": "Henri Matisse",
+   "url_licenca": null,
+   "credito": "Henri Matisse · Domínio público · Wikimedia Commons"
+  },
+  "de-onde-viemos": {
+   "w": 1200,
+   "h": 441,
+   "v": "d07304de",
+   "orig": {
+    "w": 1920,
+    "h": 706
+   },
+   "arquivo": "File:Gauguin - Where Do We Come From? What Are We? Where Are We Going? (1897-98).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gauguin_-_Where_Do_We_Come_From%3F_What_Are_We%3F_Where_Are_We_Going%3F_(1897-98).jpg",
+   "licenca": "Domínio público",
+   "autor": "Paul Gauguin",
+   "url_licenca": null,
+   "credito": "Paul Gauguin · Domínio público · Wikimedia Commons"
+  },
+  "deposicao-pontormo": {
+   "w": 935,
+   "h": 1500,
+   "v": "4511f150",
+   "orig": {
+    "w": 1920,
+    "h": 3079
+   },
+   "arquivo": "File:Jacopo Pontormo - Kreuzabnahme Christi.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jacopo_Pontormo_-_Kreuzabnahme_Christi.jpg",
+   "licenca": "Domínio público",
+   "autor": "Pontormo",
+   "url_licenca": null,
+   "credito": "Pontormo · Domínio público · Wikimedia Commons"
+  },
+  "descida-cruz-weyden": {
+   "w": 1200,
+   "h": 931,
+   "v": "f400d201",
+   "orig": {
+    "w": 1920,
+    "h": 1490
+   },
+   "arquivo": "File:El Descendimiento, by Rogier van der Weyden, from Prado in Google Earth.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:El_Descendimiento,_by_Rogier_van_der_Weyden,_from_Prado_in_Google_Earth.jpg",
+   "licenca": "Domínio público",
+   "autor": "Rogier van der Weyden",
+   "url_licenca": null,
+   "credito": "Rogier van der Weyden · Domínio público · Wikimedia Commons"
+  },
+  "diptico-wilton": {
+   "w": 1200,
+   "h": 931,
+   "v": "ba9b9edd",
+   "orig": {
+    "w": 1920,
+    "h": 1490
+   },
+   "arquivo": "File:Wilton Diptych.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Wilton_Diptych.jpg",
+   "licenca": "Domínio público",
+   "autor": "anonymous",
+   "url_licenca": null,
+   "credito": "anonymous · Domínio público · Wikimedia Commons"
+  },
+  "doge-loredan": {
+   "w": 1088,
+   "h": 1500,
+   "v": "a84a5bef",
+   "orig": {
+    "w": 1920,
+    "h": 2647
+   },
+   "arquivo": "File:Giovanni Bellini, portrait of Doge Leonardo Loredan.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Giovanni_Bellini,_portrait_of_Doge_Leonardo_Loredan.jpg",
+   "licenca": "Domínio público",
+   "autor": "Giovanni Bellini",
+   "url_licenca": null,
+   "credito": "Giovanni Bellini · Domínio público · Wikimedia Commons"
+  },
+  "elevacao-cruz": {
+   "w": 1200,
+   "h": 863,
+   "v": "650bfc62",
+   "orig": {
+    "w": 1920,
+    "h": 1380
+   },
+   "arquivo": "File:Peter Paul Rubens - Raising of the Cross (Antwerp Cathedral).JPG",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Raising_of_the_Cross_(Antwerp_Cathedral).JPG",
+   "licenca": "Domínio público",
+   "autor": "Peter Paul Rubens",
+   "url_licenca": null,
+   "credito": "Peter Paul Rubens · Domínio público · Wikimedia Commons"
+  },
+  "enterro-orgaz": {
+   "w": 1200,
+   "h": 1470,
+   "v": "23aff313",
+   "orig": {
+    "w": 1316,
+    "h": 1612
+   },
+   "arquivo": "File:El Greco - The Burial of the Count of Orgaz.JPG",
+   "pagina": "https://commons.wikimedia.org/wiki/File:El_Greco_-_The_Burial_of_the_Count_of_Orgaz.JPG",
+   "licenca": "Domínio público",
+   "autor": "",
+   "url_licenca": null,
+   "credito": "Domínio público · Wikimedia Commons"
+  },
+  "enterro-ornans": {
+   "w": 1200,
+   "h": 551,
+   "v": "e8d5b66a",
+   "orig": {
+    "w": 1920,
+    "h": 882
+   },
+   "arquivo": "File:Gustave Courbet - A Burial at Ornans - Google Art Project 2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project_2.jpg",
+   "licenca": "Domínio público",
+   "autor": "Gustave Courbet",
+   "url_licenca": null,
+   "credito": "Gustave Courbet · Domínio público · Wikimedia Commons"
+  },
+  "escola-atenas": {
+   "w": 1200,
+   "h": 931,
+   "v": "aafa0de4",
+   "orig": {
+    "w": 1920,
+    "h": 1490
+   },
+   "arquivo": "File:\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+   "licenca": "Domínio público",
+   "autor": "Raphael",
+   "url_licenca": null,
+   "credito": "Raphael · Domínio público · Wikimedia Commons"
+  },
+  "execucao-jane-grey": {
+   "w": 1200,
+   "h": 1003,
+   "v": "febce6a0",
+   "orig": {
+    "w": 1920,
+    "h": 1604
+   },
+   "arquivo": "File:PAUL DELAROCHE - Ejecución de Lady Jane Grey (National Gallery de Londres, 1834).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:PAUL_DELAROCHE_-_Ejecuci%C3%B3n_de_Lady_Jane_Grey_(National_Gallery_de_Londres,_1834).jpg",
+   "licenca": "Domínio público",
+   "autor": "Paul Delaroche",
+   "url_licenca": null,
+   "credito": "Paul Delaroche · Domínio público · Wikimedia Commons"
+  },
+  "familia-carlos-iv": {
+   "w": 1200,
+   "h": 978,
+   "v": "dccca357",
+   "orig": {
+    "w": 1920,
+    "h": 1565
+   },
+   "arquivo": "File:La familia de Carlos IV.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:La_familia_de_Carlos_IV.jpg",
+   "licenca": "Domínio público",
+   "autor": "Francisco Goya",
+   "url_licenca": null,
+   "credito": "Francisco Goya · Domínio público · Wikimedia Commons"
+  },
+  "feira-cavalos": {
+   "w": 1200,
+   "h": 568,
+   "v": "70721c34",
+   "orig": {
+    "w": 1920,
+    "h": 909
+   },
+   "arquivo": "File:Rosa Bonheur, The Horse Fair, 1852–55.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rosa_Bonheur,_The_Horse_Fair,_1852%E2%80%9355.jpg",
+   "licenca": "Domínio público",
+   "autor": "Rosa Bonheur",
+   "url_licenca": null,
+   "credito": "Rosa Bonheur · Domínio público · Wikimedia Commons"
+  },
+  "filho-prodigo": {
+   "w": 1079,
+   "h": 1500,
+   "v": "6018cf2a",
+   "orig": {
+    "w": 1920,
+    "h": 2669
+   },
+   "arquivo": "File:Pompeo Batoni 003.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pompeo_Batoni_003.jpg",
+   "licenca": "Domínio público",
+   "autor": "Pompeo Batoni",
+   "url_licenca": null,
+   "credito": "Pompeo Batoni · Domínio público · Wikimedia Commons"
+  },
+  "flagelacao-piero": {
+   "w": 1200,
+   "h": 858,
+   "v": "38e9dfe5",
+   "orig": {
+    "w": 1920,
+    "h": 1372
+   },
+   "arquivo": "File:Piero della Francesca - Flagelación de Cristo, 1468-1470 (Galleria Nazionale delle Marche, Urbino).png",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Flagelaci%C3%B3n_de_Cristo,_1468-1470_(Galleria_Nazionale_delle_Marche,_Urbino).png",
+   "licenca": "Domínio público",
+   "autor": "Piero della Francesca",
+   "url_licenca": null,
+   "credito": "Piero della Francesca · Domínio público · Wikimedia Commons"
+  },
+  "girassois-van-gogh": {
+   "w": 1189,
+   "h": 1500,
+   "v": "ecd3dda7",
+   "orig": {
+    "w": 1920,
+    "h": 2423
+   },
+   "arquivo": "File:Vincent Willem van Gogh 127.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_127.jpg",
+   "licenca": "Domínio público",
+   "autor": "Vincent van Gogh",
+   "url_licenca": null,
+   "credito": "Vincent van Gogh · Domínio público · Wikimedia Commons"
+  },
+  "grande-jatte": {
+   "w": 1200,
+   "h": 799,
+   "v": "6be7ec5d",
+   "orig": {
+    "w": 1920,
+    "h": 1278
+   },
+   "arquivo": "File:A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg",
+   "licenca": "Domínio público",
+   "autor": "Georges Seurat",
+   "url_licenca": null,
+   "credito": "Georges Seurat · Domínio público · Wikimedia Commons"
+  },
+  "grande-odalisca": {
+   "w": 1200,
+   "h": 669,
+   "v": "8d23c2af",
+   "orig": {
+    "w": 1920,
+    "h": 1071
+   },
+   "arquivo": "File:La grande odalisque - Jean-Auguste Dominique Ingres - Musée du Louvre Peintures RF 1158.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:La_grande_odalisque_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1158.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jean-Auguste-Dominique Ingres",
+   "url_licenca": null,
+   "credito": "Jean-Auguste-Dominique Ingres · Domínio público · Wikimedia Commons"
+  },
+  "guidoriccio": {
+   "w": 800,
+   "h": 282,
+   "v": "b6556749",
+   "orig": {
+    "w": 800,
+    "h": 282
+   },
+   "arquivo": "File:GuidoriccioDaFogliano.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:GuidoriccioDaFogliano.jpg",
+   "licenca": "Domínio público",
+   "autor": "Simone Martini",
+   "url_licenca": null,
+   "credito": "Simone Martini · Domínio público · Wikimedia Commons"
+  },
+  "homem-vitruviano": {
+   "w": 1103,
+   "h": 1500,
+   "v": "124df412",
+   "orig": {
+    "w": 1920,
+    "h": 2610
+   },
+   "arquivo": "File:Da Vinci Vitruve Luc Viatour.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg",
+   "licenca": "Domínio público",
+   "autor": "Leonardo da Vinci",
+   "url_licenca": null,
+   "credito": "Leonardo da Vinci · Domínio público · Wikimedia Commons"
+  },
+  "impressao-nascer-sol": {
+   "w": 1200,
+   "h": 931,
+   "v": "eae0b3d3",
+   "orig": {
+    "w": 1920,
+    "h": 1489
+   },
+   "arquivo": "File:Monet - Impression, Sunrise.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
+   "licenca": "Domínio público",
+   "autor": "Claude Monet",
+   "url_licenca": null,
+   "credito": "Claude Monet · Domínio público · Wikimedia Commons"
+  },
+  "independencia-morte": {
+   "w": 1200,
+   "h": 642,
+   "v": "195ac79f",
+   "orig": {
+    "w": 1920,
+    "h": 1027
+   },
+   "arquivo": "File:Pedro Américo - Independência ou Morte - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pedro_Am%C3%A9rico_-_Independ%C3%AAncia_ou_Morte_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Pedro Américo",
+   "url_licenca": null,
+   "credito": "Pedro Américo · Domínio público · Wikimedia Commons"
+  },
+  "inocencio-x": {
+   "w": 1176,
+   "h": 1500,
+   "v": "40520358",
+   "orig": {
+    "w": 1920,
+    "h": 2450
+   },
+   "arquivo": "File:Retrato del Papa Inocencio X. Roma, by Diego Velázquez.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Retrato_del_Papa_Inocencio_X._Roma,_by_Diego_Vel%C3%A1zquez.jpg",
+   "licenca": "Domínio público",
+   "autor": "Diego Velázquez",
+   "url_licenca": null,
+   "credito": "Diego Velázquez · Domínio público · Wikimedia Commons"
+  },
+  "jangada-medusa": {
+   "w": 1200,
+   "h": 819,
+   "v": "376bf823",
+   "orig": {
+    "w": 1920,
+    "h": 1311
+   },
+   "arquivo": "File:JEAN LOUIS THÉODORE GÉRICAULT - La Balsa de la Medusa (Museo del Louvre, 1818-19).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+   "licenca": "Domínio público",
+   "autor": "Théodore Géricault",
+   "url_licenca": null,
+   "credito": "Théodore Géricault · Domínio público · Wikimedia Commons"
+  },
+  "jardim-delicias": {
+   "w": 1200,
+   "h": 683,
+   "v": "0533db4c",
+   "orig": {
+    "w": 1920,
+    "h": 1093
+   },
+   "arquivo": "File:The Garden of earthly delights.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Garden_of_earthly_delights.jpg",
+   "licenca": "Domínio público",
+   "autor": "Hieronymus Bosch",
+   "url_licenca": null,
+   "credito": "Hieronymus Bosch · Domínio público · Wikimedia Commons"
+  },
+  "jogadores-cartas": {
+   "w": 1200,
+   "h": 984,
+   "v": "25d65227",
+   "orig": {
+    "w": 1920,
+    "h": 1575
+   },
+   "arquivo": "File:Les Joueurs de cartes, par Paul Cézanne.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Les_Joueurs_de_cartes,_par_Paul_C%C3%A9zanne.jpg",
+   "licenca": "Domínio público",
+   "autor": "Paul Cézanne",
+   "url_licenca": null,
+   "credito": "Paul Cézanne · Domínio público · Wikimedia Commons"
   },
   "jovem-lendo": {
    "w": 1193,
@@ -120,6 +1290,51 @@
    "url_licenca": null,
    "credito": "Jean-Honoré Fragonard · Domínio público · Wikimedia Commons"
   },
+  "judite-holofernes": {
+   "w": 1200,
+   "h": 1459,
+   "v": "bdfb3f77",
+   "orig": {
+    "w": 1920,
+    "h": 2335
+   },
+   "arquivo": "File:Judit decapitando a Holofernes, por Artemisia Gentileschi.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Judit_decapitando_a_Holofernes,_por_Artemisia_Gentileschi.jpg",
+   "licenca": "Domínio público",
+   "autor": "Artemisia Gentileschi",
+   "url_licenca": null,
+   "credito": "Artemisia Gentileschi · Domínio público · Wikimedia Commons"
+  },
+  "juizo-final": {
+   "w": 1200,
+   "h": 1321,
+   "v": "851d38f1",
+   "orig": {
+    "w": 1920,
+    "h": 2114
+   },
+   "arquivo": "File:Last Judgement (Michelangelo).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Last_Judgement_(Michelangelo).jpg",
+   "licenca": "Domínio público",
+   "autor": "Michelangelo",
+   "url_licenca": null,
+   "credito": "Michelangelo · Domínio público · Wikimedia Commons"
+  },
+  "juramento-horacios": {
+   "w": 1200,
+   "h": 931,
+   "v": "3818c2c5",
+   "orig": {
+    "w": 1920,
+    "h": 1489
+   },
+   "arquivo": "File:Le Serment des Horaces - Jacques-Louis David - Musée du Louvre Peintures INV 3692 ; MR 1432.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_;_MR_1432.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jacques-Louis David",
+   "url_licenca": null,
+   "credito": "Jacques-Louis David · Domínio público · Wikimedia Commons"
+  },
   "la-loge": {
    "w": 1200,
    "h": 1500,
@@ -134,6 +1349,306 @@
    "autor": "Pierre-Auguste Renoir",
    "url_licenca": null,
    "credito": "Pierre-Auguste Renoir · Domínio público · Wikimedia Commons"
+  },
+  "lamentacao-giotto": {
+   "w": 1200,
+   "h": 1129,
+   "v": "c4309cad",
+   "orig": {
+    "w": 1920,
+    "h": 1806
+   },
+   "arquivo": "File:Compianto sul Cristo morto.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Compianto_sul_Cristo_morto.jpg",
+   "licenca": "Domínio público",
+   "autor": "Gennadii Saus i Segura",
+   "url_licenca": null,
+   "credito": "Gennadii Saus i Segura · Domínio público · Wikimedia Commons"
+  },
+  "lamentacao-mantegna": {
+   "w": 1200,
+   "h": 996,
+   "v": "cbcd4abc",
+   "orig": {
+    "w": 1920,
+    "h": 1594
+   },
+   "arquivo": "File:The dead Christ and three mourners, by Andrea Mantegna.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_dead_Christ_and_three_mourners,_by_Andrea_Mantegna.jpg",
+   "licenca": "Domínio público",
+   "autor": "Andrea Mantegna",
+   "url_licenca": null,
+   "credito": "Andrea Mantegna · Domínio público · Wikimedia Commons"
+  },
+  "laocoonte-greco": {
+   "w": 1200,
+   "h": 956,
+   "v": "38054a1c",
+   "orig": {
+    "w": 1920,
+    "h": 1529
+   },
+   "arquivo": "File:El Greco (Domenikos Theotokopoulos) - Laocoön - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:El_Greco_(Domenikos_Theotokopoulos)_-_Laoco%C3%B6n_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "El Greco",
+   "url_licenca": null,
+   "credito": "El Greco · Domínio público · Wikimedia Commons"
+  },
+  "leiteira": {
+   "w": 1200,
+   "h": 1349,
+   "v": "9421b1b4",
+   "orig": {
+    "w": 1920,
+    "h": 2158
+   },
+   "arquivo": "File:Johannes Vermeer - Het melkmeisje - Google Art Project.png",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.png",
+   "licenca": "Domínio público",
+   "autor": "Johannes Vermeer",
+   "url_licenca": null,
+   "credito": "Johannes Vermeer · Domínio público · Wikimedia Commons"
+  },
+  "leonor-toledo": {
+   "w": 1200,
+   "h": 1456,
+   "v": "60f8c081",
+   "orig": {
+    "w": 1920,
+    "h": 2330
+   },
+   "arquivo": "File:Bronzino - Eleonora di Toledo col figlio Giovanni - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Bronzino",
+   "url_licenca": null,
+   "credito": "Bronzino · Domínio público · Wikimedia Commons"
+  },
+  "liberdade-povo": {
+   "w": 1200,
+   "h": 960,
+   "v": "1a5284ac",
+   "orig": {
+    "w": 1920,
+    "h": 1536
+   },
+   "arquivo": "File:La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+   "licenca": "Domínio público",
+   "autor": "Eugène Delacroix",
+   "url_licenca": null,
+   "credito": "Eugène Delacroix · Domínio público · Wikimedia Commons"
+  },
+  "licao-anatomia": {
+   "w": 1200,
+   "h": 904,
+   "v": "7b310303",
+   "orig": {
+    "w": 1920,
+    "h": 1446
+   },
+   "arquivo": "File:Rembrandt - The Anatomy Lesson of Dr Nicolaes Tulp.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg",
+   "licenca": "Domínio público",
+   "autor": "Rembrandt",
+   "url_licenca": null,
+   "credito": "Rembrandt · Domínio público · Wikimedia Commons"
+  },
+  "madame-recamier": {
+   "w": 1200,
+   "h": 855,
+   "v": "f4870f7b",
+   "orig": {
+    "w": 1920,
+    "h": 1368
+   },
+   "arquivo": "File:Juliette Récamier, née Bernard - Jacques-Louis David - Musée duLouvre Peintures INV 3708.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Juliette_R%C3%A9camier,_n%C3%A9e_Bernard_-_Jacques-Louis_David_-_Mus%C3%A9e_duLouvre_Peintures_INV_3708.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jacques-Louis David",
+   "url_licenca": null,
+   "credito": "Jacques-Louis David · Domínio público · Wikimedia Commons"
+  },
+  "madona-chanceler-rolin": {
+   "w": 1200,
+   "h": 1247,
+   "v": "24a901be",
+   "orig": {
+    "w": 1920,
+    "h": 1995
+   },
+   "arquivo": "File:The Virgin with Chancellor Rolin by Jan van Eyck (Louvre).webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Virgin_with_Chancellor_Rolin_by_Jan_van_Eyck_(Louvre).webp",
+   "licenca": "Domínio público",
+   "autor": "Jan van Eyck",
+   "url_licenca": null,
+   "credito": "Jan van Eyck · Domínio público · Wikimedia Commons"
+  },
+  "madona-ognissanti": {
+   "w": 942,
+   "h": 1500,
+   "v": "ceacee4d",
+   "orig": {
+    "w": 1920,
+    "h": 3056
+   },
+   "arquivo": "File:Giotto, 1267 Around-1337 - Maestà - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Giotto,_1267_Around-1337_-_Maest%C3%A0_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Giotto",
+   "url_licenca": null,
+   "credito": "Giotto · Domínio público · Wikimedia Commons"
+  },
+  "madona-pescoco": {
+   "w": 957,
+   "h": 1500,
+   "v": "44a22fae",
+   "orig": {
+    "w": 1490,
+    "h": 2336
+   },
+   "arquivo": "File:Parmigianino - Madonna and Child with Angels, known as the Madonna with the Long Neck.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Madonna_and_Child_with_Angels,_known_as_the_Madonna_with_the_Long_Neck.jpg",
+   "licenca": "Domínio público",
+   "autor": "Parmigianino",
+   "url_licenca": null,
+   "credito": "Parmigianino · Domínio público · Wikimedia Commons"
+  },
+  "madona-sistina": {
+   "w": 1094,
+   "h": 1500,
+   "v": "c6c59f13",
+   "orig": {
+    "w": 1920,
+    "h": 2632
+   },
+   "arquivo": "File:RAFAEL - Madonna Sixtina (Gemäldegalerie Alter Meister, Dresden, 1513-14. Óleo sobre lienzo, 265 x 196 cm).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:RAFAEL_-_Madonna_Sixtina_(Gem%C3%A4ldegalerie_Alter_Meister,_Dresden,_1513-14._%C3%93leo_sobre_lienzo,_265_x_196_cm).jpg",
+   "licenca": "Domínio público",
+   "autor": "Raphael",
+   "url_licenca": null,
+   "credito": "Raphael · Domínio público · Wikimedia Commons"
+  },
+  "mae-whistler": {
+   "w": 1200,
+   "h": 1068,
+   "v": "8ad1e723",
+   "orig": {
+    "w": 1920,
+    "h": 1708
+   },
+   "arquivo": "File:Whistlers Mother high res.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Whistlers_Mother_high_res.jpg",
+   "licenca": "Domínio público",
+   "autor": "James McNeill Whistler",
+   "url_licenca": null,
+   "credito": "James McNeill Whistler · Domínio público · Wikimedia Commons"
+  },
+  "maesta-cimabue-louvre": {
+   "w": 994,
+   "h": 1500,
+   "v": "be0336ff",
+   "orig": {
+    "w": 1920,
+    "h": 2896
+   },
+   "arquivo": "File:La Vierge et l'Enfant en majesté entourés de six anges - Cimabue - Musée du Louvre Peintures INV 254 ; MR 159.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:La_Vierge_et_l%27Enfant_en_majest%C3%A9_entour%C3%A9s_de_six_anges_-_Cimabue_-_Mus%C3%A9e_du_Louvre_Peintures_INV_254_;_MR_159.jpg",
+   "licenca": "Domínio público",
+   "autor": "Cimabue",
+   "url_licenca": null,
+   "credito": "Cimabue · Domínio público · Wikimedia Commons"
+  },
+  "maesta-duccio": {
+   "w": 1200,
+   "h": 591,
+   "v": "140749f8",
+   "orig": {
+    "w": 1920,
+    "h": 946
+   },
+   "arquivo": "File:Duccio maesta1021.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Duccio_maesta1021.jpg",
+   "licenca": "Domínio público",
+   "autor": "Duccio di Buoninsegna",
+   "url_licenca": null,
+   "credito": "Duccio di Buoninsegna · Domínio público · Wikimedia Commons"
+  },
+  "maesta-santa-trinita": {
+   "w": 838,
+   "h": 1500,
+   "v": "2f9f4e13",
+   "orig": {
+    "w": 1920,
+    "h": 3438
+   },
+   "arquivo": "File:Cimabue - Maestà di Santa Trinita - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cimabue_-_Maest%C3%A0_di_Santa_Trinita_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Cimabue",
+   "url_licenca": null,
+   "credito": "Cimabue · Domínio público · Wikimedia Commons"
+  },
+  "maja-desnuda": {
+   "w": 1200,
+   "h": 609,
+   "v": "e9b80438",
+   "orig": {
+    "w": 1920,
+    "h": 974
+   },
+   "arquivo": "File:Goya Maja naga2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Goya_Maja_naga2.jpg",
+   "licenca": "Domínio público",
+   "autor": "Francisco Goya",
+   "url_licenca": null,
+   "credito": "Francisco Goya · Domínio público · Wikimedia Commons"
+  },
+  "maquina-gorjeadora": {
+   "w": 994,
+   "h": 1350,
+   "v": "307f407a",
+   "orig": {
+    "w": 994,
+    "h": 1350
+   },
+   "arquivo": "File:Die Zwitscher-Maschine (Twittering Machine), 1922 - Paul Klee.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Die_Zwitscher-Maschine_(Twittering_Machine),_1922_-_Paul_Klee.jpg",
+   "licenca": "Domínio público",
+   "autor": "Paul Klee",
+   "url_licenca": null,
+   "credito": "Paul Klee · Domínio público · Wikimedia Commons"
+  },
+  "mar-gelo": {
+   "w": 1200,
+   "h": 898,
+   "v": "95d43f03",
+   "orig": {
+    "w": 1920,
+    "h": 1436
+   },
+   "arquivo": "File:Caspar David Friedrich - Das Eismeer - Hamburger Kunsthalle - 02.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Das_Eismeer_-_Hamburger_Kunsthalle_-_02.jpg",
+   "licenca": "Domínio público",
+   "autor": "Caspar David Friedrich",
+   "url_licenca": null,
+   "credito": "Caspar David Friedrich · Domínio público · Wikimedia Commons"
+  },
+  "maria-antonieta-rosa": {
+   "w": 1200,
+   "h": 1457,
+   "v": "f7bf67a1",
+   "orig": {
+    "w": 1920,
+    "h": 2331
+   },
+   "arquivo": "File:Louise Elisabeth Vigée-Lebrun - Marie-Antoinette dit « à la Rose » - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Louise_Elisabeth_Vig%C3%A9e-Lebrun_-_Marie-Antoinette_dit_%C2%AB_%C3%A0_la_Rose_%C2%BB_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Élisabeth Louise Vigée Le Brun",
+   "url_licenca": null,
+   "credito": "Élisabeth Louise Vigée Le Brun · Domínio público · Wikimedia Commons"
   },
   "marriage-a-la-mode": {
    "w": 1200,
@@ -150,6 +1665,156 @@
    "url_licenca": null,
    "credito": "William Hogarth · Domínio público · Wikimedia Commons"
   },
+  "menina-chocolate": {
+   "w": 928,
+   "h": 1500,
+   "v": "a3a13f9f",
+   "orig": {
+    "w": 1920,
+    "h": 3105
+   },
+   "arquivo": "File:Jean-Etienne Liotard - The Chocolate Girl - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jean-Etienne_Liotard_-_The_Chocolate_Girl_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jean-Étienne Liotard",
+   "url_licenca": null,
+   "credito": "Jean-Étienne Liotard · Domínio público · Wikimedia Commons"
+  },
+  "menina-poltrona-azul": {
+   "w": 1200,
+   "h": 804,
+   "v": "ab59806f",
+   "orig": {
+    "w": 1920,
+    "h": 1286
+   },
+   "arquivo": "File:Cassat - Blue Armchair NGA.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cassat_-_Blue_Armchair_NGA.jpg",
+   "licenca": "Domínio público",
+   "autor": "Mary Cassatt",
+   "url_licenca": null,
+   "credito": "Mary Cassatt · Domínio público · Wikimedia Commons"
+  },
+  "moca-perola": {
+   "w": 1200,
+   "h": 1421,
+   "v": "6d466a46",
+   "orig": {
+    "w": 1920,
+    "h": 2274
+   },
+   "arquivo": "File:1665 Girl with a Pearl Earring.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+   "licenca": "Domínio público",
+   "autor": "Johannes Vermeer",
+   "url_licenca": null,
+   "credito": "Johannes Vermeer · Domínio público · Wikimedia Commons"
+  },
+  "mona-lisa": {
+   "w": 1007,
+   "h": 1500,
+   "v": "f1fa5d9f",
+   "orig": {
+    "w": 1920,
+    "h": 2861
+   },
+   "arquivo": "File:Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+   "licenca": "Domínio público",
+   "autor": "Leonardo da Vinci",
+   "url_licenca": null,
+   "credito": "Leonardo da Vinci · Domínio público · Wikimedia Commons"
+  },
+  "morte-donzela": {
+   "w": 1200,
+   "h": 1009,
+   "v": "50948242",
+   "orig": {
+    "w": 1920,
+    "h": 1615
+   },
+   "arquivo": "File:Egon Schiele - Der Tod und das Mädchen.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Egon_Schiele_-_Der_Tod_und_das_M%C3%A4dchen.jpg",
+   "licenca": "Domínio público",
+   "autor": "Egon Schiele",
+   "url_licenca": null,
+   "credito": "Egon Schiele · Domínio público · Wikimedia Commons"
+  },
+  "morte-marat": {
+   "w": 1166,
+   "h": 1500,
+   "v": "7a54fb31",
+   "orig": {
+    "w": 1920,
+    "h": 2471
+   },
+   "arquivo": "File:Death of Marat by David.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Death_of_Marat_by_David.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jacques-Louis David",
+   "url_licenca": null,
+   "credito": "Jacques-Louis David · Domínio público · Wikimedia Commons"
+  },
+  "morte-sardanapalo": {
+   "w": 1200,
+   "h": 939,
+   "v": "3b0a0c43",
+   "orig": {
+    "w": 1920,
+    "h": 1503
+   },
+   "arquivo": "File:La Mort de Sardanapale - Eugène Delacroix - Musée du Louvre Peintures RF 2346.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:La_Mort_de_Sardanapale_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2346.jpg",
+   "licenca": "Domínio público",
+   "autor": "Eugène Delacroix",
+   "url_licenca": null,
+   "credito": "Eugène Delacroix · Domínio público · Wikimedia Commons"
+  },
+  "mr-mrs-andrews": {
+   "w": 1200,
+   "h": 696,
+   "v": "4e8dad89",
+   "orig": {
+    "w": 1920,
+    "h": 1113
+   },
+   "arquivo": "File:Thomas Gainsborough - Mr and Mrs Andrews.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Mr_and_Mrs_Andrews.jpg",
+   "licenca": "Domínio público",
+   "autor": "Thomas Gainsborough",
+   "url_licenca": null,
+   "credito": "Thomas Gainsborough · Domínio público · Wikimedia Commons"
+  },
+  "mulher-sombrinha": {
+   "w": 1200,
+   "h": 1491,
+   "v": "6dedfc67",
+   "orig": {
+    "w": 1920,
+    "h": 2385
+   },
+   "arquivo": "File:Claude Monet - Woman with a Parasol - Madame Monet and Her Son - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Claude Monet",
+   "url_licenca": null,
+   "credito": "Claude Monet · Domínio público · Wikimedia Commons"
+  },
+  "mulheres-argel": {
+   "w": 1200,
+   "h": 933,
+   "v": "d594297b",
+   "orig": {
+    "w": 1920,
+    "h": 1492
+   },
+   "arquivo": "File:Femmes d'Alger dans leur appartement, Eugène Delacroix - Musée du Louvre Peintures INV 3824.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Femmes_d%27Alger_dans_leur_appartement,_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3824.jpg",
+   "licenca": "Domínio público",
+   "autor": "Eugène Delacroix",
+   "url_licenca": null,
+   "credito": "Eugène Delacroix · Domínio público · Wikimedia Commons"
+  },
   "napoleao-alpes": {
    "w": 1200,
    "h": 1418,
@@ -164,6 +1829,336 @@
    "autor": "Jacques-Louis David / Formerly attributed to Jérôme-Martin Langlois",
    "url_licenca": null,
    "credito": "Jacques-Louis David / Formerly attributed to Jérôme-Martin Langlois · Domínio público · Wikimedia Commons"
+  },
+  "napoleao-jaffa": {
+   "w": 1200,
+   "h": 869,
+   "v": "42902981",
+   "orig": {
+    "w": 1920,
+    "h": 1390
+   },
+   "arquivo": "File:Antoine-Jean Gros - Bonaparte Visiting the Plague Victims of Jaffa.jpeg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Antoine-Jean_Gros_-_Bonaparte_Visiting_the_Plague_Victims_of_Jaffa.jpeg",
+   "licenca": "Domínio público",
+   "autor": "Antoine-Jean Gros",
+   "url_licenca": null,
+   "credito": "Antoine-Jean Gros · Domínio público · Wikimedia Commons"
+  },
+  "nascimento-venus": {
+   "w": 1200,
+   "h": 754,
+   "v": "25829cae",
+   "orig": {
+    "w": 1920,
+    "h": 1206
+   },
+   "arquivo": "File:Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+   "licenca": "Domínio público",
+   "autor": "Sandro Botticelli",
+   "url_licenca": null,
+   "credito": "Sandro Botticelli · Domínio público · Wikimedia Commons"
+  },
+  "natureza-morta-limoes": {
+   "w": 1200,
+   "h": 681,
+   "v": "66f53e76",
+   "orig": {
+    "w": 1920,
+    "h": 1089
+   },
+   "arquivo": "File:Francisco de Zurbarán - Still Life with Lemons, Oranges and a Rose.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Still_Life_with_Lemons,_Oranges_and_a_Rose.jpg",
+   "licenca": "Domínio público",
+   "autor": "Francisco de Zurbarán",
+   "url_licenca": null,
+   "credito": "Francisco de Zurbarán · Domínio público · Wikimedia Commons"
+  },
+  "navio-negreiro": {
+   "w": 1200,
+   "h": 901,
+   "v": "8d41a56c",
+   "orig": {
+    "w": 1920,
+    "h": 1442
+   },
+   "arquivo": "File:Slave-ship.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Slave-ship.jpg",
+   "licenca": "Domínio público",
+   "autor": "J. M. W. Turner",
+   "url_licenca": null,
+   "credito": "J. M. W. Turner · Domínio público · Wikimedia Commons"
+  },
+  "ninfeias-chicago": {
+   "w": 1200,
+   "h": 686,
+   "v": "7f61374a",
+   "orig": {
+    "w": 1920,
+    "h": 1097
+   },
+   "arquivo": "File:Reflections of Clouds on the Water-Lily Pond.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Reflections_of_Clouds_on_the_Water-Lily_Pond.jpg",
+   "licenca": "Domínio público",
+   "autor": "Claude Monet",
+   "url_licenca": null,
+   "credito": "Claude Monet · Domínio público · Wikimedia Commons"
+  },
+  "no-moulin-rouge": {
+   "w": 1200,
+   "h": 1050,
+   "v": "ce140c7f",
+   "orig": {
+    "w": 1392,
+    "h": 1218
+   },
+   "arquivo": "File:Henri de Toulouse-Lautrec, At the Moulin Rouge.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec,_At_the_Moulin_Rouge.jpg",
+   "licenca": "Domínio público",
+   "autor": "Henri de Toulouse-Lautrec",
+   "url_licenca": null,
+   "credito": "Henri de Toulouse-Lautrec · Domínio público · Wikimedia Commons"
+  },
+  "noite-estrelada": {
+   "w": 1200,
+   "h": 958,
+   "v": "80ad68d0",
+   "orig": {
+    "w": 1879,
+    "h": 1500
+   },
+   "arquivo": "File:VanGogh-starry night ballance1.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg",
+   "licenca": "Domínio público",
+   "autor": "Vincent van Gogh",
+   "url_licenca": null,
+   "credito": "Vincent van Gogh · Domínio público · Wikimedia Commons"
+  },
+  "noiva-judia": {
+   "w": 1200,
+   "h": 875,
+   "v": "3a6bd9f1",
+   "orig": {
+    "w": 1920,
+    "h": 1400
+   },
+   "arquivo": "File:Rembrandt Harmensz. van Rijn - Portret van een paar als oudtestamentische figuren, genaamd 'Het Joodse bruidje' - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_Portret_van_een_paar_als_oudtestamentische_figuren,_genaamd_%27Het_Joodse_bruidje%27_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Rembrandt",
+   "url_licenca": null,
+   "credito": "Rembrandt · Domínio público · Wikimedia Commons"
+  },
+  "noturno-preto-ouro": {
+   "w": 1129,
+   "h": 1500,
+   "v": "6f20aff6",
+   "orig": {
+    "w": 1920,
+    "h": 2551
+   },
+   "arquivo": "File:Whistler-Nocturne in black and gold.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Whistler-Nocturne_in_black_and_gold.jpg",
+   "licenca": "Domínio público",
+   "autor": "James McNeill Whistler",
+   "url_licenca": null,
+   "credito": "James McNeill Whistler · Domínio público · Wikimedia Commons"
+  },
+  "o-balanco": {
+   "w": 1162,
+   "h": 1500,
+   "v": "f2b4ff0f",
+   "orig": {
+    "w": 1487,
+    "h": 1920
+   },
+   "arquivo": "File:The Swing (P430).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Swing_(P430).jpg",
+   "licenca": "Domínio público",
+   "autor": "Jean-Honoré Fragonard",
+   "url_licenca": null,
+   "credito": "Jean-Honoré Fragonard · Domínio público · Wikimedia Commons"
+  },
+  "o-beijo": {
+   "w": 1200,
+   "h": 1204,
+   "v": "73b4768e",
+   "orig": {
+    "w": 1920,
+    "h": 1927
+   },
+   "arquivo": "File:The Kiss - Gustav Klimt - Google Cultural Institute.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+   "licenca": "Domínio público",
+   "autor": "Gustav Klimt",
+   "url_licenca": null,
+   "credito": "Gustav Klimt · Domínio público · Wikimedia Commons"
+  },
+  "o-berco": {
+   "w": 1166,
+   "h": 1500,
+   "v": "ad35d5cb",
+   "orig": {
+    "w": 1920,
+    "h": 2470
+   },
+   "arquivo": "File:Berthe Morisot 008.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_008.jpg",
+   "licenca": "Domínio público",
+   "autor": "Berthe Morisot",
+   "url_licenca": null,
+   "credito": "Berthe Morisot · Domínio público · Wikimedia Commons"
+  },
+  "o-grito": {
+   "w": 1200,
+   "h": 1489,
+   "v": "00534e2a",
+   "orig": {
+    "w": 1920,
+    "h": 2383
+   },
+   "arquivo": "File:Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+   "licenca": "Domínio público",
+   "autor": "Edvard Munch",
+   "url_licenca": null,
+   "credito": "Edvard Munch · Domínio público · Wikimedia Commons"
+  },
+  "o-pesadelo": {
+   "w": 1200,
+   "h": 963,
+   "v": "44627c33",
+   "orig": {
+    "w": 1920,
+    "h": 1541
+   },
+   "arquivo": "File:Johann Heinrich Füssli - The Nightmare 55.5.A-d1-2019-04-15.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Johann_Heinrich_F%C3%BCssli_-_The_Nightmare_55.5.A-d1-2019-04-15.jpg",
+   "licenca": "Domínio público",
+   "autor": "Henry Fuseli",
+   "url_licenca": null,
+   "credito": "Henry Fuseli · Domínio público · Wikimedia Commons"
+  },
+  "olympia": {
+   "w": 1200,
+   "h": 812,
+   "v": "366bb5c0",
+   "orig": {
+    "w": 1920,
+    "h": 1299
+   },
+   "arquivo": "File:Edouard Manet - Olympia - Google Art ProjectFXD.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Olympia_-_Google_Art_ProjectFXD.jpg",
+   "licenca": "Domínio público",
+   "autor": "Édouard Manet",
+   "url_licenca": null,
+   "credito": "Édouard Manet · Domínio público · Wikimedia Commons"
+  },
+  "origem-via-lactea": {
+   "w": 1200,
+   "h": 1073,
+   "v": "749a57dd",
+   "orig": {
+    "w": 1920,
+    "h": 1717
+   },
+   "arquivo": "File:Jacopo Tintoretto - The Origin of the Milky Way (c. 1575, National Gallery, London).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jacopo_Tintoretto_-_The_Origin_of_the_Milky_Way_(c._1575,_National_Gallery,_London).jpg",
+   "licenca": "Domínio público",
+   "autor": "Jacopo Tintoretto",
+   "url_licenca": null,
+   "credito": "Jacopo Tintoretto · Domínio público · Wikimedia Commons"
+  },
+  "os-embaixadores": {
+   "w": 1200,
+   "h": 1183,
+   "v": "b3e95819",
+   "orig": {
+    "w": 1920,
+    "h": 1892
+   },
+   "arquivo": "File:Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Hans Holbein the Younger",
+   "url_licenca": null,
+   "credito": "Hans Holbein the Younger · Domínio público · Wikimedia Commons"
+  },
+  "pastores-arcadia": {
+   "w": 1200,
+   "h": 856,
+   "v": "38c23b67",
+   "orig": {
+    "w": 1920,
+    "h": 1369
+   },
+   "arquivo": "File:Nicolas Poussin - Et in Arcadia ego (deuxième version).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Et_in_Arcadia_ego_(deuxi%C3%A8me_version).jpg",
+   "licenca": "Domínio público",
+   "autor": "Nicolas Poussin",
+   "url_licenca": null,
+   "credito": "Nicolas Poussin · Domínio público · Wikimedia Commons"
+  },
+  "patio-pedreiro": {
+   "w": 1200,
+   "h": 928,
+   "v": "b141d01f",
+   "orig": {
+    "w": 1920,
+    "h": 1485
+   },
+   "arquivo": "File:Canaletto - The Stonemason's Yard.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Stonemason%27s_Yard.jpg",
+   "licenca": "Domínio público",
+   "autor": "Giovanni Antonio Canal",
+   "url_licenca": null,
+   "credito": "Giovanni Antonio Canal · Domínio público · Wikimedia Commons"
+  },
+  "penhascos-rugen": {
+   "w": 1192,
+   "h": 1500,
+   "v": "97e4ee75",
+   "orig": {
+    "w": 1920,
+    "h": 2417
+   },
+   "arquivo": "File:Caspar David Friedrich's Chalk Cliffs on Rügen.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich%27s_Chalk_Cliffs_on_R%C3%BCgen.jpg",
+   "licenca": "Domínio público",
+   "autor": "Caspar David Friedrich",
+   "url_licenca": null,
+   "credito": "Caspar David Friedrich · Domínio público · Wikimedia Commons"
+  },
+  "peregrinacao-citera": {
+   "w": 1200,
+   "h": 787,
+   "v": "cb22ae99",
+   "orig": {
+    "w": 1920,
+    "h": 1259
+   },
+   "arquivo": "File:L'Embarquement pour Cythère, by Antoine Watteau, from C2RMF retouched.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:L%27Embarquement_pour_Cyth%C3%A8re,_by_Antoine_Watteau,_from_C2RMF_retouched.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jean-Antoine Watteau",
+   "url_licenca": null,
+   "credito": "Jean-Antoine Watteau · Domínio público · Wikimedia Commons"
+  },
+  "pierrot-gilles": {
+   "w": 1200,
+   "h": 1428,
+   "v": "2fb59ec1",
+   "orig": {
+    "w": 1920,
+    "h": 2284
+   },
+   "arquivo": "File:Pierrot - Antoine Watteau - Musée du Louvre Peintures MI 1121 - après restauration 2024.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pierrot_-_Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_MI_1121_-_apr%C3%A8s_restauration_2024.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jean-Antoine Watteau",
+   "url_licenca": null,
+   "credito": "Jean-Antoine Watteau · Domínio público · Wikimedia Commons"
   },
   "ponte-villeneuve": {
    "w": 1200,
@@ -180,6 +2175,201 @@
    "url_licenca": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "credito": "Alfred Sisley · CC0 · Wikimedia Commons"
   },
+  "primavera-botticelli": {
+   "w": 1200,
+   "h": 788,
+   "v": "64665441",
+   "orig": {
+    "w": 1920,
+    "h": 1261
+   },
+   "arquivo": "File:Botticelli-primavera.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg",
+   "licenca": "Domínio público",
+   "autor": "Sandro Botticelli",
+   "url_licenca": null,
+   "credito": "Sandro Botticelli · Domínio público · Wikimedia Commons"
+  },
+  "primeira-missa": {
+   "w": 1200,
+   "h": 922,
+   "v": "d62b43f7",
+   "orig": {
+    "w": 1920,
+    "h": 1475
+   },
+   "arquivo": "File:Meirelles-primeiramissa2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Meirelles-primeiramissa2.jpg",
+   "licenca": "Domínio público",
+   "autor": "Victor Meirelles",
+   "url_licenca": null,
+   "credito": "Victor Meirelles · Domínio público · Wikimedia Commons"
+  },
+  "proverbios-flamengos": {
+   "w": 1200,
+   "h": 850,
+   "v": "ed57226d",
+   "orig": {
+    "w": 1920,
+    "h": 1360
+   },
+   "arquivo": "File:Pieter Brueghel the Elder - The Dutch Proverbs - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Elder_-_The_Dutch_Proverbs_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Pieter Bruegel the Elder",
+   "url_licenca": null,
+   "credito": "Pieter Bruegel the Elder · Domínio público · Wikimedia Commons"
+  },
+  "quadrado-preto": {
+   "w": 1200,
+   "h": 1200,
+   "v": "1850e28f",
+   "orig": {
+    "w": 1718,
+    "h": 1718
+   },
+   "arquivo": "File:Kazimir Malevich, 1915, Black Suprematic Square, oil on linen canvas, 79.5 x 79.5 cm, Tretyakov Gallery, Moscow.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Kazimir_Malevich,_1915,_Black_Suprematic_Square,_oil_on_linen_canvas,_79.5_x_79.5_cm,_Tretyakov_Gallery,_Moscow.jpg",
+   "licenca": "Domínio público",
+   "autor": "Kazimir Malevich",
+   "url_licenca": null,
+   "credito": "Kazimir Malevich · Domínio público · Wikimedia Commons"
+  },
+  "quarto-arles": {
+   "w": 1200,
+   "h": 952,
+   "v": "0a5c7bb1",
+   "orig": {
+    "w": 1920,
+    "h": 1523
+   },
+   "arquivo": "File:Vincent van Gogh - De slaapkamer - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "",
+   "url_licenca": null,
+   "credito": "Domínio público · Wikimedia Commons"
+  },
+  "raspadores-piso": {
+   "w": 1200,
+   "h": 843,
+   "v": "8f66a695",
+   "orig": {
+    "w": 1920,
+    "h": 1349
+   },
+   "arquivo": "File:Gustave Caillebotte - The Floor Planers - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_The_Floor_Planers_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Gustave Caillebotte",
+   "url_licenca": null,
+   "credito": "Gustave Caillebotte · Domínio público · Wikimedia Commons"
+  },
+  "rendicao-breda": {
+   "w": 1200,
+   "h": 989,
+   "v": "1da5aa83",
+   "orig": {
+    "w": 1920,
+    "h": 1583
+   },
+   "arquivo": "File:Velazquez-The Surrender of Breda.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Velazquez-The_Surrender_of_Breda.jpg",
+   "licenca": "Domínio público",
+   "autor": "Diego Velázquez",
+   "url_licenca": null,
+   "credito": "Diego Velázquez · Domínio público · Wikimedia Commons"
+  },
+  "respigadeiras": {
+   "w": 1200,
+   "h": 898,
+   "v": "7a9c6176",
+   "orig": {
+    "w": 1920,
+    "h": 1437
+   },
+   "arquivo": "File:Jean-François Millet - Gleaners - Google Art Project 2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg",
+   "licenca": "Domínio público",
+   "autor": "Jean-François Millet",
+   "url_licenca": null,
+   "credito": "Jean-François Millet · Domínio público · Wikimedia Commons"
+  },
+  "retrato-castiglione": {
+   "w": 1200,
+   "h": 1493,
+   "v": "0eba049d",
+   "orig": {
+    "w": 1920,
+    "h": 2388
+   },
+   "arquivo": "File:Baldassare Castiglione, by Raffaello Sanzio, from C2RMF retouched.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Baldassare_Castiglione,_by_Raffaello_Sanzio,_from_C2RMF_retouched.jpg",
+   "licenca": "Domínio público",
+   "autor": "Raphael",
+   "url_licenca": null,
+   "credito": "Raphael · Domínio público · Wikimedia Commons"
+  },
+  "ronda-noturna": {
+   "w": 1200,
+   "h": 976,
+   "v": "4ec086e3",
+   "orig": {
+    "w": 1920,
+    "h": 1562
+   },
+   "arquivo": "File:La ronda de noche, por Rembrandt van Rijn.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg",
+   "licenca": "Domínio público",
+   "autor": "Rembrandt",
+   "url_licenca": null,
+   "credito": "Rembrandt · Domínio público · Wikimedia Commons"
+  },
+  "rua-paris-chuva": {
+   "w": 1200,
+   "h": 909,
+   "v": "b1171a1a",
+   "orig": {
+    "w": 1920,
+    "h": 1454
+   },
+   "arquivo": "File:Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Gustave Caillebotte",
+   "url_licenca": null,
+   "credito": "Gustave Caillebotte · Domínio público · Wikimedia Commons"
+  },
+  "sabinas": {
+   "w": 1200,
+   "h": 903,
+   "v": "147e217b",
+   "orig": {
+    "w": 1920,
+    "h": 1444
+   },
+   "arquivo": "File:The Intervention of the Sabine Women - David (Louvre INV 3691).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Intervention_of_the_Sabine_Women_-_David_(Louvre_INV_3691).jpg",
+   "licenca": "Domínio público",
+   "autor": "Jacques-Louis David",
+   "url_licenca": null,
+   "credito": "Jacques-Louis David · Domínio público · Wikimedia Commons"
+  },
+  "saturno": {
+   "w": 817,
+   "h": 1500,
+   "v": "d653c45f",
+   "orig": {
+    "w": 1661,
+    "h": 3051
+   },
+   "arquivo": "File:Francisco de Goya, Saturno devorando a su hijo (1819-1823).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya,_Saturno_devorando_a_su_hijo_(1819-1823).jpg",
+   "licenca": "Domínio público",
+   "autor": "Francisco Goya",
+   "url_licenca": null,
+   "credito": "Francisco Goya · Domínio público · Wikimedia Commons"
+  },
   "sono-endimiao": {
    "w": 1200,
    "h": 886,
@@ -194,6 +2384,66 @@
    "autor": "Anne-Louis Girodet",
    "url_licenca": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "credito": "Anne-Louis Girodet · CC0 · Wikimedia Commons"
+  },
+  "temeraire": {
+   "w": 1200,
+   "h": 891,
+   "v": "fba1bd63",
+   "orig": {
+    "w": 1920,
+    "h": 1426
+   },
+   "arquivo": "File:The Fighting Temeraire, JMW Turner, National Gallery.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg",
+   "licenca": "Domínio público",
+   "autor": "J. M. W. Turner",
+   "url_licenca": null,
+   "credito": "J. M. W. Turner · Domínio público · Wikimedia Commons"
+  },
+  "terraco-cafe": {
+   "w": 1200,
+   "h": 1496,
+   "v": "729f9627",
+   "orig": {
+    "w": 1920,
+    "h": 2394
+   },
+   "arquivo": "File:Van Gogh - Terrace of a Café at Night (Place du Forum) 1888.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Terrace_of_a_Caf%C3%A9_at_Night_(Place_du_Forum)_1888.jpg",
+   "licenca": "Domínio público",
+   "autor": "Vincent van Gogh",
+   "url_licenca": null,
+   "credito": "Vincent van Gogh · Domínio público · Wikimedia Commons"
+  },
+  "toalete-venus": {
+   "w": 1174,
+   "h": 1500,
+   "v": "be09f78c",
+   "orig": {
+    "w": 1530,
+    "h": 1955
+   },
+   "arquivo": "File:The Toilet of Venus, by François Boucher.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Toilet_of_Venus,_by_Fran%C3%A7ois_Boucher.jpg",
+   "licenca": "Domínio público",
+   "autor": "François Boucher",
+   "url_licenca": null,
+   "credito": "François Boucher · Domínio público · Wikimedia Commons"
+  },
+  "tondo-doni": {
+   "w": 1200,
+   "h": 1236,
+   "v": "84d86a7b",
+   "orig": {
+    "w": 1920,
+    "h": 1977
+   },
+   "arquivo": "File:Tondo Doni 2015.png",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tondo_Doni_2015.png",
+   "licenca": "Domínio público",
+   "autor": "Michelangelo",
+   "url_licenca": null,
+   "credito": "Michelangelo · Domínio público · Wikimedia Commons"
   },
   "trapaceiro-ouros": {
    "w": 1200,
@@ -210,6 +2460,21 @@
    "url_licenca": null,
    "credito": "Georges de La Tour · Domínio público · Wikimedia Commons"
   },
+  "tres-de-maio": {
+   "w": 1200,
+   "h": 927,
+   "v": "f68bad26",
+   "orig": {
+    "w": 1920,
+    "h": 1483
+   },
+   "arquivo": "File:El Tres de Mayo, by Francisco de Goya, from Prado thin black margin.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg",
+   "licenca": "Domínio público",
+   "autor": "El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_in_Google_Earth.jpg : Francisco de Goya derivative work: Papa Lima …",
+   "url_licenca": null,
+   "credito": "El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_in_Google_Earth.jpg : Francisco de Goya derivative work: Papa Lima … · Domínio público · Wikimedia Commons"
+  },
   "tres-gracas-rubens": {
    "w": 1200,
    "h": 1463,
@@ -225,6 +2490,81 @@
    "url_licenca": null,
    "credito": "Peter Paul Rubens · Domínio público · Wikimedia Commons"
   },
+  "tres-riches-heures": {
+   "w": 1154,
+   "h": 1500,
+   "v": "5f043dc0",
+   "orig": {
+    "w": 1677,
+    "h": 2179
+   },
+   "arquivo": "File:Anatomical Man.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anatomical_Man.jpg",
+   "licenca": "Domínio público",
+   "autor": "Limbourg brothers",
+   "url_licenca": null,
+   "credito": "Limbourg brothers · Domínio público · Wikimedia Commons"
+  },
+  "ultima-ceia": {
+   "w": 1200,
+   "h": 600,
+   "v": "3c1d6805",
+   "orig": {
+    "w": 1920,
+    "h": 960
+   },
+   "arquivo": "File:The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+   "licenca": "Domínio público",
+   "autor": "Leonardo da Vinci",
+   "url_licenca": null,
+   "credito": "Leonardo da Vinci · Domínio público · Wikimedia Commons"
+  },
+  "vagao-terceira-classe": {
+   "w": 1200,
+   "h": 868,
+   "v": "024761d1",
+   "orig": {
+    "w": 1920,
+    "h": 1388
+   },
+   "arquivo": "File:Honoré Daumier, The Third-Class Carriage - The Metropolitan Museum of Art.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier,_The_Third-Class_Carriage_-_The_Metropolitan_Museum_of_Art.jpg",
+   "licenca": "Domínio público",
+   "autor": "Honoré Daumier",
+   "url_licenca": null,
+   "credito": "Honoré Daumier · Domínio público · Wikimedia Commons"
+  },
+  "venus-espelho": {
+   "w": 1200,
+   "h": 823,
+   "v": "bd8060be",
+   "orig": {
+    "w": 1920,
+    "h": 1317
+   },
+   "arquivo": "File:Diego Velázquez - Rokeby Venus.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg",
+   "licenca": "Domínio público",
+   "autor": "Diego Velázquez",
+   "url_licenca": null,
+   "credito": "Diego Velázquez · Domínio público · Wikimedia Commons"
+  },
+  "venus-urbino": {
+   "w": 1200,
+   "h": 844,
+   "v": "8eb27d0a",
+   "orig": {
+    "w": 1920,
+    "h": 1350
+   },
+   "arquivo": "File:Tiziano - Venere di Urbino - Google Art Project.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg",
+   "licenca": "Domínio público",
+   "autor": "Titian",
+   "url_licenca": null,
+   "credito": "Titian · Domínio público · Wikimedia Commons"
+  },
   "vertumno": {
    "w": 1200,
    "h": 1488,
@@ -239,170 +2579,97 @@
    "autor": "Giuseppe Arcimboldo",
    "url_licenca": null,
    "credito": "Giuseppe Arcimboldo · Domínio público · Wikimedia Commons"
+  },
+  "viajante-nevoa": {
+   "w": 1169,
+   "h": 1500,
+   "v": "d75b3260",
+   "orig": {
+    "w": 1920,
+    "h": 2463
+   },
+   "arquivo": "File:Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg",
+   "licenca": "Domínio público",
+   "autor": "Caspar David Friedrich",
+   "url_licenca": null,
+   "credito": "Caspar David Friedrich · Domínio público · Wikimedia Commons"
+  },
+  "vigee-chapeu-palha": {
+   "w": 1080,
+   "h": 1500,
+   "v": "2e6ff72c",
+   "orig": {
+    "w": 1920,
+    "h": 2667
+   },
+   "arquivo": "File:Self-portrait in a Straw Hat by Elisabeth-Louise Vigée-Lebrun.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vig%C3%A9e-Lebrun.jpg",
+   "licenca": "Domínio público",
+   "autor": "Élisabeth Louise Vigée Le Brun",
+   "url_licenca": null,
+   "credito": "Élisabeth Louise Vigée Le Brun · Domínio público · Wikimedia Commons"
+  },
+  "visao-apos-sermao": {
+   "w": 1200,
+   "h": 959,
+   "v": "3f555eee",
+   "orig": {
+    "w": 1920,
+    "h": 1534
+   },
+   "arquivo": "File:La vision après le sermon (Paul Gauguin).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:La_vision_apr%C3%A8s_le_sermon_(Paul_Gauguin).jpg",
+   "licenca": "Domínio público",
+   "autor": "Paul Gauguin",
+   "url_licenca": null,
+   "credito": "Paul Gauguin · Domínio público · Wikimedia Commons"
+  },
+  "vista-delft": {
+   "w": 1200,
+   "h": 996,
+   "v": "ce6b3a18",
+   "orig": {
+    "w": 1920,
+    "h": 1594
+   },
+   "arquivo": "File:Vermeer-view-of-delft.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Vermeer-view-of-delft.jpg",
+   "licenca": "Domínio público",
+   "autor": "Johannes Vermeer",
+   "url_licenca": null,
+   "credito": "Johannes Vermeer · Domínio público · Wikimedia Commons"
+  },
+  "vista-toledo": {
+   "w": 1200,
+   "h": 1354,
+   "v": "1cbb71b7",
+   "orig": {
+    "w": 1920,
+    "h": 2167
+   },
+   "arquivo": "File:El Greco View of Toledo.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:El_Greco_View_of_Toledo.jpg",
+   "licenca": "Domínio público",
+   "autor": "El Greco",
+   "url_licenca": null,
+   "credito": "El Greco · Domínio público · Wikimedia Commons"
+  },
+  "vocacao-mateus": {
+   "w": 1200,
+   "h": 1133,
+   "v": "4b5c1eea",
+   "orig": {
+    "w": 1920,
+    "h": 1813
+   },
+   "arquivo": "File:Caravaggio — The Calling of Saint Matthew.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg",
+   "licenca": "CC0",
+   "autor": "Gleb Simonov",
+   "url_licenca": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credito": "Gleb Simonov · CC0 · Wikimedia Commons"
   }
  },
- "puladas": {
-  "a-pega": "arquivo sem dados no Commons",
-  "a-raia": "arquivo sem dados no Commons",
-  "a-tempestade": "arquivo sem dados no Commons",
-  "absinto-degas": "arquivo sem dados no Commons",
-  "adele-bloch-bauer": "arquivo sem dados no Commons",
-  "adoracao-magos-gentile": "arquivo sem dados no Commons",
-  "alegoria-bronzino": "arquivo sem dados no Commons",
-  "almoco-relva": "arquivo sem dados no Commons",
-  "almoco-remadores": "arquivo sem dados no Commons",
-  "altar-merode": "arquivo sem dados no Commons",
-  "ancião-dos-dias": "arquivo sem dados no Commons",
-  "anunciacao-martini": "arquivo sem dados no Commons",
-  "arte-pintura": "arquivo sem dados no Commons",
-  "as-meninas": "arquivo sem dados no Commons",
-  "assuncao-ticiano": "arquivo sem dados no Commons",
-  "atelie-courbet": "arquivo sem dados no Commons",
-  "aula-danca": "arquivo sem dados no Commons",
-  "autorretrato-dois-circulos": "arquivo sem dados no Commons",
-  "autorretrato-durer-1500": "arquivo sem dados no Commons",
-  "baco-caravaggio": "arquivo sem dados no Commons",
-  "baile-moulin": "arquivo sem dados no Commons",
-  "banhista-valpincon": "arquivo sem dados no Commons",
-  "banhistas-asnieres": "arquivo sem dados no Commons",
-  "banho-crianca": "arquivo sem dados no Commons",
-  "banquete-cleopatra": "arquivo sem dados no Commons",
-  "bar-folies-bergere": "arquivo sem dados no Commons",
-  "barqueiros-volga": "arquivo sem dados no Commons",
-  "blue-boy": "arquivo sem dados no Commons",
-  "bodas-cana": "arquivo sem dados no Commons",
-  "bolhas-sabao": "arquivo sem dados no Commons",
-  "branco-sobre-branco": "arquivo sem dados no Commons",
-  "broadway-boogie-woogie": "arquivo sem dados no Commons",
-  "cacadores-neve": "arquivo sem dados no Commons",
-  "caipira-fumo": "arquivo sem dados no Commons",
-  "campo-trigo-corvos": "arquivo sem dados no Commons",
-  "carroca-feno": "arquivo sem dados no Commons",
-  "casal-arnolfini": "arquivo sem dados no Commons",
-  "catedral-rouen": "arquivo sem dados no Commons",
-  "cavaleiro-sorridente": "arquivo sem dados no Commons",
-  "cesta-macas": "arquivo sem dados no Commons",
-  "cesto-frutas": "arquivo sem dados no Commons",
-  "chuva-vapor-velocidade": "arquivo sem dados no Commons",
-  "ciclope-redon": "arquivo sem dados no Commons",
-  "cigana-adormecida": "arquivo sem dados no Commons",
-  "clinica-gross": "arquivo sem dados no Commons",
-  "comedores-batatas": "arquivo sem dados no Commons",
-  "composicao-mondrian": "arquivo sem dados no Commons",
-  "composicao-vii": "arquivo sem dados no Commons",
-  "coroacao-napoleao": "arquivo sem dados no Commons",
-  "corrente-golfo": "arquivo sem dados no Commons",
-  "criacao-adao": "arquivo sem dados no Commons",
-  "dama-arminho": "arquivo sem dados no Commons",
-  "danca-matisse": "arquivo sem dados no Commons",
-  "de-onde-viemos": "arquivo sem dados no Commons",
-  "deposicao-pontormo": "arquivo sem dados no Commons",
-  "descida-cruz-weyden": "arquivo sem dados no Commons",
-  "diptico-wilton": "arquivo sem dados no Commons",
-  "doge-loredan": "arquivo sem dados no Commons",
-  "elevacao-cruz": "arquivo sem dados no Commons",
-  "enterro-orgaz": "arquivo sem dados no Commons",
-  "enterro-ornans": "arquivo sem dados no Commons",
-  "escola-atenas": "arquivo sem dados no Commons",
-  "execucao-jane-grey": "arquivo sem dados no Commons",
-  "familia-carlos-iv": "arquivo sem dados no Commons",
-  "feira-cavalos": "arquivo sem dados no Commons",
-  "filho-prodigo": "arquivo sem dados no Commons",
-  "flagelacao-piero": "arquivo sem dados no Commons",
-  "girassois-van-gogh": "arquivo sem dados no Commons",
-  "grande-jatte": "arquivo sem dados no Commons",
-  "grande-odalisca": "arquivo sem dados no Commons",
-  "guidoriccio": "arquivo sem dados no Commons",
-  "homem-vitruviano": "arquivo sem dados no Commons",
-  "impressao-nascer-sol": "arquivo sem dados no Commons",
-  "independencia-morte": "arquivo sem dados no Commons",
-  "inocencio-x": "arquivo sem dados no Commons",
-  "jangada-medusa": "arquivo sem dados no Commons",
-  "jardim-delicias": "arquivo sem dados no Commons",
-  "jogadores-cartas": "arquivo sem dados no Commons",
-  "judite-holofernes": "arquivo sem dados no Commons",
-  "juizo-final": "arquivo sem dados no Commons",
-  "juramento-horacios": "arquivo sem dados no Commons",
-  "lamentacao-giotto": "arquivo sem dados no Commons",
-  "lamentacao-mantegna": "arquivo sem dados no Commons",
-  "laocoonte-greco": "arquivo sem dados no Commons",
-  "leiteira": "arquivo sem dados no Commons",
-  "leonor-toledo": "arquivo sem dados no Commons",
-  "liberdade-povo": "arquivo sem dados no Commons",
-  "licao-anatomia": "arquivo sem dados no Commons",
-  "madame-recamier": "arquivo sem dados no Commons",
-  "madona-chanceler-rolin": "arquivo sem dados no Commons",
-  "madona-ognissanti": "arquivo sem dados no Commons",
-  "madona-pescoco": "arquivo sem dados no Commons",
-  "madona-sistina": "arquivo sem dados no Commons",
-  "mae-whistler": "arquivo sem dados no Commons",
-  "maesta-cimabue-louvre": "arquivo sem dados no Commons",
-  "maesta-duccio": "arquivo sem dados no Commons",
-  "maesta-santa-trinita": "arquivo sem dados no Commons",
-  "maja-desnuda": "arquivo sem dados no Commons",
-  "maquina-gorjeadora": "arquivo sem dados no Commons",
-  "mar-gelo": "arquivo sem dados no Commons",
-  "maria-antonieta-rosa": "arquivo sem dados no Commons",
-  "menina-chocolate": "arquivo sem dados no Commons",
-  "menina-poltrona-azul": "arquivo sem dados no Commons",
-  "moca-perola": "arquivo sem dados no Commons",
-  "mona-lisa": "arquivo sem dados no Commons",
-  "morte-donzela": "arquivo sem dados no Commons",
-  "morte-marat": "arquivo sem dados no Commons",
-  "morte-sardanapalo": "arquivo sem dados no Commons",
-  "mr-mrs-andrews": "arquivo sem dados no Commons",
-  "mulher-sombrinha": "arquivo sem dados no Commons",
-  "mulheres-argel": "arquivo sem dados no Commons",
-  "napoleao-jaffa": "arquivo sem dados no Commons",
-  "nascimento-venus": "arquivo sem dados no Commons",
-  "natureza-morta-limoes": "arquivo sem dados no Commons",
-  "navio-negreiro": "arquivo sem dados no Commons",
-  "ninfeias-chicago": "arquivo sem dados no Commons",
-  "no-moulin-rouge": "arquivo sem dados no Commons",
-  "noite-estrelada": "arquivo sem dados no Commons",
-  "noiva-judia": "arquivo sem dados no Commons",
-  "noturno-preto-ouro": "arquivo sem dados no Commons",
-  "o-balanco": "arquivo sem dados no Commons",
-  "o-beijo": "arquivo sem dados no Commons",
-  "o-berco": "arquivo sem dados no Commons",
-  "o-grito": "arquivo sem dados no Commons",
-  "o-pesadelo": "arquivo sem dados no Commons",
-  "olympia": "arquivo sem dados no Commons",
-  "origem-via-lactea": "arquivo sem dados no Commons",
-  "os-embaixadores": "arquivo sem dados no Commons",
-  "pastores-arcadia": "arquivo sem dados no Commons",
-  "patio-pedreiro": "arquivo sem dados no Commons",
-  "penhascos-rugen": "arquivo sem dados no Commons",
-  "peregrinacao-citera": "arquivo sem dados no Commons",
-  "pierrot-gilles": "arquivo sem dados no Commons",
-  "primavera-botticelli": "arquivo sem dados no Commons",
-  "primeira-missa": "arquivo sem dados no Commons",
-  "proverbios-flamengos": "arquivo sem dados no Commons",
-  "quadrado-preto": "arquivo sem dados no Commons",
-  "quarto-arles": "arquivo sem dados no Commons",
-  "raspadores-piso": "arquivo sem dados no Commons",
-  "rendicao-breda": "arquivo sem dados no Commons",
-  "respigadeiras": "arquivo sem dados no Commons",
-  "retrato-castiglione": "arquivo sem dados no Commons",
-  "ronda-noturna": "arquivo sem dados no Commons",
-  "rua-paris-chuva": "arquivo sem dados no Commons",
-  "sabinas": "arquivo sem dados no Commons",
-  "saturno": "arquivo sem dados no Commons",
-  "temeraire": "arquivo sem dados no Commons",
-  "terraco-cafe": "arquivo sem dados no Commons",
-  "toalete-venus": "arquivo sem dados no Commons",
-  "tondo-doni": "arquivo sem dados no Commons",
-  "tres-de-maio": "arquivo sem dados no Commons",
-  "tres-riches-heures": "arquivo sem dados no Commons",
-  "ultima-ceia": "arquivo sem dados no Commons",
-  "vagao-terceira-classe": "arquivo sem dados no Commons",
-  "venus-espelho": "arquivo sem dados no Commons",
-  "venus-urbino": "arquivo sem dados no Commons",
-  "viajante-nevoa": "arquivo sem dados no Commons",
-  "vigee-chapeu-palha": "arquivo sem dados no Commons",
-  "visao-apos-sermao": "arquivo sem dados no Commons",
-  "vista-delft": "arquivo sem dados no Commons",
-  "vista-toledo": "arquivo sem dados no Commons",
-  "vocacao-mateus": "arquivo sem dados no Commons"
- }
+ "puladas": {}
 }
