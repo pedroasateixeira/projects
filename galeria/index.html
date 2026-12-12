@@ -167,7 +167,7 @@
           <p class="set-note">Como cuidamos dos seus dados e as regras de uso do app.</p>
           <div class="set-links"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="privacidade.html#direitos">Seus direitos (LGPD)</a></div>
         </div>
-        <p class="app-ver">Galeria de Bolso · versão <span id="app-ver">1.1.0</span></p>
+        <p class="app-ver">Galeria de Bolso · versão <span id="app-ver">1.1.1</span></p>
       </div>
     </div>
   </section>
@@ -206,15 +206,21 @@
 </div>
 
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wel-title" hidden>
+  <img class="wel-bg" id="wel-bg" alt="" decoding="async">
   <div class="wel-card" tabindex="-1">
-    <img class="wel-logo" src="img/logo-verde.png" width="150" height="133" alt="Galeria de Bolso">
-    <span class="label">Uma obra por dia</span>
+    <div class="wel-top">
+      <img class="wel-logo" src="img/logo.png" width="150" height="133" alt="Galeria de Bolso">
+      <span class="label">Uma obra por dia</span>
+    </div>
     <h1 id="wel-title" class="sr">Galeria de Bolso</h1>
-    <p>Todo dia, uma pintura e a história por trás dela. Crie sua conta para guardar favoritas e manter sua sequência em todos os aparelhos.</p>
-    <div class="auth-btns" data-auth-btns></div>
-    <button class="wel-skip" id="wel-guest" type="button">Agora não</button>
-    <p class="legal">Ao continuar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>.</p>
-    <p class="set-note set-err" id="wel-err" role="alert"></p>
+    <div class="wel-bottom">
+      <p>Todo dia, uma pintura e a história por trás dela. Crie sua conta para guardar favoritas e manter sua sequência em todos os aparelhos.</p>
+      <div class="auth-btns" data-auth-btns></div>
+      <button class="wel-skip" id="wel-guest" type="button">Agora não</button>
+      <p class="legal">Ao continuar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>.</p>
+      <p class="set-note set-err" id="wel-err" role="alert"></p>
+      <p class="wel-credit" id="wel-credit"></p>
+    </div>
   </div>
 </div>
 
@@ -238,6 +244,7 @@
       <div class="auth-links"><button class="linkbtn" type="button" id="auth-forgot">Esqueci minha senha</button><button class="linkbtn" type="button" id="auth-back">Outras formas de entrar</button></div>
     </form>
     <p class="set-note set-err" id="auth-err" role="alert"></p>
+    <div class="auth-btns" id="auth-alt" hidden></div>
     <p class="legal">Ao continuar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>.</p>
   </div>
 </div>

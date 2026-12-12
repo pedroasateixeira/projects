@@ -1,7 +1,7 @@
 /* Páginas de texto (Política de Privacidade, Termos de Uso). */
 body.doc{padding-bottom:48px}
-.doc-top .wrap{padding-block:20px 0}
-.doc-top .brand img{width:120px;height:auto}
+.doc-top .wrap{padding-block:10px 0}
+.doc-top .brand img{height:44px;width:auto}
 .doc-body{max-width:720px;padding-block:28px 24px}
 .doc-body h1{font-size:clamp(36px,9vw,44px);margin:10px 0 16px}
 .doc-body h1 em{font-style:italic;color:var(--wine)}

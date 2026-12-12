@@ -12,7 +12,26 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 /* ---------- Tela de entrada ---------- */
 const wel=$("#welcome"), welGuest=$("#wel-guest"), welErr=$("#wel-err");
-function showWelcome(){ welErr.textContent=""; wel.hidden=false; document.body.classList.add("lock"); wel.querySelector(".wel-card").focus({preventScroll:true}); }
+/* Fundo da tela de entrada: pinturas famosas, sem nudez nem violência, cada uma com o
+   ponto da obra que fica à vista no celular. Muda a cada vez que a tela aparece. */
+const WEL_BG=[["noite-estrelada","40% 50%"],["mona-lisa","50% 26%"],["moca-perola","40% 40%"],["o-beijo","50% 35%"],
+  ["terraco-cafe","50% 50%"],["girassois-van-gogh","50% 40%"],["mulher-sombrinha","50% 30%"],["impressao-nascer-sol","58% 50%"],
+ ["cacadores-neve","30% 50%"],["leiteira","50% 45%"],
+  ["as-meninas","45% 50%"],["baile-moulin","50% 50%"],["ronda-noturna","50% 50%"]];
+function paintWelcome(){
+  const list=WEL_BG.filter(([id])=>typeof OWN_IMG!=="undefined"&&OWN_IMG[id]&&WORKS.some(w=>w.id===id));
+  if(!list.length) return;
+  const last=GBStore.get("gb-wel-bg",-1);
+  const i=(last>=0?last+1:Math.floor(Math.random()*list.length))%list.length;
+  GBStore.set("gb-wel-bg",i);
+  const [id,pos]=list[i], w=WORKS.find(x=>x.id===id), bg=$("#wel-bg"), cr=$("#wel-credit");
+  bg.classList.remove("on"); bg.onload=()=>bg.classList.add("on");
+  bg.style.objectPosition=pos; bg.dataset.obra=id;
+  bg.src="img/obras/"+id+"-1200.webp?v="+OWN_IMG[id].v;
+  const t=document.createElement("i"); t.textContent=w.t;
+  cr.replaceChildren(t," · "+((ARTISTS[w.a]||{}).name||""));
+}
+function showWelcome(){ paintWelcome(); welErr.textContent=""; wel.hidden=false; document.body.classList.add("lock"); wel.querySelector(".wel-card").focus({preventScroll:true}); }
 function hideWelcome(mode){ GBStore.set(SEEN,mode); wel.hidden=true; document.documentElement.classList.remove("first-run"); if(!document.querySelector(".sheet:not([hidden])")) document.body.classList.remove("lock"); }
 welGuest.addEventListener("click",()=>hideWelcome("guest"));
 

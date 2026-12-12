@@ -83,9 +83,42 @@ test("esqueci a senha", async ({ page }) => {
   await page.click('#auth [data-provider="email"]');
   await page.fill('#auth-form [name=email]', "ana@x.com");
   await page.click("#auth-forgot");
-  // a mensagem não diz se o e-mail tem conta (proteção contra descobrir cadastros)
-  await expect(page.locator("#auth-err")).toContainText("Se houver uma conta com este e-mail", { timeout: 15000 });
+  // a mensagem não diz se o e-mail tem conta (proteção contra descobrir cadastros),
+  // lembra do spam e oferece o Google para quem criou a conta por lá (sem senha)
+  const msg = page.locator("#auth-err");
+  await expect(msg).toContainText("Se este e-mail tiver conta com senha", { timeout: 15000 });
+  await expect(msg).toContainText("spam");
+  await expect(msg).toContainText("pelo Google, não há senha");
+  await expect(page.locator('#auth-alt [data-provider]')).toHaveText(["Continuar com o Google"]);
   expect(await page.evaluate(() => __fake.reset)).toBe("ana@x.com");
+  // trocar para "Criar conta" limpa a mensagem e o botão extra
+  await page.click('#auth-form [data-mode="up"]');
+  await expect(msg).toBeEmpty();
+  await expect(page.locator("#auth-alt")).toBeHidden();
+});
+
+test("e-mail que já tem conta pelo Google: a mensagem leva ao botão do Google", async ({ page }) => {
+  await visitante(page);
+  await page.goto("./");
+  await page.click("#profile-btn");
+  await page.click('[data-pm="auth"]');
+  await page.click('#auth [data-provider="email"]');
+  await page.click('#auth-form [data-mode="up"]');
+  await page.fill('#auth-form [name=email]', "existe@x.com");
+  await page.fill('#auth-form [name=password]', "segura123");
+  await page.click("#auth-submit");
+  await expect(page.locator("#auth-err")).toHaveText("Este e-mail já tem conta. Toque em “Entrar” e use sua senha. Se você entrou antes pelo Google, use o botão abaixo.");
+  await expect(page.locator("#auth-alt")).toBeVisible();
+
+  // senha errada no "Entrar" também oferece o Google
+  await page.click('#auth-form [data-mode="in"]');
+  await expect(page.locator("#auth-alt")).toBeHidden();
+  await page.fill('#auth-form [name=password]', "errada12");
+  await page.click("#auth-submit");
+  await expect(page.locator("#auth-err")).toContainText("Esqueci minha senha");
+  await page.click('#auth-alt [data-provider="google"]');
+  await expect(page.locator("#auth")).toBeHidden();
+  await expect(page.locator("#pav")).toHaveText("P");
 });
 
 test.describe("com a Apple ligada", () => {
