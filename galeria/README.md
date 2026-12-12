@@ -71,7 +71,9 @@ Depois de mudar o acervo: `npm run paginas` (o workflow de imagens faz isso sozi
 
 Manual da marca v1.0: bege (Bege Exposição) como cor principal; verde no texto e na marca; vinho nos botões
 principais. Cormorant Garamond nos títulos e Manrope na interface e nos textos. Logotipo no topo com 44 px de altura,
-a mesma do botão de perfil: o topo é uma barra fina e a obra do dia aparece logo. Barra inferior flutuante com rótulos de 12 px. Contraste WCAG AA em todas as telas (axe).
+a mesma do botão de perfil: o topo é uma barra fina e a obra do dia aparece logo. Na tela de entrada, o logo claro fica grande
+sobre uma pintura famosa (13 obras, sem nudez nem violência), que muda a cada vez que a tela aparece; um degradê
+escuro garante o contraste dos textos e botões. Barra inferior flutuante com rótulos de 12 px. Contraste WCAG AA em todas as telas (axe).
 
 ## Funções
 

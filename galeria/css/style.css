@@ -25,7 +25,7 @@ main>section[data-screen]{display:none}
 html[data-view="hoje"] [data-screen="hoje"],html[data-view="epocas"] [data-screen="epocas"],html[data-view="artistas"] [data-screen="artistas"],
 html[data-view="acervo"] [data-screen="acervo"],html[data-view="favoritas"] [data-screen="favoritas"],html[data-view="ajustes"] [data-screen="ajustes"]{display:block}
 footer{display:none} html[data-view="ajustes"] footer{display:block}
-html.first-run #welcome[hidden]{display:grid!important}
+html.first-run #welcome[hidden]{display:flex!important}
 html.booting main{visibility:hidden}
 html{scroll-behavior:smooth}
 section[id],#room{scroll-margin-top:16px}
@@ -331,13 +331,34 @@ footer p{margin:0 0 10px}
 .pm-count{font-style:normal;font:500 12px/1 var(--f-label);color:var(--muted);background:var(--paper-2);border-radius:999px;padding:5px 9px}
 .pm-count:empty{display:none}
 body.lock{overflow:hidden}
-.welcome{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:var(--paper);overflow-y:auto}
-.wel-card{width:min(380px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-.wel-card .wel-logo{width:150px;height:auto;margin-bottom:6px}
-.wel-card h1{font-size:clamp(40px,12vw,54px);font-weight:500}
-.wel-card h1 em{font-style:italic;color:var(--wine)}
-.wel-card p{margin:0;color:var(--muted)}
-.wel-skip{background:none;border:0;padding:14px;min-height:44px;font:500 13px/1 var(--f-label);letter-spacing:.08em;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
+/* Tela de entrada: uma pintura famosa ao fundo (muda a cada vez que a tela aparece),
+   um degradê escuro por cima para o contraste, o logo claro no alto e os botões embaixo. */
+.welcome{--wl:#F4EFE4;position:fixed;inset:0;z-index:100;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 36px) 24px calc(env(safe-area-inset-bottom,0px) + 18px);background:#101a16;color:var(--wl);overflow-y:auto;isolation:isolate}
+.welcome::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,18,15,.66) 0%,rgba(10,18,15,.22) 26%,rgba(10,18,15,.30) 44%,rgba(10,18,15,.86) 66%,rgba(10,18,15,.95) 100%)}
+.wel-bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s var(--ease)}
+.wel-bg.on{opacity:1;animation:wel-zoom 20s var(--ease) forwards}
+@keyframes wel-zoom{to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){ .wel-bg{transform:none;transition:none} .wel-bg.on{animation:none} }
+.wel-card{width:min(400px,100%);min-height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:32px;text-align:center}
+.wel-top{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wel-card .wel-logo{width:150px;height:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.45))}
+.welcome .label{color:var(--wl);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.wel-bottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.wel-card p{margin:0;color:var(--wl)}
+.welcome .abtn{background:var(--wl);border-color:var(--wl);color:#14251F}
+.welcome .abtn:hover{background:#fff;border-color:#fff}
+.welcome .abtn-email{background:rgba(10,18,15,.4);border:1.5px solid var(--wl);color:var(--wl)}
+.welcome .abtn-email:hover{background:rgba(10,18,15,.6);border-color:#fff}
+.welcome .abtn-apple{background:#fff;border-color:#fff;color:#000}   /* Apple: botão branco sobre fundo escuro */
+.welcome .legal,.welcome .legal a{color:var(--wl)}
+.welcome .legal{opacity:.85}
+.welcome .set-err{color:#ffb8ab}
+.welcome .set-err:empty{display:none}
+.wel-credit{margin:2px 0 0;font:400 12px/1.4 var(--f-label);letter-spacing:.02em;color:var(--wl);opacity:.8}
+.wel-credit:empty{display:none}
+.wel-credit i{font:italic 500 14px/1 var(--f-disp)}
+.wel-skip{background:none;border:0;padding:12px;min-height:44px;font:500 13px/1 var(--f-label);letter-spacing:.08em;text-decoration:underline;text-underline-offset:4px;color:var(--wl)}
 
 /* ---------- Folha "Publicar no story" ---------- */
 .sheet{position:fixed;inset:0;z-index:110;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,18,15,.72)}
