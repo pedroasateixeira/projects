@@ -16,11 +16,11 @@ const LOGO={
 const LABEL={apple:"Continuar com a Apple",google:"Continuar com o Google",email:"Continuar com e-mail"};
 
 /* Botões das formas de entrar ativas (js/firebase-config.js). */
+const button=k=>`<button class="btn abtn abtn-${k}" type="button" data-provider="${k}">${LOGO[k]}<span>${LABEL[k]}</span></button>`;
 function renderButtons(){
   const on=GBCloud.providers();
   document.querySelectorAll("[data-auth-btns]").forEach(box=>{
-    box.innerHTML=["apple","google","email"].filter(k=>on[k])
-      .map(k=>`<button class="btn abtn abtn-${k}" type="button" data-provider="${k}">${LOGO[k]}<span>${LABEL[k]}</span></button>`).join("");
+    box.innerHTML=["apple","google","email"].filter(k=>on[k]).map(button).join("");
   });
 }
 
@@ -57,6 +57,19 @@ function trap(e){
 /* ---------- entrar ---------- */
 const auth=$("#auth"), form=$("#auth-form"), pick=$("#auth-pick"), err=$("#auth-err");
 let mode="in", busy=false;
+/* Quem criou a conta pelo Google (ou pela Apple) não tem senha: quando o e-mail
+   já existe, a senha não confere ou a pessoa pede uma senha nova, o formulário
+   oferece o botão do Google logo abaixo da mensagem. As mensagens não dizem se o
+   e-mail tem conta: o Firebase protege contra descobrir cadastros. */
+const SEM_SENHA=new Set(["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/email-already-in-use"]);
+const alt=$("#auth-alt");
+function offerOthers(){
+  const on=GBCloud.providers(), ks=["apple","google"].filter(k=>on[k]);
+  alt.innerHTML=ks.map(button).join(""); alt.hidden=!ks.length;
+  return !ks.length?"":` Se você entrou antes ${ks.length>1?"pela Apple ou pelo Google":ks[0]==="apple"?"pela Apple":"pelo Google"}, use o botão abaixo.`;
+}
+function clearErr(){ err.textContent=""; alt.hidden=true; alt.innerHTML=""; }
+
 function setMode(m){
   mode=m;
   form.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));
@@ -64,15 +77,15 @@ function setMode(m){
   form.password.autocomplete=m==="up"?"new-password":"current-password";
   $("#auth-submit").textContent=m==="up"?"Criar conta":"Entrar";
   $("#auth-t").textContent=m==="up"?"Criar conta":"Entrar com e-mail";
-  err.textContent="";
+  clearErr();
 }
 function showForm(on){
-  pick.hidden=on; form.hidden=!on; err.textContent="";
+  pick.hidden=on; form.hidden=!on; clearErr();
   $("#auth-t").textContent=on?(mode==="up"?"Criar conta":"Entrar com e-mail"):"Entrar ou criar conta";
   if(on) setTimeout(()=>form.email.focus({preventScroll:true}),30);
 }
 function open(opts={}){
-  err.textContent=""; showForm(!!opts.email); if(opts.email) setMode(opts.mode||"in");
+  clearErr(); showForm(!!opts.email); if(opts.email) setMode(opts.mode||"in");
   openSheet(auth);
 }
 function done(r,where){
@@ -84,7 +97,7 @@ function done(r,where){
     return true;
   }
   if(r.code==="auth/popup-closed-by-user"||r.code==="auth/cancelled-popup-request"||r.code==="auth/user-cancelled") return false;
-  where.textContent=GBCloud.errorText(r.code); return false;
+  where.textContent=GBCloud.errorText(r.code)+(where===err&&SEM_SENHA.has(r.code)?offerOthers():""); return false;
 }
 
 document.addEventListener("click",async e=>{
@@ -112,16 +125,17 @@ form.addEventListener("input",e=>{ if(e.target.getAttribute("aria-invalid")==="t
 form.addEventListener("submit",async e=>{
   e.preventDefault(); if(busy) return;
   for(const f of [form.email,form.password]){ const m=check(f); if(m){ f.setAttribute("aria-invalid","true"); err.textContent=m; f.focus(); return; } }
-  busy=true; const sb=$("#auth-submit"), t=sb.textContent; sb.disabled=true; sb.textContent=mode==="up"?"Criando conta...":"Entrando...";
+  clearErr(); busy=true; const sb=$("#auth-submit"), t=sb.textContent; sb.disabled=true; sb.textContent=mode==="up"?"Criando conta...":"Entrando...";
   const r=mode==="up"?await GBCloud.emailSignUp(form.name.value,form.email.value,form.password.value)
                      :await GBCloud.emailSignIn(form.email.value,form.password.value);
   busy=false; sb.disabled=false; sb.textContent=t;
   if(done(r,err)){ form.reset(); }
 });
 $("#auth-forgot").addEventListener("click",async()=>{
+  clearErr();
   if(!emailOK(form.email.value)){ err.textContent="Digite seu e-mail acima e toque de novo em “Esqueci minha senha”."; form.email.focus(); return; }
   const r=await GBCloud.resetPassword(form.email.value);
-  err.textContent=r.ok?"Se houver uma conta com este e-mail, você vai receber um link para criar uma nova senha.":GBCloud.errorText(r.code);
+  err.textContent=r.ok?"Se este e-mail tiver conta com senha, o link para criar uma nova chega em alguns minutos. Confira também a caixa de spam."+offerOthers().replace("use o botão abaixo","não há senha: use o botão abaixo"):GBCloud.errorText(r.code);
 });
 
 /* ---------- novidades por e-mail (consentimento) ---------- */

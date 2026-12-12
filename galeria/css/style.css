@@ -56,7 +56,8 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
 .tabbar a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){ .tabbar a{transition:none} }
 .brand{display:flex;align-items:center;text-decoration:none}
-.brand img{width:120px;height:auto;display:block}   /* manual: mínimo de 120 px na tela */
+.brand img{width:120px;height:auto;display:block}   /* manual: 120 px na tela */
+@media (max-width:600px){ .top .brand img{width:88px} }   /* no celular o topo ocupa menos da tela */
 .top .wrap{justify-content:space-between}
 
 /* ---------- Parede (sala) ---------- */

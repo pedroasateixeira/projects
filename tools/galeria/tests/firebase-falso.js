@@ -13,7 +13,7 @@ export const EmailAuthProvider={credential:(e,p)=>({e,p})};
 export const onAuthStateChanged=(a,f)=>{cb=f;setTimeout(()=>{auth.currentUser=cur();f(auth.currentUser)},20);return ()=>{}};
 export const signInWithPopup=async(a,p)=>{ if(F.fail){const e=new Error('x');e.code=F.fail;throw e} const u=mk({uid:'u1',displayName:'Pedro Teste',email:'p@x.com',emailVerified:true,pid:p&&p.id||'google.com'});set(u);return {user:u}};
 export const signInWithEmailAndPassword=async(a,e,p)=>{ if(p!=='senha1234'){const er=new Error('x');er.code='auth/invalid-credential';throw er} const u=mk({uid:'u2',displayName:'Ana',email:e,emailVerified:false,pid:'password'});set(u);return {user:u}};
-export const createUserWithEmailAndPassword=async(a,e,p)=>{ const u=mk({uid:'u3',displayName:null,email:e,emailVerified:false,pid:'password'}); auth.currentUser=u; F.created=e; setTimeout(()=>set(u),5); return {user:u}};
+export const createUserWithEmailAndPassword=async(a,e,p)=>{ if(e==='existe@x.com'){const er=new Error('x');er.code='auth/email-already-in-use';throw er} const u=mk({uid:'u3',displayName:null,email:e,emailVerified:false,pid:'password'}); auth.currentUser=u; F.created=e; setTimeout(()=>set(u),5); return {user:u}};
 export const updateProfile=async(u,d)=>{u.displayName=d.displayName};
 export const sendEmailVerification=async()=>{F.verify=(F.verify||0)+1};
 export const sendPasswordResetEmail=async(a,e)=>{F.reset=e};
