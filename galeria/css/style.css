@@ -42,7 +42,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:600;line-height:1.08;text-wrap:ba
 
 /* ---------- Topo ---------- */
 .top{position:relative;z-index:40;background:var(--paper);padding-top:env(safe-area-inset-top,0px)}
-.top .wrap{display:flex;align-items:flex-start;gap:20px;padding-block:18px 10px}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-block:10px}
 .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1}
 .brand b{font:italic 600 26px/1 var(--f-disp);letter-spacing:.01em}
 .brand small{font:500 10px/1.4 var(--f-label);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
@@ -56,8 +56,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
 .tabbar a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){ .tabbar a{transition:none} }
 .brand{display:flex;align-items:center;text-decoration:none}
-.brand img{width:120px;height:auto;display:block}   /* manual: 120 px na tela */
-@media (max-width:600px){ .top .brand img{width:88px} }   /* no celular o topo ocupa menos da tela */
+.brand img{height:44px;width:auto;display:block}   /* da altura do botão de perfil: o topo é só uma barra */
 .top .wrap{justify-content:space-between}
 
 /* ---------- Parede (sala) ---------- */

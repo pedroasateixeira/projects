@@ -70,8 +70,8 @@ Depois de mudar o acervo: `npm run paginas` (o workflow de imagens faz isso sozi
 ## Visual
 
 Manual da marca v1.0: bege (Bege Exposição) como cor principal; verde no texto e na marca; vinho nos botões
-principais. Cormorant Garamond nos títulos e Manrope na interface e nos textos. Logotipo com 120 px de largura
-(manual); no topo do celular, 88 px, para a obra do dia aparecer mais. Barra inferior flutuante com rótulos de 12 px. Contraste WCAG AA em todas as telas (axe).
+principais. Cormorant Garamond nos títulos e Manrope na interface e nos textos. Logotipo no topo com 44 px de altura,
+a mesma do botão de perfil: o topo é uma barra fina e a obra do dia aparece logo. Barra inferior flutuante com rótulos de 12 px. Contraste WCAG AA em todas as telas (axe).
 
 ## Funções
 
