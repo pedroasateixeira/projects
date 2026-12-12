@@ -4,7 +4,7 @@
    No máximo 5 por visita. */
 (function(){
   "use strict";
-  var VERSAO="1.1.0", fila=[], enviados=0, pronto=false;
+  var VERSAO="1.1.1", fila=[], enviados=0, pronto=false;
   function enviar(m,s){
     if(enviados>=5||!m||m==="Script error.") return;
     if(!pronto){ if(fila.length<5) fila.push([m,s]); return; }

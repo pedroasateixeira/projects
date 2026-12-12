@@ -14,6 +14,27 @@ test("primeira visita mostra as boas-vindas e o visitante entra sem conta", asyn
   await expect(page.locator("#welcome")).toBeHidden();
 });
 
+test("tela de entrada: pintura famosa ao fundo, com crédito, que muda a cada vez", async ({ page }) => {
+  const vista = async () => {
+    await page.goto("./");
+    const bg = page.locator("#wel-bg");
+    await expect(bg).toHaveClass(/on/);               // a imagem carregou e apareceu
+    const id = await bg.getAttribute("data-obra");
+    const w = await page.evaluate(id => { const w = WORKS.find(x => x.id === id); return { t: w.t, a: ARTISTS[w.a].name, own: !!OWN_IMG[id], sens: SENSITIVE.has(id) }; }, id);
+    expect(w.own, "imagem própria").toBe(true);
+    expect(w.sens, "sem nudez nem violência").toBe(false);
+    expect(await bg.getAttribute("src")).toContain("img/obras/" + id + "-1200.webp");
+    await expect(page.locator("#wel-credit")).toHaveText(`${w.t} · ${w.a}`);
+    return id;
+  };
+  const vistas = [await vista(), await vista(), await vista()];
+  expect(new Set(vistas).size, "uma pintura diferente a cada entrada").toBe(3);
+  // logo claro sobre a pintura; botões continuam funcionando
+  await expect(page.locator("#welcome .wel-logo")).toHaveAttribute("src", "img/logo.png");
+  await page.click("#wel-guest");
+  await expect(page.locator("#welcome")).toBeHidden();
+});
+
 test("título e prévia de compartilhamento", async ({ page }) => {
   await visitante(page);
   await page.goto("./");
