@@ -24,7 +24,7 @@
 
 <h2 id="dados">2. Dados que usamos</h2>
 <h3>Sem conta</h3>
-<p>Você pode usar o app sem criar conta. Nesse caso, suas favoritas, a foto de perfil escolhida, sua sequência de dias, o lembrete e as preferências ficam <b>só no seu aparelho</b>, e não recebemos esses dados.</p>
+<p>Você pode usar o app sem criar conta. Nesse caso, suas favoritas, a foto de perfil escolhida, sua sequência de dias, o lembrete e as preferências ficam <b>só no seu aparelho</b>, e não recebemos esses dados (a exceção é o lembrete enviado pelo servidor, explicado abaixo).</p>
 <h3>Com conta</h3>
 <ul>
 <li><b>Cadastro:</b> nome, e-mail, forma de entrar (Apple, Google ou e-mail e senha), se o e-mail foi confirmado, idioma do aparelho, se você usa o app instalado ou o site, datas de criação e de último acesso.</li>
@@ -33,6 +33,8 @@
 <li><b>Consentimento de marketing:</b> se você aceitou receber novidades por e-mail, quando aceitou ou recusou e a versão do texto apresentado.</li>
 </ul>
 <p>A senha de quem entra com e-mail é guardada pelo Firebase Authentication de forma protegida; nós não temos acesso a ela. Quem entra com Apple pode escolher ocultar o e-mail; nesse caso recebemos um endereço de encaminhamento criado pela Apple.</p>
+<h3>Lembrete diário (se você ligar)</h3>
+<p>Quando o lembrete chega pelo nosso servidor, com ou sem conta, guardamos para este aparelho: o código de notificação que o navegador cria, o horário e o fuso escolhidos, o dia da sua última visita, quantos dias seguidos você abriu o app, a época de arte de que você mais gosta (calculada pelas suas favoritas), se você declarou ter menos de 18 anos, se quer o aviso para salvar a sequência e os avisos da turma, e quais avisos enviamos no dia. Nada disso inclui nome ou e-mail. Também contamos, sem saber quem foi, quantas vezes cada tipo de mensagem foi enviado e aberto, para mandar as mensagens que as pessoas mais gostam. Quem declarou ter menos de 18 anos não recebe mensagens de pressão (como "sua sequência vai acabar"). São no máximo 2 avisos por dia; se você não abrir o app por 14 dias, mandamos um último aviso e paramos.</p>
 <h3>Dados técnicos</h3>
 <p>Ao carregar as imagens das obras, seu aparelho acessa a Wikipédia e o Wikimedia Commons, que recebem seu endereço IP como em qualquer acesso a um site. Os provedores de login e de banco de dados (Google Firebase) também registram dados técnicos de acesso para segurança.</p>
 
@@ -43,6 +45,7 @@
 <tr><td>Criar e manter sua conta, sincronizar favoritas e foto de perfil</td><td>Cadastro, favoritas e foto de perfil escolhida</td><td>Execução de contrato (art. 7º, V)</td></tr>
 <tr><td>Turmas: conversar, votar e comentar as obras com quem você convidou</td><td>Participação, nome na turma, mensagens, votos, reações e idade declarada</td><td>Execução de contrato (art. 7º, V)</td></tr>
 <tr><td>Moderar as turmas e atender denúncias</td><td>Mensagem denunciada, quem a escreveu, quem denunciou e o motivo</td><td>Legítimo interesse (art. 7º, IX) e cumprimento de obrigação legal (art. 7º, II)</td></tr>
+<tr><td>Enviar o lembrete diário que você ligou e escolher a mensagem</td><td>Dados do lembrete (sem nome nem e-mail) e contagem anônima de aberturas</td><td>Execução de contrato (art. 7º, V), a pedido seu; desligue em Ajustes → Lembrete diário</td></tr>
 <tr><td>Enviar novidades, exposições e convites por e-mail</td><td>Nome e e-mail</td><td>Consentimento (art. 7º, I), que você pode retirar a qualquer momento</td></tr>
 <tr><td>Prevenir fraudes e abusos, proteger contas</td><td>Dados técnicos de acesso</td><td>Legítimo interesse (art. 7º, IX) e cumprimento de obrigação legal (art. 7º, II)</td></tr>
 <tr><td>Guardar registros de acesso exigidos por lei</td><td>Registros de acesso ao aplicativo</td><td>Obrigação legal (Marco Civil da Internet, art. 15)</td></tr>
@@ -52,7 +55,7 @@
 
 <h2 id="compartilhamento">4. Com quem compartilhamos</h2>
 <ul>
-<li><b>Google (Firebase Authentication e Cloud Firestore):</b> guarda a conta, as favoritas, a foto de perfil escolhida, as turmas e o cadastro, como operador de dados.</li>
+<li><b>Google (Firebase Authentication, Cloud Firestore e Cloud Messaging):</b> guarda a conta, as favoritas, a foto de perfil escolhida, as turmas, o cadastro e os dados do lembrete, e entrega os avisos, como operador de dados.</li>
 <li><b>As pessoas da sua turma:</b> veem o nome que você usa na turma, sua foto de perfil escolhida, suas mensagens, votos e reações. Ninguém de fora da turma vê. A denúncia não mostra para a pessoa denunciada quem denunciou.</li>
 <li><b>Apple e Google:</b> confirmam sua identidade quando você escolhe entrar com eles.</li>
 <li><b>Ferramenta de envio de e-mails:</b> quando houver envio de novidades, recebe nome e e-mail de quem aceitou. [indicar o fornecedor escolhido]</li>
@@ -61,7 +64,7 @@
 <p>Alguns desses fornecedores guardam dados fora do Brasil. Nesses casos, a transferência segue o art. 33 da LGPD, com cláusulas contratuais e garantias de proteção oferecidas por eles.</p>
 
 <h2 id="guarda">5. Por quanto tempo guardamos</h2>
-<p>Os dados da conta ficam guardados enquanto ela existir. Ao excluir a conta, apagamos o cadastro, as favoritas, a foto de perfil escolhida, suas mensagens, votos e participação nas turmas, e as turmas que você criou, na hora; cópias de segurança são eliminadas no ciclo normal dos fornecedores. Registros de acesso são guardados por 6 meses, como exige o Marco Civil da Internet. Se você retirar o consentimento de marketing, paramos de enviar e-mails e guardamos só o registro da sua escolha.</p>
+<p>Os dados da conta ficam guardados enquanto ela existir. Ao excluir a conta, apagamos o cadastro, as favoritas, a foto de perfil escolhida, suas mensagens, votos e participação nas turmas, e as turmas que você criou, na hora; cópias de segurança são eliminadas no ciclo normal dos fornecedores. Registros de acesso são guardados por 6 meses, como exige o Marco Civil da Internet. Os dados do lembrete são apagados quando você o desliga, quando exclui a conta ou quando o navegador deixa de aceitar avisos neste aparelho. Se você retirar o consentimento de marketing, paramos de enviar e-mails e guardamos só o registro da sua escolha.</p>
 <p>Nas turmas, cada mensagem fica até ser apagada por quem escreveu ou por quem criou a turma, ou até a turma ser apagada. Se você sair de uma turma, suas mensagens antigas continuam lá, sem o seu nome; apague-as antes de sair se preferir. Denúncias ficam guardadas pelo tempo necessário para a moderação e para cumprir a lei. O bloqueio de uma pessoa fica só no seu aparelho.</p>
 
 <h2 id="direitos">6. Seus direitos</h2>

@@ -40,9 +40,21 @@ const TODAY=dayNum(now);
 const POOL=DAILY_POOL;
 const fmtLong=new Intl.DateTimeFormat("pt-BR",{weekday:"long",day:"numeric",month:"long"});
 const fmtShort=new Intl.DateTimeFormat("pt-BR",{weekday:"short",day:"numeric",month:"short"});
+/* Sequência: dias seguidos com o app aberto.
+   Congelamento: a cada 7 dias seguidos a pessoa ganha 1 (guarda no máximo 2). Se ela pula
+   exatamente um dia, um congelamento cobre esse dia e a sequência continua. */
+const GELO_MAX=2;
 function streak(){
-  const v=new Set(store.get("gb-visits",[])); v.add(TODAY); const arr=[...v].filter(n=>TODAY-n<120).sort((a,b)=>a-b); store.set("gb-visits",arr);
-  let s=0; while(v.has(TODAY-s)) s++; return s;
+  const v=new Set(store.get("gb-visits",[])), cob=new Set(store.get("gb-gelo-dias",[]));
+  const tem=n=>v.has(n)||cob.has(n), novoDia=!v.has(TODAY);
+  let gelo=Math.min(GELO_MAX,Math.max(0,store.get("gb-gelo",0)|0)), usou=false;
+  if(novoDia&&!tem(TODAY-1)&&tem(TODAY-2)&&gelo>0){ gelo--; cob.add(TODAY-1); usou=true; }
+  v.add(TODAY);
+  let s=0; while(tem(TODAY-s)) s++;
+  if(novoDia&&s>0&&s%7===0&&gelo<GELO_MAX) gelo++;
+  const recentes=set=>[...set].filter(n=>TODAY-n<400).sort((a,b)=>a-b);
+  store.set("gb-visits",recentes(v)); store.set("gb-gelo-dias",recentes(cob)); store.set("gb-gelo",gelo);
+  return {s,gelo,usou,novoDia};
 }
 
 /* ============ favoritas ============ */
@@ -275,11 +287,13 @@ function stageInto(stage,w){
 
 /* ============ hoje ============ */
 const todayWork=workForDay(TODAY);
+const SEQ=streak();
 let heroFrame=null;
 function renderToday(){
   const w=todayWork; setWall($("#today-wall"),PER[w.p]);
   $("#today-date").textContent=fmtLong.format(now);
-  const s=streak(); $("#streak span").textContent=s>1?`${s} dias seguidos`:"1º dia da sua sequência";
+  const sq=SEQ; $("#streak span").textContent=(sq.s>1?`${sq.s} dias seguidos`:"1º dia da sua sequência")+(sq.gelo?` · 🧊 ${sq.gelo}`:"");
+  $("#streak").title=sq.gelo?`${sq.gelo} ${sq.gelo>1?"congelamentos guardados":"congelamento guardado"}: se você pular um dia, a sequência continua.`:"";
   heroFrame=stageInto($("#today-stage"),w);
   $("#today-reading").innerHTML=readingHTML(w);
 }
@@ -575,6 +589,6 @@ GBStory.bind(()=>storyDeps(W[document.querySelector("#story").dataset.work]));
 
 /* Ponte para js/settings.js (backup das favoritas). */
 function setFavs(ids){ FAV=new Set(ids.filter(id=>W[id])); store.set("gb-favs",[...FAV]); renderFavs(); paintFavButtons(); }
-window.GALERIA={WORKS,PERIODS,ARTISTS,todayWork,imageFor,workForDay,TODAY,W,drawStudy,favs:{list:()=>[...FAV],set:setFavs},toast,ensure:renderRest,
+window.GALERIA={WORKS,PERIODS,ARTISTS,todayWork,sequencia:SEQ,imageFor,workForDay,TODAY,W,drawStudy,favs:{list:()=>[...FAV],set:setFavs},toast,ensure:renderRest,
   open:(id,list)=>{ renderRest(); openViewer(id,list||"acervo"); },veiled};
 })();

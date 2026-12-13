@@ -20,7 +20,7 @@ if(on){
     "on-limited":"Ligado, mas o aviso com o app fechado só funciona com o app instalado no Chrome. Instale e ligue de novo."
   };
   const show=async(key)=>{ note.textContent=NOTES[key]||NOTES.off; };
-  const refreshUI=async()=>{
+  let refreshUI=async()=>{
     if(!GBNotify.supported()){ on.disabled=true; on.checked=false; return show("unsupported"); }
     if(GBNotify.permission()==="denied"){ on.checked=false; return show("denied"); }
     const st=await GBNotify.status(); on.checked=st!=="off"; show(st);
@@ -34,6 +34,15 @@ if(on){
     refreshUI();
   });
   hour.addEventListener("change",()=>{ GBNotify.setHour(+hour.value); G.toast("Horário salvo"); });
+  // avisos extras: resgate da sequência e turma
+  const extras=$("#rem-extras"), resgate=$("#rem-resgate"), turma=$("#rem-turma");
+  const pintarExtras=()=>{ const s=GBNotify.settings(); extras.hidden=!on.checked; resgate.checked=s.resgate!==false; turma.checked=s.turma!==false; };
+  resgate.addEventListener("change",()=>{ GBNotify.opcao("resgate",resgate.checked); G.toast(resgate.checked?"Vamos te lembrar da sequência":"Sem aviso da sequência"); });
+  turma.addEventListener("change",()=>{ GBNotify.opcao("turma",turma.checked); G.toast(turma.checked?"Avisos da turma ligados":"Avisos da turma desligados"); });
+  const ui0=refreshUI; refreshUI=async()=>{ await ui0(); pintarExtras(); };
+  // a idade declarada (turmas) chega depois: os avisos para menores ficam mais leves
+  let menor=null;
+  if(typeof GBTurmas!=="undefined") GBTurmas.subscribe(()=>{ const st=GBTurmas.state(); if(!st.pronto) return; const m=st.maior===false; if(m!==menor){ menor=m; GBNotify.visita(); } });
   refreshUI(); GBNotify.refresh();
 }
 

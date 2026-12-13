@@ -30,6 +30,8 @@ galeria/
 │   ├── firebase-config.js  configuração pública do Firebase, formas de entrar (GB_AUTH) e servidor (GB_SERVER)
 │   ├── pwa.js              service worker, aviso de versão nova e origem da visita (?origem=)
 │   ├── nav.js              histórico: o botão voltar fecha o que está aberto e depois volta a Hoje
+│   ├── avisos.js           avisos variados: mensagens, quando mandar, resgate da sequência, limites
+│   │                       (o mesmo motor roda na página, no sw.js e no servidor)
 │   ├── notify.js           lembrete diário (pelo servidor, ou pelo próprio aparelho)
 │   ├── cloud.js            conta (Google, Apple, e-mail), favoritas e foto na nuvem, cadastro (lead), exclusão
 │   ├── avatar.js           foto de perfil: escolha entre os Rostos da Galeria e desenho do círculo do perfil
@@ -37,6 +39,7 @@ galeria/
 │   ├── app.js              a galeria: telas, visualizador, quiz, favoritas, imagens, filtro de nudez
 │   ├── settings.js         Ajustes: lembrete, conteúdo, backup e conta
 │   ├── views.js            navegação por telas (cada aba é uma tela inteira)
+│   ├── marcos.js           sequência: comemora 7, 14, 30... dias, avisa o congelamento usado
 │   ├── auth.js             telas de conta: entrar, criar conta, novidades por e-mail, excluir conta
 │   ├── profile.js          boas-vindas e menu do perfil
 │   └── conversa.js         telas das turmas: Hoje, conversa, comentários em cima da obra, convite
@@ -63,7 +66,7 @@ tools/galeria/
 ├── scripts/imagens.mjs         imagens próprias a partir do Wikimedia Commons (só licenças livres)
 ├── scripts/avatares.mjs        fotos de perfil: recorta as obras listadas em dados/avatares.json
 ├── scripts/paginas.mjs         páginas o/<id>.html, sitemap e endereço do site (site.json)
-├── functions/                  funções do servidor: aviso diário, cadastros no Brevo, limpeza, erros
+├── functions/                  funções do servidor: avisos variados, aviso da turma, cadastros no Brevo, limpeza, erros
 ├── dados/imagens.json          créditos e licenças de cada imagem (gerado)
 └── dados/avatares.json         fotos de perfil: obra, nome, grupo e recorte de cada uma (editar à mão)
 .github/workflows/
