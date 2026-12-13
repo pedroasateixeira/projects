@@ -93,13 +93,17 @@ exige um cartão.
 2. console.cloud.google.com → **Faturamento → Orçamentos e alertas → Criar orçamento**:
    valor **R$ 50 por mês**, alertas em 50%, 90% e 100%, enviados para o seu e-mail.
 
-### C2. Ligar as funções
+### C2. Ligar as funções (automático)
 
-1. GitHub → Settings → Secrets and variables → Actions → aba **Variables** → **New repository variable**:
-   nome `GALERIA_FUNCOES`, valor `true`.
-2. Confira a região do banco: Firestore Database → aba **Dados** (aparece no topo, ex. `southamerica-east1`
-   ou `nam5`). Se não for `southamerica-east1`, me avise.
-3. Actions → "Galeria · testes e publicação" → **Run workflow** (branch `main`).
+Nada a fazer. A cada publicação no `main`, o workflow confere com a conta de serviço se o projeto
+já está no plano Blaze e em que região fica o banco (`tools/galeria/scripts/servidor-pronto.cjs`).
+Com o Blaze ativo, ele publica as funções e liga o servidor no app (`GB_SERVER.ativo`). Se a
+publicação das funções falhar (é comum na primeira vez, enquanto o Google ativa as APIs), o site
+sai assim mesmo e a próxima publicação tenta de novo. Para publicar na hora depois de ativar o Blaze:
+Actions → "Galeria · testes e publicação" → **Run workflow** (branch `main`).
+
+Para desligar as funções: GitHub → Settings → Secrets and variables → Actions → **Variables** →
+`GALERIA_FUNCOES` = `false`.
 
 ### C3. Aviso diário pelo servidor
 
@@ -119,7 +123,7 @@ Quem desiste sai da lista; quem exclui a conta é apagado do Brevo.
 4. GitHub → Settings → Secrets and variables → Actions:
    - **Secret** `BREVO_API_KEY` com a chave;
    - **Variable** `BREVO_LISTA` com o número da lista.
-5. Rode de novo o workflow (C2, item 3).
+5. Rode de novo o workflow: Actions → "Galeria · testes e publicação" → **Run workflow** (branch `main`).
 6. No Brevo, em **Remetentes e domínios**, autentique o domínio de envio (quando houver domínio próprio).
 
 ### C5. App Check (bloqueia acessos que não vêm do app)
