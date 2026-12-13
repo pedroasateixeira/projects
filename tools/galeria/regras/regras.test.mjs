@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { test, after } from "node:test";
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
-import { doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, collection, query, where, writeBatch, serverTimestamp as ts, deleteField, addDoc } from "firebase/firestore";
+import { doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, collection, query, where, orderBy, limit, writeBatch, serverTimestamp as ts, deleteField, addDoc } from "firebase/firestore";
 
 const REGRAS = new URL("../../../galeria/firebase/firestore.rules", import.meta.url);
 const env = await initializeTestEnvironment({ projectId: "demo-galeria", firestore: { rules: fs.readFileSync(REGRAS, "utf8"), host: "127.0.0.1", port: 8181 } });
@@ -81,6 +81,10 @@ caso("campo desconhecido", () => assertFails(addDoc(msgs(A), { autor: "ana", obr
 caso("de fora não escreve", () => assertFails(addDoc(msgs(C), { autor: "caio", obra: null, frase: "oi", criada: ts() })));
 caso("de fora não lê", () => assertFails(getDocs(msgs(C))));
 caso("Bia lê as mensagens de uma obra", () => assertSucceeds(getDocs(query(msgs(B), where("obra", "==", "casal-arnolfini")))));
+// aviso de mensagem nova na aba Turma
+const novas = db => query(msgs(db), where("criada", ">", new Date(Date.now() - 864e5)), orderBy("criada"), limit(10));
+caso("Bia procura mensagens novas", () => assertSucceeds(getDocs(novas(B))));
+caso("de fora não procura mensagens novas", () => assertFails(getDocs(novas(C))));
 caso("Bia reage", () => assertSucceeds(updateDoc(doc(B, "turmas/t1/msgs/m1"), { "reac.bia": "riso" })));
 caso("Bia tira a reação", () => assertSucceeds(updateDoc(doc(B, "turmas/t1/msgs/m1"), { "reac.bia": deleteField() })));
 caso("Bia não reage no lugar da Ana", () => assertFails(updateDoc(doc(B, "turmas/t1/msgs/m1"), { "reac.ana": "riso" })));

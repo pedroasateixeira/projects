@@ -42,16 +42,26 @@ const podePins=w=>!!(w&&!w.rights&&ownImg(w.id)&&!G.veiled(w));
 const thumb=id=>{ const o=ownImg(id); return o?`img/obras/${id}-480.webp?v=${o.v}`:""; };
 
 /* ---------- painel de uma obra: veredito e últimas mensagens ---------- */
-function painel(el,w){
+/* tela: a aba Turma (obra do dia e os botões no topo); sem tela: o painel dentro da obra aberta */
+const SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function painel(el,w,{tela=false}={}){
   const t=T.atual(); if(!t) return null;
   let votos={}, msgs=[], meu=null;
-  el.innerHTML=`<div class="tp-top"></div><div class="vd" role="group" aria-label="Veredito da turma"></div><div class="tm"></div>`;
-  const top=el.querySelector(".tp-top"), vd=el.querySelector(".vd"), tm=el.querySelector(".tm");
+  el.innerHTML=`<div class="tp-top"></div>`+(tela?`<div class="tp-obra-box"></div><div class="tp-acts"></div>`:"")
+    +`<div class="vd" role="group" aria-label="Veredito da turma"></div><div class="tm"></div>`;
+  const top=el.querySelector(".tp-top"), vd=el.querySelector(".vd"), tm=el.querySelector(".tm"), acts=el.querySelector(".tp-acts");
   function drawTop(){
     const ts=T.state().turmas;
-    top.innerHTML=ts.length>1
-      ?`<label class="tp-sw"><span class="label">Turma</span><select aria-label="Escolher a turma">${ts.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?" selected":""}>${esc(x.nome)}</option>`).join("")}</select></label>`
-      :`<span class="label">${esc(t.nome)}</span>`;
+    const sw=ts.length>1
+      ?`<label class="tp-sw"><span class="label">${tela?"Trocar de turma":"Turma"}</span><select aria-label="Escolher a turma">${ts.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?" selected":""}>${esc(x.nome)}</option>`).join("")}</select></label>`
+      :tela?"":`<span class="label">${esc(t.nome)}</span>`;
+    top.innerHTML=sw+(tela?`<button class="btn" type="button" data-tp="gerenciar">Membros e convite</button>`:"");
+  }
+  if(tela){
+    const o=ownImg(w.id), a=G.ARTISTS[w.a]||{name:""}, img=o&&!w.rights&&!G.veiled(w);
+    el.querySelector(".tp-obra-box").innerHTML=`<button class="tp-obra" type="button" data-tp="obra">`
+      +(img?`<img src="img/obras/${w.id}-480.webp?v=${o.v}" alt="" decoding="async">`:`<span class="tp-sw" aria-hidden="true" style="background:linear-gradient(${(w.pal||[])[0]||"#6E2438"},${(w.pal||[])[1]||"#14251F"})"></span>`)
+      +`<span><span class="label">Obra do dia</span><b>${esc(w.t)}</b><small>${esc(a.name)} · ${esc(w.y)}</small></span>${SETA}</button>`;
   }
   function drawVd(){
     meu=votos[eu()]||null;
@@ -66,12 +76,14 @@ function painel(el,w){
       }).join("");
   }
   function drawMsgs(){
-    const vis=msgs.filter(m=>!bloqueado(m.autor)), pins=vis.filter(m=>m.x!=null).length, ult=vis.slice(-2);
+    const vis=msgs.filter(m=>!bloqueado(m.autor)), pins=vis.filter(m=>m.x!=null).length, ult=vis.slice(tela?-3:-2);
+    const botoes=`<button class="btn gold" type="button" data-tp="conversa">Abrir a conversa</button>`
+      +(podePins(w)?`<button class="btn" type="button" data-tp="pins">${tela?"Comentar na obra":"Comentar em cima da obra"}${pins?` (${pins})`:""}</button>`:"");
     tm.innerHTML=`<div class="tm-head"><span class="label">Conversa da turma</span><span class="vd-n">${vis.length?`${vis.length} ${vis.length>1?"mensagens":"mensagem"} sobre a obra`:"Ninguém comentou ainda"}</span></div>`
       +(ult.length?`<ul class="tm-list">${ult.map(m=>`<li>${faceHTML(t.id,m.autor)}<div><b>${esc(nomeDe(t.id,m.autor))}</b><p>${m.x!=null?'<span class="tm-pin">no quadro · </span>':""}${esc(textoDe(m))}</p></div></li>`).join("")}</ul>`
         :`<p class="set-note">Seja a primeira pessoa a dizer o que achou.</p>`)
-      +`<div class="tm-acts"><button class="btn gold" type="button" data-tp="conversa">Abrir a conversa</button>`
-      +(podePins(w)?`<button class="btn" type="button" data-tp="pins">Comentar em cima da obra${pins?` (${pins})`:""}</button>`:"")+`</div>`;
+      +(tela?"":`<div class="tm-acts">${botoes}</div>`);
+    if(acts) acts.innerHTML=botoes;
   }
   drawTop(); drawVd(); drawMsgs();
   const u1=T.ouvirVeredito(t.id,w.id,v=>{ votos=v; drawVd(); });
@@ -86,27 +98,33 @@ function painel(el,w){
       return;
     }
     const b=e.target.closest("[data-tp]"); if(!b) return;
-    if(b.dataset.tp==="conversa") abrirConversa(t.id,{obra:w.id});
-    else abrirPins(t.id,w);
+    const k=b.dataset.tp;
+    if(k==="conversa") abrirConversa(t.id,{obra:w.id});
+    else if(k==="pins") abrirPins(t.id,w);
+    else if(k==="obra") G.open(w.id,"acervo");
+    else if(k==="gerenciar") abrirTurmas("gerenciar",t.id);
   };
   el.onchange=e=>{ if(e.target.matches(".tp-sw select")) T.escolher(e.target.value); };
   return {chave:t.id+"|"+w.id,refresh(){ drawTop(); drawVd(); drawMsgs(); },parar(){ u1(); u2(); el.onclick=null; el.onchange=null; }};
 }
 
-/* Tela Hoje: convite para criar a turma, ou o painel da obra do dia. */
+/* Aba Turma: convite para criar a turma, ou a obra do dia com o veredito e a conversa. */
 const hoje=$("#turma-hoje");
 let pHoje=null;
 function renderHoje(){
   const st=T.state(), logado=GBCloud.state().signedIn||!!GBCloud.cached();
   const limpar=()=>{ if(pHoje){ pHoje.parar(); pHoje=null; } };
+  const at=logado&&st.pronto&&T.atual();
+  $("#turma-title").innerHTML=at?`<em>${esc(at.nome)}</em>`:"Comente com <em>seus amigos</em>";
+  $("#turma-pitch").hidden=!!at;
   if(!logado){ limpar(); hoje.innerHTML=`<div class="tcard"><p>Crie uma turma com seus amigos e comentem juntos a obra do dia: votem no veredito, zoem e deixem comentários em cima da pintura.</p><div class="tm-acts"><button class="btn gold" type="button" data-tt="entrar">Entrar para criar uma turma</button></div></div>`; return; }
   if(!st.pronto){ limpar(); hoje.innerHTML=`<p class="set-note">Carregando sua turma...</p>`; return; }
   if(!st.turmas.length){ limpar(); hoje.innerHTML=`<div class="tcard"><p>Você ainda não está em nenhuma turma. Crie uma e mande o convite para seus amigos.</p><div class="tm-acts"><button class="btn gold" type="button" data-tt="criar">Criar uma turma</button></div><p class="set-note">Recebeu um convite? É só abrir o link que te mandaram.</p></div>`; return; }
   const t=T.atual(), chave=t.id+"|"+G.todayWork.id;
   if(pHoje&&pHoje.chave===chave){ pHoje.refresh(); return; }
-  limpar(); pHoje=painel(hoje,G.todayWork);
+  limpar(); pHoje=painel(hoje,G.todayWork,{tela:true});
 }
-document.querySelector("#turma-sec").addEventListener("click",e=>{
+document.querySelector("#turma").addEventListener("click",e=>{
   const b=e.target.closest("[data-tt]"); if(!b) return;
   if(b.dataset.tt==="entrar") GBAuth.open(); else abrirTurmas("criar");
 });
@@ -132,6 +150,37 @@ T.subscribe(()=>{
   pendente();
 });
 GBCloud.subscribe(()=>{ renderHoje(); pendente(); });
+
+/* ---------- aviso de mensagens novas na aba Turma ----------
+   Um pontinho na aba quando alguém da turma escreveu depois da última visita.
+   Some ao abrir a aba Turma ou a conversa. */
+const abaTurma=document.querySelector('.tabbar a[href="#turma"]'), novas={};
+function pintarAba(){
+  if(!abaTurma) return;
+  const tem=GBViews.current()!=="turma"&&Object.values(novas).some(x=>x.n>0);
+  abaTurma.querySelector(".tab-dot").hidden=!tem; $("#tab-novas").hidden=!tem;
+}
+function vigiarNovas(){
+  const ts=T.state().turmas, ids=new Set(ts.map(t=>t.id));
+  for(const id in novas) if(!ids.has(id)){ novas[id].parar(); delete novas[id]; }
+  for(const t of ts){
+    const desde=T.visto(t.id)||0, x=novas[t.id];
+    if(x&&x.desde===desde) continue;
+    if(x) x.parar();
+    const y={desde,n:0,ult:0}; novas[t.id]=y;
+    y.parar=T.ouvirNovas(t.id,desde,ms=>{
+      y.n=ms.filter(m=>m.autor!==eu()&&!bloqueado(m.autor)).length;
+      y.ult=Math.max(y.ult,...ms.map(m=>m.criada));
+      pintarAba();
+    });
+  }
+  pintarAba();
+}
+// o relógio do aparelho pode estar atrás do servidor: marca até a última mensagem vista
+const marcarVista=id=>{ const y=novas[id]; T.visto(id,Math.max(Date.now(),y?y.ult:0)); };
+function marcarVistas(){ Object.keys(novas).forEach(id=>{ if(novas[id].n||novas[id].ult) marcarVista(id); }); vigiarNovas(); }
+document.addEventListener("gb:tela",e=>{ if(e.detail.tela==="turma"||e.detail.antes==="turma") marcarVistas(); else pintarAba(); });
+T.subscribe(vigiarNovas);
 GBStore.on("gb-bloqueados",()=>{ if(pHoje) pHoje.refresh(); if(pObra) pObra.refresh(); });
 
 /* ---------- conversa da turma ---------- */
@@ -168,7 +217,7 @@ function abrirConversa(tid,{obra=null}={}){
 }
 function fecharConversa(o){
   if(cv.parar){ cv.parar(); cv.parar=null; }
-  if(cv.tid) T.visto(cv.tid,Date.now());
+  if(cv.tid){ marcarVista(cv.tid); vigiarNovas(); }
   fecharLayer(layer,"conversa",o);
   if(!(o&&o.fromHistory)&&cv.volta&&document.contains(cv.volta)) cv.volta.focus({preventScroll:true});
 }
@@ -493,7 +542,9 @@ const conv={get(){ try{ return sessionStorage.getItem("gb-convite"); }catch(e){ 
 function lerHash(){
   const m=(location.hash||"").match(/^#turma=([A-Za-z0-9]{16,32})$/); if(!m) return;
   conv.set(m[1]);
-  try{ history.replaceState(null,"","#hoje"); }catch(e){}
+  // o convite abre na aba Turma; "voltar" leva para Hoje, como nas outras abas
+  try{ history.replaceState(null,"","#hoje"); history.pushState({gbTab:true},"","#turma"); }catch(e){}
+  GBViews.show("turma",{push:false,scroll:false});
   pendente();
 }
 let mostrando=false, manter=false;

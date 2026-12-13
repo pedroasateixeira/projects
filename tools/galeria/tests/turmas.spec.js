@@ -9,7 +9,7 @@ const abrirObra = (page, id) => page.evaluate(id => GALERIA.open(id), id);
 
 test("visitante vê o convite para entrar e criar uma turma", async ({ page }) => {
   await visitante(page);
-  await page.goto("./");
+  await page.goto("./#turma");
   const box = page.locator("#turma-hoje");
   await expect(box).toContainText("Crie uma turma");
   await box.locator('[data-tt="entrar"]').click();
@@ -18,7 +18,7 @@ test("visitante vê o convite para entrar e criar uma turma", async ({ page }) =
 
 test("criar a turma, mandar o convite e a amiga entrar pelo link", async ({ page, context }) => {
   await pessoa(page, "u1", "Pedro Teste");
-  await page.goto("./");
+  await page.goto("./#turma");
   const box = page.locator("#turma-hoje");
   await expect(box).toContainText("Você ainda não está em nenhuma turma");
   await box.locator('[data-tt="criar"]').click();
@@ -55,7 +55,7 @@ test("criar a turma, mandar o convite e a amiga entrar pelo link", async ({ page
   await amiga.goto(link);
   await expect(amiga.locator("#tjoin")).toBeVisible();
   await expect(amiga.locator(".tj-nome")).toHaveText("Família");
-  expect(await amiga.evaluate(() => location.hash)).toBe("#hoje");                // o código sai do endereço
+  expect(await amiga.evaluate(() => location.hash)).toBe("#turma");               // o código sai do endereço
   await expect(amiga.locator('#tj-form [name="eu"]')).toHaveValue("Marina");
   await amiga.fill('#tj-form [name="eu"]', "Mari");
   await amiga.click('#tj-form button[type="submit"]');
@@ -95,7 +95,7 @@ test("frases prontas para todos; texto livre só para quem declarou 18 anos ou m
   const docs = { ...turma(), "users/u1": { turmas: ["t1"] }, "users/u7": { turmas: ["t1"] } };
   const amiga = await context.newPage();
   await pessoa(amiga, "u7", "Marina", docs);
-  await amiga.goto("./");
+  await amiga.goto("./#turma");
   await amiga.locator('#turma-hoje [data-tp="conversa"]').click();
   await expect(amiga.locator("#conversa")).toBeVisible();
   await expect(amiga.locator("#cv-row")).toBeHidden();                         // idade não declarada: só frases
@@ -123,7 +123,7 @@ test("frases prontas para todos; texto livre só para quem declarou 18 anos ou m
 
   // o dono declara 18+ e escreve
   await pessoa(page, "u1", "Pedro");
-  await page.goto("./");
+  await page.goto("./#turma");
   await page.locator('#turma-hoje [data-tp="conversa"]').click();
   await expect(page.locator(".cm")).toHaveCount(1);
   await expect(page.locator(".cm-n")).toHaveText("Marina");
@@ -158,7 +158,7 @@ test("frases prontas para todos; texto livre só para quem declarou 18 anos ou m
 test("veredito: votar, trocar e tirar o voto; a turma vê o placar", async ({ page, context }) => {
   const docs = { ...turma(), "users/u1": { turmas: ["t1"] }, "users/u7": { turmas: ["t1"] } };
   await pessoa(page, "u1", "Pedro", docs);
-  await page.goto("./");
+  await page.goto("./#turma");
   const id = await hoje(page), vd = page.locator("#turma-hoje .vd");
   await expect(vd).toContainText("0 de 2 votaram");
   await vd.locator('[data-vd="prima"]').click();
@@ -168,7 +168,7 @@ test("veredito: votar, trocar e tirar o voto; a turma vê o placar", async ({ pa
 
   const amiga = await context.newPage();
   await pessoa(amiga, "u7", "Marina");
-  await amiga.goto("./");
+  await amiga.goto("./#turma");
   const vd2 = amiga.locator("#turma-hoje .vd");
   await expect(vd2.locator('[data-vd="prima"] .vd-c')).toContainText("1");
   await vd2.locator('[data-vd="sobrinho"]').click();
@@ -186,7 +186,7 @@ test("veredito: votar, trocar e tirar o voto; a turma vê o placar", async ({ pa
 test("comentar em cima da obra, pelo toque e pelo teclado", async ({ page }) => {
   const docs = { ...turma(), "users/u1": { turmas: ["t1"] } };
   await pessoa(page, "u1", "Pedro", docs);
-  await page.goto("./");
+  await page.goto("./#turma");
   const id = await obraLivre(page);
   await abrirObra(page, id);
   const painel = page.locator("#v-turma");
@@ -256,7 +256,7 @@ test("reagir, responder, denunciar, bloquear e apagar", async ({ page }) => {
     "users/u1": { turmas: ["t1"], maior: true },
   };
   await pessoa(page, "u1", "Pedro", docs);
-  await page.goto("./");
+  await page.goto("./#turma");
   await page.evaluate(() => GBConversa.conversa("t1"));
   await expect(page.locator(".cm")).toHaveCount(3);
   const a1 = page.locator('.cm[data-mid="a1"]');
@@ -321,10 +321,10 @@ test("dono tira alguém e apaga a turma; quem é tirado perde o acesso na hora",
   };
   page.on("dialog", d => d.accept());
   await pessoa(page, "u1", "Pedro", docs);
-  await page.goto("./");
+  await page.goto("./#turma");
   const amiga = await context.newPage();
   await pessoa(amiga, "u7", "Marina");
-  await amiga.goto("./");
+  await amiga.goto("./#turma");
   await expect(amiga.locator("#turma-hoje .vd")).toBeVisible();
 
   await page.click("#profile-btn");
@@ -379,7 +379,7 @@ test("turma cheia: quem passa de 30 pessoas não entra", async ({ page }) => {
 test("sair da turma", async ({ page }) => {
   page.on("dialog", d => d.accept());
   await pessoa(page, "u7", "Marina", { ...turma(), "users/u7": { turmas: ["t1"] } });
-  await page.goto("./");
+  await page.goto("./#turma");
   await page.evaluate(() => GBConversa.conversa("t1"));
   await page.click('[data-cv="turmas"]');
   const sheet = page.locator("#tsheet");
@@ -400,7 +400,7 @@ test("excluir a conta apaga as turmas que a pessoa criou e a participação nas 
     "users/u1": { turmas: ["minha", "dela"] },
   };
   await pessoa(page, "u1", "Pedro", docs);
-  await page.goto("./");
+  await page.goto("./#turma");
   await expect(page.locator("#turma-hoje .tp-sw select option")).toHaveCount(2);
   await page.click("#profile-btn");
   await page.click('[data-pm="settings"]');
@@ -415,4 +415,40 @@ test("excluir a conta apaga as turmas que a pessoa criou e a participação nas 
   expect(Object.keys(await colecao(page, "turmas/dela/membros"))).toEqual(["u7"]);
   expect(await banco(page, "turmas/dela")).not.toBeNull();
   await expect(page.locator("#turma-hoje")).toContainText("Entrar para criar uma turma");
+});
+
+test("aviso de mensagem nova na aba Turma", async ({ page, context }) => {
+  const docs = { ...turma({ msgs: { a1: { autor: "u7", frase: "kkk" } } }), "users/u1": { turmas: ["t1"] }, "users/u7": { turmas: ["t1"] } };
+  await pessoa(page, "u1", "Pedro", docs);
+  await page.goto("./#hoje");
+  const aba = page.locator('.tabbar a[href="#turma"]'), ponto = aba.locator(".tab-dot");
+  await expect(ponto).toBeVisible();                                        // mensagem que a pessoa ainda não viu
+  await expect(aba).toHaveAccessibleName(/mensagens novas/);
+  await aba.click();
+  await expect(ponto).toBeHidden();
+  await page.click('.tabbar a[href="#hoje"]');
+  await expect(ponto).toBeHidden();
+
+  // a própria mensagem não acende o aviso
+  await page.evaluate(() => GBTurmas.enviar("t1", { frase: "kkk" }));
+  await expect.poll(async () => Object.keys(await colecao(page, "turmas/t1/msgs")).length).toBe(2);
+  await page.waitForTimeout(200);
+  await expect(ponto).toBeHidden();
+
+  // a amiga manda uma mensagem: o aviso volta, e continua depois de recarregar
+  const amiga = await context.newPage();
+  await pessoa(amiga, "u7", "Marina", docs);
+  await amiga.goto("./#hoje");
+  await expect.poll(() => amiga.evaluate(() => GBTurmas.state().turmas.length)).toBe(1);
+  await amiga.evaluate(() => GBTurmas.enviar("t1", { frase: "que-cara" }));
+  await expect(ponto).toBeVisible();
+  await page.reload();
+  await expect(ponto).toBeVisible();
+  await aba.click();
+  await expect(ponto).toBeHidden();
+  await page.reload();
+  await expect(page.locator("#turma-hoje .vd")).toBeVisible();
+  await page.click('.tabbar a[href="#hoje"]');
+  await page.waitForTimeout(200);
+  await expect(ponto).toBeHidden();
 });

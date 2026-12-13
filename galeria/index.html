@@ -57,15 +57,6 @@
     </div>
   </section>
 
-  <section data-screen="hoje" class="block" id="turma-sec" aria-labelledby="turma-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="label">Turma</span><h2 id="turma-title">Comente com <em>seus amigos</em></h2><p>Vote no veredito, zoe a obra e deixe comentários em cima da pintura. Só a sua turma vê.</p></div>
-      </div>
-      <div class="tbox" id="turma-hoje"></div>
-    </div>
-  </section>
-
   <section data-screen="hoje" class="block" id="quiz-sec" aria-labelledby="quiz-title">
     <div class="wrap">
       <div class="sec-head rv">
@@ -96,29 +87,36 @@
     </div>
   </section>
 
-  <section data-screen="artistas" class="block" id="artistas" aria-labelledby="art-title">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div><span class="label">Quem pintou</span><h2 id="art-title">Os <em>artistas</em></h2><p>Em ordem cronológica. Toque em um nome para ver a biografia e as obras.</p></div>
-      </div>
-      <label class="artist-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sr">Buscar artista</span><input id="artist-q" type="search" placeholder="Buscar artista" autocomplete="off"></label>
-      <div class="artists" id="artists"></div>
-      <p class="artist-credit">Retratos: Wikipédia, quando disponíveis. Sem retrato, aparece a inicial do artista.</p>
-    </div>
-  </section>
-
   <section data-screen="acervo" class="block" id="acervo" aria-labelledby="col-title">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="label">Acervo completo</span><h2 id="col-title">Todas as <em>obras</em></h2></div>
+        <div><span class="label" id="col-label">Acervo completo</span><h2 id="col-title">Todas as <em>obras</em></h2><p id="col-sub" hidden>Em ordem cronológica. Toque em um nome para ver a biografia e as obras.</p></div>
+        <div class="seg acv-seg" role="group" aria-label="Mostrar no acervo"><button type="button" data-acv="obras" aria-pressed="true">Obras</button><button type="button" data-acv="artistas" aria-pressed="false">Artistas</button></div>
       </div>
+      <div id="acv-obras">
       <div class="filters">
         <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar obra, artista ou museu" autocomplete="off"></label>
         <label><span class="sr">Período</span><select id="fp"></select></label>
         <div class="themes" id="themes" role="group" aria-label="Temas"></div>
       </div>
+      <div class="acv-quem" id="acv-quem" hidden></div>
       <p class="count" id="count" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
+      </div>
+      <div id="artistas" hidden>
+        <label class="artist-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sr">Buscar artista</span><input id="artist-q" type="search" placeholder="Buscar artista" autocomplete="off"></label>
+        <div class="artists" id="artists"></div>
+        <p class="artist-credit">Retratos: Wikipédia, quando disponíveis. Sem retrato, aparece a inicial do artista.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen="turma" class="block" id="turma" aria-labelledby="turma-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Turma</span><h2 id="turma-title">Comente com <em>seus amigos</em></h2><p id="turma-pitch">Vote no veredito, zoe a obra e deixe comentários em cima da pintura. Só a sua turma vê.</p></div>
+      </div>
+      <div class="tbox" id="turma-hoje"></div>
     </div>
   </section>
 
@@ -176,7 +174,7 @@
           <p class="set-note">Como cuidamos dos seus dados e as regras de uso do app.</p>
           <div class="set-links"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="privacidade.html#direitos">Seus direitos (LGPD)</a></div>
         </div>
-        <p class="app-ver">Galeria de Bolso · versão <span id="app-ver">1.2.0</span></p>
+        <p class="app-ver">Galeria de Bolso · versão <span id="app-ver">1.3.0</span></p>
       </div>
     </div>
   </section>
@@ -190,12 +188,14 @@
 </footer>
 
 <nav class="tabbar" aria-label="Seções">
+  <span class="tab-ink" aria-hidden="true"><i class="ink-m"></i><i class="ink-d"></i></span>
   <a href="#hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Hoje</span></a>
   <a href="#salas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4h4"/><path d="M12 7.5V12l3 2"/></svg><span>Épocas</span></a>
-  <a href="#artistas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.4-3.2 2.8-5 6-5s5.6 1.8 6 5"/><path d="M16 5.4a3 3 0 0 1 0 5.6M18 14.4c1.8.6 2.8 2 3 4.6"/></svg><span>Artistas</span></a>
+  <a href="#turma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.4-3.2 2.8-5 6-5s5.6 1.8 6 5"/><path d="M16 5.4a3 3 0 0 1 0 5.6M18 14.4c1.8.6 2.8 2 3 4.6"/></svg><span>Turma</span><i class="tab-dot" hidden></i><span class="sr" id="tab-novas" hidden> (mensagens novas)</span></a>
   <a href="#acervo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg><span>Acervo</span></a>
   <a href="#favoritas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></svg><span>Favoritas</span></a>
 </nav>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="liquido" x="-10%" y="-60%" width="120%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11"/></filter></svg>
 
 <div class="pmenu" id="pmenu" role="menu" aria-label="Perfil" hidden>
   <div class="pm-head"><span class="pav big" id="pm-av"></span><div><b id="pm-name">Visitante</b><small id="pm-sub"></small></div></div>

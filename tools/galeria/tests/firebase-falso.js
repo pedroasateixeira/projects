@@ -23,7 +23,7 @@ export const deleteUser=async u=>{F.deleted=u.uid;set(null)};
 export const signOut=async()=>{set(null)};`,
 'firebase-firestore.js':`const F=globalThis.__fake=globalThis.__fake||{}; F.writes=F.writes||[];
 /* Banco falso no localStorage: cada documento em 'fake-db:'+caminho.
-   Suporta documentos, coleções, consultas simples (where ==, array-contains, orderBy, limit),
+   Suporta documentos, coleções, consultas simples (where ==, >, <, array-contains, in, orderBy, limit),
    escuta em tempo real, lote e os valores especiais (data do servidor, arrayUnion, deleteField). */
 const key=p=>'fake-db:'+p; const load=p=>JSON.parse(localStorage.getItem(key(p))||'null');
 const save=(p,d)=>localStorage.setItem(key(p),JSON.stringify(d));
@@ -77,7 +77,9 @@ function runQuery(q){
   for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k.startsWith(pre)) continue; const p=k.slice(8); if(p.split('/').length!==n) continue; out.push(snapDoc(p,load(p))); }
   let r=out;
   for(const c of q.cons||[]){
-    if(c.t==='where') r=r.filter(s=>{ const v=s.data()[c.f]; return c.op==='=='?v===c.v:c.op==='array-contains'?Array.isArray(v)&&v.includes(c.v):c.op==='in'?c.v.includes(v):true; });
+    if(c.t==='where'){ const w=c.v instanceof Date?c.v.getTime():c.v;   // datas viram milissegundos, como o banco guarda aqui
+      r=r.filter(s=>{ const v=s.data()[c.f]; return c.op==='=='?v===w:c.op==='array-contains'?Array.isArray(v)&&v.includes(w):c.op==='in'?w.includes(v)
+        :c.op==='>'?v>w:c.op==='>='?v>=w:c.op==='<'?v<w:c.op==='<='?v<=w:true; }); }
     if(c.t==='order') r=r.slice().sort((a,b)=>{ const x=a.data()[c.f], y=b.data()[c.f]; return (x>y?1:x<y?-1:0)*(c.dir==='desc'?-1:1); });
     if(c.t==='limit') r=r.slice(0,c.n);
   }

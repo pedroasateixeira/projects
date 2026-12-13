@@ -27,6 +27,8 @@ const REACOES=[{id:"riso",e:"😂",n:"Rir"},{id:"uau",e:"😮",n:"Uau"},{id:"amo
 const VEREDITOS=[{id:"prima",e:"🖼️",t:"Obra-prima"},{id:"naoentendi",e:"🤔",t:"Não entendi"},{id:"sobrinho",e:"🖍️",t:"Meu sobrinho faria"}];
 const MAX_TURMAS=20, MAX_MEMBROS=30, MAX_TEXTO=280;
 const BLOQ="gb-bloqueados", ATUAL="gb-turma-atual", VISTO="gb-turma-visto";
+// até quando a pessoa já viu a conversa; por conta, para duas contas no mesmo aparelho não se confundirem
+const chaveVisto=tid=>VISTO+"-"+(fire?fire.uid+"-":"")+tid;
 
 let fire=null, turmas=[], membros={}, maior=null, pronto=false, unsubs=[];
 const subs=new Set();
@@ -169,6 +171,12 @@ function ouvir(tid,{obra}={},cb){
   const F=fire.F, q=obra?F.query(C("turmas",tid,"msgs"),F.where("obra","==",obra)):F.query(C("turmas",tid,"msgs"),F.orderBy("criada","desc"),F.limit(120));
   return F.onSnapshot(q,s=>cb(s.docs.map(lerMsg).sort((a,b)=>a.criada-b.criada)),e=>cb(null,e));
 }
+/* Mensagens que chegaram depois de um momento (para o aviso na aba Turma). Lê no máximo 10. */
+function ouvirNovas(tid,desde,cb){
+  if(!fire) return ()=>{};
+  const F=fire.F, q=F.query(C("turmas",tid,"msgs"),F.where("criada",">",new Date(desde||0)),F.orderBy("criada"),F.limit(10));
+  return F.onSnapshot(q,s=>cb(s.docs.map(lerMsg)),()=>cb([]));
+}
 async function enviar(tid,{obra=null,texto,frase,x,y,resp}={}){
   if(!fire) return {ok:false,code:"no-user"};
   const d={autor:fire.uid,obra:obra||null,criada:fire.F.serverTimestamp()};
@@ -182,7 +190,7 @@ async function enviar(tid,{obra=null,texto,frase,x,y,resp}={}){
   else return {ok:false,code:"vazio"};
   if(typeof x==="number"&&typeof y==="number"&&obra){ d.x=Math.min(1,Math.max(0,+x.toFixed(4))); d.y=Math.min(1,Math.max(0,+y.toFixed(4))); }
   if(resp) d.resp=resp;
-  try{ await fire.F.addDoc(C("turmas",tid,"msgs"),d); GBStore.set(VISTO+"-"+tid,Date.now()); return {ok:true}; }catch(e){ return fail(e); }
+  try{ await fire.F.addDoc(C("turmas",tid,"msgs"),d); GBStore.set(chaveVisto(tid),Date.now()); return {ok:true}; }catch(e){ return fail(e); }
 }
 async function reagir(tid,mid,r){
   try{ await fire.F.updateDoc(P("turmas",tid,"msgs",mid),{["reac."+fire.uid]:r?r:fire.F.deleteField()}); return {ok:true}; }catch(e){ return fail(e); }
@@ -235,6 +243,7 @@ async function limparConta(){
       await F.deleteDoc(P("turmas",t.id,"membros",uid));
     }catch(e){ console.warn("Turma não limpa:",t.id,e.code||e); }
   }
+  try{ Object.keys(localStorage).filter(k=>k.startsWith(VISTO+"-"+uid+"-")).forEach(k=>localStorage.removeItem(k)); }catch(e){}
   turmas=[]; emit();
 }
 
@@ -251,10 +260,10 @@ return {
   membros:tid=>membros[tid]||{},
   atual(){ const id=GBStore.get(ATUAL,null); return turmas.find(t=>t.id===id)||turmas[0]||null; },
   escolher(tid){ GBStore.set(ATUAL,tid); emit(); },
-  visto:(tid,t)=>t==null?GBStore.get(VISTO+"-"+tid,0):GBStore.set(VISTO+"-"+tid,t),
+  visto:(tid,t)=>t==null?GBStore.get(chaveVisto(tid),0):GBStore.set(chaveVisto(tid),t),
   bloqueados,bloquear,textoFrase,temLink,
   criar,convite,entrar,sair,apagar,novoConvite,remover,meuNomeNa,
-  ouvir,enviar,reagir,apagarMsg,denunciar,ouvirVeredito,votar,declararIdade,limparConta,
+  ouvir,ouvirNovas,enviar,reagir,apagarMsg,denunciar,ouvirVeredito,votar,declararIdade,limparConta,
   linkConvite:t=>location.origin+location.pathname.replace(/[^/]*$/,"")+"#turma="+t.convite
 };
 })();
