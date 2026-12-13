@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;src:url(assets/fonts/cormorant-garamond.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;src:url(assets/fonts/cormorant-garamond-italic.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:200 800;src:url(assets/fonts/manrope.woff2) format("woff2")}
+:root{--ink:#14251F;--paper:#E9E0CF;--card:#F4EFE4;--wine:#6E2438;--gold:#D4AE5A;--line:#CDC1A9;--muted:#56635B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--wine);font-family:"Manrope",sans-serif}
+.abs{position:absolute}
+.bg{position:absolute;inset:0}
+.serif{font-family:"Cormorant Garamond",serif}
+/* títulos */
+.tt{position:absolute;left:40px;right:40px;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1}
+.tt div{white-space:nowrap}.tt .w{display:inline-block;margin:0 .12em}
+/* avatares */
+.avb{position:absolute;width:250px;text-align:center}
+.avb img{width:250px;height:250px;border-radius:50%;object-fit:cover;border:10px solid var(--paper);box-shadow:0 24px 50px rgba(0,0,0,.4);display:block}
+.avb span{display:inline-block;margin-top:14px;background:var(--paper);color:var(--wine);font-weight:800;font-size:40px;padding:6px 26px;border-radius:40px}
+/* celular */
+#phone{position:absolute;left:180px;top:0;width:720px;padding:14px;border-radius:84px;background:#14251F;box-shadow:0 70px 120px rgba(20,37,31,.5),0 0 0 3px #2c4137;transform-origin:50% 45%}
+#scr{position:relative;width:692px;height:1499px;border-radius:70px;overflow:hidden;background:var(--paper)}
+.ui{position:absolute;left:0;top:0;width:360px;height:780px;transform:scale(1.9222);transform-origin:0 0;background:var(--paper);color:var(--ink);overflow:hidden}
+.ui.dark{background:#101a16;color:var(--paper)}
+.sb{position:absolute;left:22px;right:20px;top:10px;font:700 12px Manrope;display:flex;justify-content:space-between}
+.hd{position:absolute;left:20px;right:20px}
+.hd h1{font:600 30px/1 "Cormorant Garamond";}
+.hd p{font:500 12.5px Manrope;color:var(--muted);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.btn{position:absolute;left:20px;right:20px;height:46px;border-radius:23px;background:var(--wine);color:#F4EFE4;font:700 15px/46px Manrope;text-align:center}
+/* pins */
+.pin{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid var(--paper);object-fit:cover;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.bub{position:absolute;background:var(--card);color:var(--ink);border-radius:14px;padding:7px 11px 9px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.bub b{display:block;font:700 10.5px Manrope;color:var(--muted);margin-bottom:1px}
+.bub span{font:600 13px/1.25 Manrope}
+.rx{display:inline-block;margin-top:4px;background:#E6DAC2;border-radius:10px;padding:1px 7px;font:700 11px Manrope}
+/* quiz */
+.opt{position:absolute;left:20px;right:20px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:600 15px/45px Manrope;padding-left:16px}
+/* ranking */
+.row{position:absolute;left:16px;right:16px;height:62px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.row .n{position:absolute;left:12px;top:0;line-height:62px;font:800 17px Manrope;color:var(--muted);width:20px}
+.row img{position:absolute;left:38px;top:9px;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--paper)}
+.row .nm{position:absolute;left:94px;top:11px;font:800 15.5px Manrope}
+.row .sq{position:absolute;left:94px;top:33px;font:500 11.5px Manrope;color:var(--muted)}
+.row .pt{position:absolute;right:14px;top:0;line-height:62px;font:800 19px Manrope;color:var(--wine)}
+/* legendas, adesivos */
+#cap{position:absolute;left:50px;right:50px;top:250px;text-align:center;z-index:50}
+#cap .pill{display:inline-block;background:rgba(20,37,31,.9);border-radius:36px;padding:16px 38px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35);font:800 70px/1.12 "Manrope";color:#F4EFE4;letter-spacing:-.01em}
+#cap .on{color:var(--gold)}
+.stk{position:absolute;z-index:40;font-family:"Manrope";font-weight:800;white-space:nowrap}
+#grain{position:absolute;inset:0;background:url(assets/grain.png);opacity:.06;mix-blend-mode:overlay;pointer-events:none;z-index:99}
+</style></head><body>
+<div id="stage">
+ <div id="bgA" class="bg" style="background:radial-gradient(ellipse at 50% 30%,#8A3047,#6E2438 55%,#4C1626)"></div>
+ <div id="bgB" class="bg" style="background:radial-gradient(ellipse at 50% 35%,#F4EFE4,#E9E0CF 55%,#D6CAB2)"></div>
+ <div id="bgE" class="bg" style="background:radial-gradient(ellipse at 50% 35%,#E7C675,#D4AE5A 55%,#A98334)"></div>
+ <div id="bgF" class="bg" style="background:radial-gradient(ellipse at 50% 35%,#8A3047,#6E2438 55%,#4C1626)"></div>
+
+ <!-- Cena A -->
+ <div id="A" class="abs" style="inset:0">
+  <div id="At" class="tt" style="top:480px;font-size:112px;color:#F4EFE4"></div>
+  <div id="avs"></div>
+ </div>
+
+ <!-- celular -->
+ <div id="phone"><div id="scr">
+  <div class="ui" id="u0" style="width:360px"><img src="assets/s-hoje-grito.png" style="width:360px;height:780px;object-fit:cover"></div>
+  <div class="ui dark" id="u1">
+   <div class="sb"><span>9:41</span><span>●●●▮</span></div>
+   <div class="abs" style="left:16px;top:36px;width:34px;height:34px;border-radius:50%;border:1.5px solid #4c6258;color:#E9E0CF;font:600 18px/31px Manrope;text-align:center">×</div>
+   <div class="abs" style="right:16px;top:34px;height:38px;border-radius:19px;background:#1b2b24;padding:4px;display:flex;font:600 12.5px Manrope">
+     <span style="padding:7px 13px;color:#E9E0CF">Só a obra</span><span style="padding:7px 13px;background:#F4EFE4;color:#14251F;border-radius:15px">Comentários (5)</span></div>
+   <div class="abs" style="left:16px;top:92px;width:328px;height:420px;border-radius:6px;overflow:hidden"><img src="assets/obras/o-grito.webp" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
+   <img class="pin" id="p1" src="assets/av/duda.jpg" style="left:166px;top:380px"><div class="bub" id="b1" style="left:92px;top:296px;width:212px"><b>Duda</b><span>eu vendo a nota da prova kkkkkk</span><br><i class="rx" style="font-style:normal">😂 4</i></div>
+   <img class="pin" id="p2" src="assets/av/gui.jpg" style="left:44px;top:248px"><div class="bub" id="b2" style="left:80px;top:178px;width:230px"><b>Gui</b><span>o saldo do Pix no dia 30</span><br><i class="rx" style="font-style:normal">😭 6</i></div>
+   <img class="pin" id="p3" src="assets/av/leo.jpg" style="left:304px;top:150px"><div class="bub" id="b3" style="left:120px;top:108px;width:190px"><b>Léo</b><span>1893 e já era relatable</span></div>
+   <img class="pin" id="p4" src="assets/av/beto.jpg" style="left:70px;top:462px"><div class="bub" id="b4" style="left:108px;top:420px;width:222px"><b>Beto</b><span>meu sobrinho de 5 anos faz melhor</span></div>
+   <div class="bub" id="b5" style="left:40px;top:536px;width:290px;background:#fff;border:2px dashed #6E2438;box-shadow:none"><b>Você · escrevendo…</b><span id="b5t">Beto, vai estudar kkkk</span></div>
+   <div class="abs" style="left:16px;right:16px;top:684px;height:64px;border-radius:14px;background:#1b2b24;padding:12px 16px;font:500 12.5px/1.35 Manrope;color:#E9E0CF">Toque em qualquer ponto da pintura para comentar ali. Só a sua turma vê.</div>
+  </div>
+  <div class="ui" id="u2">
+   <div class="sb"><span>9:41</span><span>●●●▮</span></div>
+   <div class="hd" style="top:40px"><h1>Quiz do dia</h1><p>Pergunta 1 de 3 · Duelo com a turma da facul</p></div>
+   <div class="abs" style="left:20px;right:20px;top:100px;display:flex;gap:6px"><i style="flex:1;height:4px;background:var(--ink);border-radius:2px"></i><i style="flex:1;height:4px;background:#CDC1A9;border-radius:2px"></i><i style="flex:1;height:4px;background:#CDC1A9;border-radius:2px"></i></div>
+   <div class="abs" style="left:20px;right:20px;top:122px;height:150px;border-radius:14px;overflow:hidden"><img src="assets/obras/o-grito.webp" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%"></div>
+   <div class="abs serif" style="left:20px;top:290px;font:600 26px/1.05 'Cormorant Garamond'">Quem pintou esta obra?</div>
+   <div class="opt" id="o0" style="top:340px">Claude Monet</div>
+   <div class="opt" id="o1" style="top:398px">Edvard Munch<span id="ck" style="position:absolute;right:16px;color:#3D6B4A;font-weight:800;opacity:0">✓</span></div>
+   <div class="opt" id="o2" style="top:456px">Salvador Dalí</div>
+   <div class="opt" id="o3" style="top:514px">Gustav Klimt</div>
+   <div id="okt" class="abs" style="left:20px;top:578px;font:700 14px/1.3 Manrope;color:#3D6B4A;opacity:0">Correto! +10 pontos para você<br><span style="font-weight:500;color:var(--muted)">Munch pintou O Grito em 1893.</span></div>
+   <div class="btn" style="top:704px">Próxima pergunta</div>
+  </div>
+  <div class="ui" id="u3">
+   <div class="sb"><span>9:41</span><span>●●●▮</span></div>
+   <div class="hd" style="top:40px"><h1>Ranking da turma</h1><p>Turma da facul · 6 pessoas · esta semana</p></div>
+   <div id="rows"></div>
+   <div class="btn" style="top:704px">Desafiar a turma no quiz de hoje</div>
+  </div>
+  <div class="ui" id="u4">
+   <div class="sb"><span>9:41</span><span>●●●▮</span></div>
+   <div class="hd" style="top:40px"><h1>Chame sua turma</h1><p>Convite por link ou QR</p></div>
+   <div class="card abs" style="left:60px;top:112px;width:240px;height:240px;padding:16px;background:#fff"><img src="assets/qr.png" style="width:100%;height:100%"></div>
+   <div class="abs" style="left:20px;right:20px;top:366px;height:40px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font:600 12px/37px Manrope;text-align:center">pedroasateixeira.github.io/projects/galeria</div>
+   <div class="abs serif" style="left:20px;top:430px;font:600 22px 'Cormorant Garamond'">Na turma agora</div>
+   <div id="toasts"></div>
+  </div>
+ </div></div>
+
+ <!-- adesivos -->
+ <div id="tag" class="stk" style="left:690px;top:372px;background:var(--gold);color:var(--ink);font-size:30px;padding:10px 24px;border-radius:30px;transform:rotate(7deg);box-shadow:0 10px 30px rgba(0,0,0,.3)">TURMA · EM BREVE</div>
+ <div id="skk" class="stk" style="left:30px;top:760px;background:var(--wine);color:#F4EFE4;font-size:64px;padding:12px 36px;border-radius:46px;box-shadow:0 14px 40px rgba(0,0,0,.4)">KKKKKKK</div>
+ <div id="spt" class="stk" style="left:820px;top:900px;width:210px;height:210px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:70px;line-height:210px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35);border:8px solid #F4EFE4">+10</div>
+ <div id="sbt" class="stk" style="left:600px;top:1060px;background:#fff;color:#9C372D;font-size:46px;padding:16px 30px;border-radius:34px;border:5px solid #9C372D;box-shadow:0 14px 40px rgba(0,0,0,.3)">ISSO FOI ROUBO!!</div>
+ <div id="s1st" class="stk" style="left:30px;top:700px;background:var(--wine);color:#F4EFE4;font-size:52px;padding:14px 34px;border-radius:40px;box-shadow:0 14px 40px rgba(0,0,0,.35)">1º LUGAR 👑</div>
+ <div id="conf" class="abs" style="inset:0;z-index:45;pointer-events:none"></div>
+
+ <!-- CTA -->
+ <div id="F" class="abs" style="inset:0">
+  <img id="logoW" class="abs" src="assets/logo.png" style="left:400px;top:470px;width:260px">
+  <div id="Ft" class="tt" style="top:790px;font-size:128px;color:#F4EFE4"></div>
+  <div id="btn" class="abs" style="left:90px;right:90px;top:1120px;height:128px;border-radius:64px;background:#E9E0CF;color:#6E2438;font:800 46px/128px Manrope;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)">Cadastre-se pelo link na bio</div>
+  <div id="url" class="abs" style="left:0;right:0;top:1275px;text-align:center;color:rgba(233,224,207,.88);font:500 34px Manrope">pedroasateixeira.github.io/projects/galeria</div>
+  <div id="fav" class="abs" style="left:0;right:0;top:1350px;height:130px"></div>
+  <div id="foot" class="abs" style="left:0;right:0;top:1510px;text-align:center;color:rgba(233,224,207,.7);font:500 28px Manrope">Telas ilustrativas · Turma em breve</div>
+ </div>
+ <div id="cap"></div>
+ <div id="grain"></div>
+</div>
+<script>
+const TL=/*TL*/;
+const E=TL.E, LN=TL.lines;
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,d)=>C((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eob=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const L=(a,b,x)=>a+(b-a)*x, $=id=>document.getElementById(id);
+const pp=(t,a,d=.5)=>t<a?0:eob(P(t,a,d));          // pop com overshoot
+const NAMES=[['lari','Lari'],['bia','Bia'],['duda','Duda'],['gui','Gui'],['leo','Léo'],['beto','Beto']];
+// ---- Cena A
+function words(el,arr,cls){arr.forEach(l=>{const d=document.createElement('div');l.forEach(([w,c])=>{const s=document.createElement('span');s.className='w';s.textContent=w;if(c)s.style.cssText=c;d.appendChild(s)});el.appendChild(d)})}
+words($('At'),[[['Minha','']  ,['turma','']],[['virou','font-style:italic'],['obra','font-style:italic;color:#D4AE5A'],['de','font-style:italic;color:#D4AE5A'],['arte','font-style:italic;color:#D4AE5A']]]);
+const AW=[...$('At').querySelectorAll('.w')];
+const AV=NAMES.map(([k,n],i)=>{const d=document.createElement('div');d.className='avb';d.innerHTML=`<img src="assets/av/${k}.jpg"><span>${n}</span>`;
+  d.style.left=(190+(i%3)*350-125)+'px';d.style.top=(900+Math.floor(i/3)*370)+'px';$('avs').appendChild(d);return d});
+// ---- CTA
+words($('Ft'),[[['Chama','']],[['a','font-style:italic;color:#D4AE5A'],['turma','font-style:italic;color:#D4AE5A'],['toda!','font-style:italic;color:#D4AE5A']]]);
+const FW=[...$('Ft').querySelectorAll('.w')];
+const FV=NAMES.map(([k],i)=>{const im=document.createElement('img');im.src=`assets/av/${k}.jpg`;im.style.cssText=`position:absolute;top:0;width:130px;height:130px;border-radius:50%;object-fit:cover;border:7px solid #E9E0CF;left:${540-3*150+i*150+10}px`;$('fav').appendChild(im);return im});
+// ---- Ranking
+const R0=[['leo','Léo',40,'sequência de 9 dias'],['duda','Duda',35,'sequência de 4 dias'],['lari','Lari',30,'sequência de 6 dias'],['gui','Gui',25,'sequência de 2 dias'],['bia','Bia',20,'sequência de 3 dias'],['beto','Beto',10,'sequência de 1 dia']];
+const FINAL={lari:0,leo:1,duda:2,gui:3,bia:4,beto:5};
+const ROWS=R0.map((r,i)=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<span class="n"></span><img src="assets/av/${r[0]}.jpg"><span class="nm">${r[1]}</span><span class="sq">${r[3]}</span><span class="pt"></span>`;$('rows').appendChild(d);return {d,k:r[0],i,p:r[2]}});
+// ---- Convites
+[['bia','Bia'],['duda','Duda'],['gui','Gui']].forEach(([k,n])=>{const d=document.createElement('div');d.className='card';d.style.cssText='position:absolute;left:20px;right:20px;height:50px';d.innerHTML=`<img src="assets/av/${k}.jpg" style="position:absolute;left:8px;top:7px;width:34px;height:34px;border-radius:50%;object-fit:cover"><span style="position:absolute;left:54px;top:0;line-height:50px;font:700 14px Manrope">${n} entrou na turma</span><span style="position:absolute;right:14px;line-height:50px;color:#3D6B4A;font-weight:800">✓</span>`;$('toasts').appendChild(d)});
+const TO=[...$('toasts').children];
+// ---- confete (determinístico)
+const CF=[...Array(70)].map((_,i)=>{const r=(n)=>{const x=Math.sin(i*127.1+n*311.7)*43758.5453;return x-Math.floor(x)};
+  const d=document.createElement('i');d.style.cssText=`position:absolute;width:${14+r(1)*14}px;height:${22+r(2)*14}px;background:${['#D4AE5A','#6E2438','#F4EFE4','#3D6B4A','#9C372D'][i%5]};border-radius:3px`;$('conf').appendChild(d);return {d,x:r(3)*1080,v:600+r(4)*700,w:r(5)*60,ph:r(6)*6,rot:r(7)*720,dl:r(8)*.5}});
+// ---- legendas
+const CHUNKS=[];LN.forEach((l,li)=>{const ws=l.words;let cl=[],cls=[];ws.forEach(w=>{cl.push(w);if(/[.!?:,]$/.test(w.w)){cls.push(cl);cl=[]}});if(cl.length)cls.push(cl);
+  cls.forEach(c=>{const n=c.length,k=Math.ceil(n/3);let i=0;for(let j=0;j<k;j++){const sz=Math.ceil((n-i)/(k-j));const g=c.slice(i,i+sz);i+=sz;CHUNKS.push({li,g,a:g[0].a,b:null})}})});
+CHUNKS.forEach((c,i)=>{const n=CHUNKS[i+1];c.b=(n&&n.li===c.li)?n.g[0].a:LN[c.li].end+.12});
+let capKey='';
+function caption(t){
+  const c=CHUNKS.find(c=>t>=c.a-.02&&t<c.b); const el=$('cap');
+  if(!c){el.style.display='none';return} el.style.display='block';
+  const act=c.g.findIndex((w,i)=>t>=w.a&&(i===c.g.length-1||t<c.g[i+1].a));
+  const key=CHUNKS.indexOf(c)+':'+act; if(key!==capKey){capKey=key;
+    el.innerHTML='<span class="pill">'+c.g.map((w,i)=>`<span class="${i===act?'on':''}">${w.w}</span>`).join(' ')+'</span>'}
+  const k=eob(P(t,c.a-.02,.18)); el.style.transform=`scale(${.92+.08*k})`;
+}
+const bgWipe=(el,a)=>{const p=eio(P(tt,a,.45));el.style.transform=`translateY(${(1-p)*100}%)`;el.style.display=p<=0?'none':'block'};
+let tt=0;
+const IMGS=[...document.querySelectorAll('img')];
+window.ready=Promise.all([document.fonts.ready,...IMGS.map(i=>i.decode().catch(()=>{}))]);
+
+function setT(t){
+  tt=t;
+  bgWipe($('bgB'),4.1); bgWipe($('bgE'),E.swap_inv-.3); bgWipe($('bgF'),E.swap_cta-.3);
+  $('bgA').style.display='block';
+  // ---------- A
+  const aOut=eio(P(t,4.15,.4)); $('A').style.display=t<4.7?'block':'none';
+  $('A').style.transform=`translateY(${-aOut*1900}px)`;
+  AW.forEach((w,i)=>{const p=pp(t,.35+i*.12,.5);w.style.opacity=C(p*1.4);w.style.transform=`translateY(${(1-p)*60}px) scale(${.7+.3*p})`});
+  $('At').style.fontSize='112px';
+  AV.forEach((d,i)=>{const p=pp(t,.9+i*.28,.55);d.style.opacity=C(p*2);d.style.transform=`scale(${p}) rotate(${(1-p)*-25+Math.sin(t*3+i)*2.2}deg)`});
+  // ---------- celular
+  const ph=$('phone'); const inP=t>=E.phone_in-.1&&t<E.swap_cta+.7; ph.style.display=inP?'block':'none';
+  if(inP){
+    let y=L(2100,400,eob(P(t,E.phone_in,.85))); if(t>=E.swap_cta-.05) y+=eio(P(t,E.swap_cta-.05,.6))*1600;
+    const rot=t<8.2?0:Math.sin((t-8.2)*.9)*1.6;
+    ph.style.top=(y+(t>5.5?Math.sin(t*2)*7:0))+'px'; ph.style.transform=`rotate(${rot}deg)`;
+    const sw=[[0,0],[E.swap_pin,1],[E.swap_quiz,2],[E.swap_rank,3],[E.swap_inv,4]];
+    let cur=0;sw.forEach(([a,i])=>{if(t>=a)cur=i});
+    for(let i=0;i<5;i++){const el=$('u'+i);let o=0,ty=0;
+      if(i===cur){const ap=i===0?1:eo(P(t,sw[i][0],.3));o=ap;ty=(1-ap)*50}
+      else if(i===cur-1&&P(t,sw[cur][0],.35)<1)o=1;
+      el.style.opacity=o;el.style.transform=`translateY(${ty}px) scale(1.9222)`;el.style.zIndex=i===cur?2:1}
+  }
+  // etiqueta
+  const tg=$('tag');const tp=pp(t,E.swap_pin+.2,.5)*(1-P(t,E.swap_cta-.2,.3));tg.style.opacity=C(tp*2);tg.style.transform=`rotate(7deg) scale(${tp})`;
+  tg.style.display=t>=E.swap_pin&&t<E.swap_cta?'block':'none';
+  // ---------- comentários fixados
+  [['p1','b1',E.c1],['p2','b2',E.c2],['p3','b3',E.c3],['p4','b4',E.c4]].forEach(([p,b,a])=>{
+    const k=pp(t,a,.45);$(p).style.opacity=C(k*2);$(p).style.transform=`scale(${k})`;
+    $(b).style.opacity=C(k*2);$(b).style.transform=`translateY(${(1-k)*16}px) scale(${.7+.3*k})`;$(b).style.transformOrigin='20px 100%'});
+  const kb=pp(t,E.type,.4);$('b5').style.opacity=C(kb*2);$('b5').style.transform=`translateY(${(1-kb)*20}px)`;
+  const typed='Beto, vai estudar kkkk';const n=Math.floor(C((t-E.type-.3)/(E.c5-E.type-.4))*typed.length);$('b5t').textContent=typed.slice(0,Math.max(0,n))+(t<E.c5?'|':'');
+  if(t>=E.c5){$('b5').style.background='#6E2438';$('b5').style.border='2px solid #6E2438';$('b5').style.color='#F4EFE4';$('b5').querySelector('b').style.color='#E9E0CF';$('b5').querySelector('b').textContent='Lari (você)'}
+  else{$('b5').style.background='#fff';$('b5').style.border='2px dashed #6E2438';$('b5').style.color='#14251F';$('b5').querySelector('b').style.color='#56635B';$('b5').querySelector('b').textContent='Você · escrevendo…'}
+  const sk=$('skk');const ks=pp(t,E.c1+.15,.4)*(1-P(t,E.c1+1.6,.25));sk.style.display=ks>0?'block':'none';sk.style.transform=`rotate(-8deg) scale(${ks})`;
+  // ---------- quiz
+  const sel=t>=E.tap; $('o1').style.background=sel?'#DCE8D8':'var(--card)'; $('o1').style.borderColor=sel?'#3D6B4A':'var(--line)';
+  $('ck').style.opacity=sel?C((t-E.tap)/.15):0; $('okt').style.opacity=t>=E.correct?eo(P(t,E.correct,.3)):0;
+  const sp=$('spt');const ps=pp(t,E.correct,.5)*(1-P(t,E.correct+1.0,.25));sp.style.display=ps>0?'block':'none';sp.style.transform=`rotate(10deg) scale(${ps})`;
+  // ---------- ranking
+  const jp=eio(P(t,E.jump,.7));
+  ROWS.forEach(r=>{const idx=L(r.i,FINAL[r.k],jp);r.d.style.top=(112+idx*70)+'px';
+    let pts=r.p+(r.k==='lari'?30*jp:0);r.d.querySelector('.pt').textContent=Math.round(pts);
+    r.d.querySelector('.n').textContent=Math.round(idx)+1;
+    const glow=r.k==='lari'&&t>=E.jump;r.d.style.background=glow?'#F6E7B8':'var(--card)';r.d.style.borderColor=glow?'#D4AE5A':'var(--line)';
+    let dx=0;if(r.k==='beto'&&t>=E.beto){const q=t-E.beto;dx=Math.sin(q*40)*5*(q<1.6?1:0);r.d.style.background=t>=E.revolt-.1?'#F2D5D0':'var(--card)'}
+    r.d.style.transform=`translateX(${dx}px) scale(${r.k==='lari'&&t>=E.jump?1+.04*Math.sin(P(t,E.jump,.8)*Math.PI):1})`;
+    r.d.style.zIndex=r.k==='lari'?3:1});
+  const s1=$('s1st');const k1=pp(t,E.jump+.3,.5)*(1-P(t,E.jump+1.9,.25));s1.style.display=k1>0?'block':'none';s1.style.transform=`rotate(-6deg) scale(${k1})`;s1.style.top='1330px';s1.style.left='20px';
+  const sb=$('sbt');const kb2=pp(t,E.revolt,.5)*(1-P(t,E.revolt+1.5,.25));sb.style.display=kb2>0?'block':'none';sb.style.transform=`rotate(-5deg) scale(${kb2})`;sb.style.top='1455px';sb.style.left='520px';
+  // confete
+  const cq=t-E.jump-.15;CF.forEach(c=>{const q=cq-c.dl;if(q<0||q>2.6){c.d.style.display='none';return}c.d.style.display='block';
+    c.d.style.transform=`translate(${c.x+Math.sin(q*4+c.ph)*c.w}px,${-60+q*c.v+q*q*260}px) rotate(${c.rot*q}deg)`});
+  // ---------- convite
+  [E.j1,E.j2,E.j3].forEach((a,i)=>{const k=pp(t,a,.45);TO[i].style.top=(466+i*60)+'px';TO[i].style.opacity=C(k*2);TO[i].style.transform=`translateX(${(1-k)*80}px) scale(${.9+.1*k})`});
+  // ---------- CTA
+  const inF=t>=E.swap_cta-.3;$('F').style.display=inF?'block':'none';
+  if(inF){const lp=eo(P(t,E.swap_cta+.1,.5));$('logoW').style.opacity=lp;$('logoW').style.transform=`translateY(${(1-lp)*-30}px)`;
+    FW.forEach((w,i)=>{const p=pp(t,E.swap_cta+.2+i*.12,.5);w.style.opacity=C(p*1.5);w.style.transform=`translateY(${(1-p)*50}px) scale(${.8+.2*p})`});
+    FV.forEach((im,i)=>{const p=pp(t,E.swap_cta+.5+i*.1,.5);im.style.opacity=C(p*2);im.style.transform=`translateY(${(1-p)*60+Math.sin(t*5+i*1.2)*8}px) scale(${p})`});
+    const bp=pp(t,E.swap_cta+.9,.55);$('btn').style.opacity=C(bp*2);$('btn').style.transform=`translateY(${(1-bp)*60}px) scale(${1+(t>E.swap_cta+1.6?.025*Math.sin((t-E.swap_cta-1.6)*9):0)})`;
+    $('url').style.opacity=eo(P(t,E.swap_cta+1.3,.4));$('foot').style.opacity=eo(P(t,E.swap_cta+1.6,.4))}
+  caption(t);
+}
+window.setT=setT;
+</script></body></html>
