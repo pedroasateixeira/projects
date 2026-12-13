@@ -7,7 +7,7 @@ const GBStory=(()=>{
   const C={verde:"#14251F",bege:"#E9E0CF",vinho:"#6E2438",salvia:"#879487",dourado:"#B89A5A"};
   const SERIF='"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif';
   const SANS='Manrope,"Jost","Segoe UI",system-ui,sans-serif';
-  const SITE="pedroasateixeira.github.io/projects/galeria";
+  const SITE="galeriadebolso.com.br";
 
   const loadImg=(src,cors)=>new Promise((ok,fail)=>{ const i=new Image(); if(cors) i.crossOrigin="anonymous"; i.onload=()=>ok(i); i.onerror=fail; i.src=src; });
   const tint=(img,color,w)=>{ const h=Math.round(w*img.height/img.width), c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d"); g.drawImage(img,0,0,w,h); g.globalCompositeOperation="source-in"; g.fillStyle=color; g.fillRect(0,0,w,h); return c; };

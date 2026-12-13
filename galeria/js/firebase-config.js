@@ -6,7 +6,7 @@
 /* Endereços servidos pelo Firebase Hosting. Neles o login usa o próprio endereço
    (mais confiável no iPhone, que bloqueia cookies de outros sites). Ao ligar um
    domínio próprio no Hosting, inclua-o aqui. */
-const GB_HOSTING=["galeria-de-bolso.web.app","galeria-de-bolso.firebaseapp.com"];
+const GB_HOSTING=["galeria-de-bolso.web.app","galeria-de-bolso.firebaseapp.com","galeriadebolso.com.br","www.galeriadebolso.com.br"];
 const GB_NO_HOSTING=typeof location!=="undefined"&&GB_HOSTING.includes(location.hostname);
 
 const GB_FIREBASE={
