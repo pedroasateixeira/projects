@@ -30,7 +30,7 @@ test.describe("acessibilidade", () => {
     });
   }
 
-  for (const doc of ["privacidade.html", "termos.html"]) {
+  for (const doc of ["privacidade.html", "termos.html", "excluir-conta.html"]) {
     test(doc, async ({ page }) => {
       await page.goto(doc);
       expect(await auditar(page)).toEqual([]);

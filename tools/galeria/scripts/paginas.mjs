@@ -76,6 +76,7 @@ function principal() {
 <url><loc>${BASE}</loc><changefreq>daily</changefreq></url>
 <url><loc>${BASE}privacidade.html</loc></url>
 <url><loc>${BASE}termos.html</loc></url>
+<url><loc>${BASE}excluir-conta.html</loc></url>
 </urlset>
 `);
   arquivos.set(path.join(APP, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);

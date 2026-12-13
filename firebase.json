@@ -6,6 +6,7 @@
     "cleanUrls": false,
     "trailingSlash": false,
     "rewrites": [
+      { "source": "/.well-known/assetlinks.json", "destination": "/assetlinks.json" },
       { "source": "/api/registrarAviso", "function": { "functionId": "registrarAviso", "region": "southamerica-east1" } },
       { "source": "/api/registrarErro", "function": { "functionId": "registrarErro", "region": "southamerica-east1" } }
     ],
