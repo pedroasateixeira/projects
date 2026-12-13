@@ -4,8 +4,8 @@
   "avatares": [
     { "id": "mona-lisa", "obra": "mona-lisa", "nome": "Mona Lisa", "grupo": "retratos", "recorte": [0.42, 0.205, 0.40] },
     { "id": "moca-perola", "obra": "moca-perola", "nome": "Moça com Brinco de Pérola", "grupo": "retratos", "recorte": [0.43, 0.40, 0.46] },
-    { "id": "platao", "obra": "escola-atenas", "nome": "Platão", "grupo": "retratos", "recorte": [0.4935, 0.456, 0.046] },
-    { "id": "aristoteles", "obra": "escola-atenas", "nome": "Aristóteles", "grupo": "retratos", "recorte": [0.535, 0.452, 0.044] },
+    { "id": "platao", "obra": "escola-atenas", "nome": "Platão", "grupo": "retratos", "recorte": [0.4948, 0.4523, 0.034] },
+    { "id": "aristoteles", "obra": "escola-atenas", "nome": "Aristóteles", "grupo": "retratos", "recorte": [0.5347, 0.4476, 0.034] },
     { "id": "dama-arminho", "obra": "dama-arminho", "nome": "Dama com Arminho", "grupo": "retratos", "recorte": [0.55, 0.25, 0.34] },
     { "id": "durer", "obra": "autorretrato-durer-1500", "nome": "Dürer", "grupo": "retratos", "recorte": [0.50, 0.29, 0.42] },
     { "id": "rembrandt", "obra": "autorretrato-dois-circulos", "nome": "Rembrandt", "grupo": "retratos", "recorte": [0.42, 0.24, 0.30] },

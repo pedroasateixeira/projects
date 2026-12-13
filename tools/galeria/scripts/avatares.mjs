@@ -46,8 +46,14 @@ async function recortar(buf, recorte) {
   return { out, ladoFonte: c.width };
 }
 
-/* Imagem grande da obra no Commons: o original, ou a miniatura de 3840 px se for pesado demais. */
+/* Imagem grande da obra no Commons: o original, ou a miniatura de 3840 px se for pesado demais.
+   Espera um pouco entre um download e outro: o Commons recusa (429) pedidos seguidos de originais. */
+const espera = ms => new Promise(r => setTimeout(r, ms));
+let ultimo = 0;
 async function original(titulo) {
+  const falta = ultimo + 4000 - Date.now();
+  if (falta > 0) await espera(falta);
+  ultimo = Date.now();
   const info = await infoArquivo(titulo, 3840);
   if (!info) throw new Error("arquivo não encontrado no Commons");
   const url = info.size && info.size <= MAX_ORIGINAL ? info.url : info.thumburl || info.url;
