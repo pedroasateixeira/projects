@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;src:url(assets/fonts/cormorant-garamond.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;src:url(assets/fonts/cormorant-garamond-italic.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:200 800;src:url(assets/fonts/manrope.woff2) format("woff2")}
+:root{--ink:#14251F;--paper:#E9E0CF;--wine:#6E2438;--gold:#D4AE5A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+.scene{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.serif{font-family:"Cormorant Garamond",serif}
+.sans{font-family:"Manrope",sans-serif}
+.words{position:absolute;left:60px;right:60px;text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:var(--paper);line-height:1.06}
+.words .ln{display:block;white-space:nowrap}
+.words .w{display:inline-block;margin:0 .13em;will-change:transform,opacity,filter}
+.words .gold{color:var(--gold)}
+.fit{position:absolute;max-width:860px;max-height:1080px;width:auto;height:auto;border:20px solid #B8923F;box-shadow:0 0 0 6px #8a6a28,0 50px 120px rgba(0,0,0,.6);left:50%;top:50%}
+.phone{position:absolute;width:640px;left:220px;top:0;padding:14px;border-radius:78px;background:#0c0c0c;box-shadow:0 60px 120px rgba(20,37,31,.45),0 0 0 3px #2a2a2a;transform-origin:50% 40%}
+.phone .scr{position:relative;width:612px;height:1327px;border-radius:64px;overflow:hidden;background:var(--paper)}
+.phone .scr img{position:absolute;left:0;top:0;width:612px;height:1327px;object-fit:cover}
+.card{position:absolute;border:14px solid #B8923F;box-shadow:0 0 0 4px #8a6a28,0 40px 80px rgba(20,37,31,.4);background:#000}
+.card img{display:block;width:100%}
+.call{position:absolute;left:40px;right:40px;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:112px;line-height:1.02;color:var(--ink)}
+.call em{color:var(--wine);font-weight:500}
+#grain{position:absolute;inset:0;background:url(assets/grain.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+</style></head><body>
+<div id="stage">
+
+<!-- CENA 1: gancho -->
+<div id="s1" class="scene">
+  <img id="s1bg" class="abs" src="assets/obras/noite-estrelada.webp" style="left:-300px;top:0;height:1920px;width:auto">
+  <div class="abs" style="inset:0;background:linear-gradient(rgba(14,26,21,.72),rgba(14,26,21,.82))"></div>
+  <div id="w1" class="words" style="top:500px;font-size:132px"></div>
+</div>
+
+<!-- CENA 2: pinturas piscando + virada -->
+<div id="s2" class="scene">
+  <img id="s2bg" class="abs" style="left:-200px;top:-100px;width:1480px;height:2120px;object-fit:cover;filter:blur(46px) brightness(.45) saturate(1.2)">
+  <div class="abs" id="s2dark" style="inset:0;background:#0E1A15;opacity:0"></div>
+  <img id="s2fr" class="fit">
+  <div id="s2flash" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+  <div id="t2a" class="abs serif" style="left:40px;right:40px;top:300px;text-align:center;font-style:italic;font-size:100px;color:var(--paper);text-shadow:0 6px 40px rgba(0,0,0,.7);font-weight:500">Você já viu todas essas.</div>
+  <div id="w2" class="words" style="top:640px;font-size:150px"></div>
+</div>
+
+<!-- CENA 3 e 4: o app -->
+<div id="s3" class="scene" style="background:radial-gradient(ellipse at 50% 30%,#F4EFE4 0%,#E9E0CF 55%,#DED3BE 100%)">
+  <img id="logoV" class="abs" src="assets/logo-verde.png" style="left:420px;top:210px;width:240px">
+  <div id="w3" class="words" style="top:430px;font-size:136px;color:var(--ink);font-style:normal;font-weight:600;line-height:1"></div>
+  <div id="sub3" class="abs sans" style="left:0;right:0;top:760px;text-align:center;font-size:46px;color:#56635B;font-weight:500;letter-spacing:.01em">com a história por trás de cada uma</div>
+  <div id="call1" class="call" style="top:360px">A <em>história</em><br>de cada obra</div>
+  <div id="call2" class="call" style="top:360px"><em>187</em> obras<br>no acervo</div>
+  <div id="call3" class="call" style="top:360px">Sete <em>séculos</em><br>de arte</div>
+  <div id="cardL" class="card" style="width:330px;left:-120px;top:1180px"><img src="assets/obras/o-grito.webp"></div>
+  <div id="cardR" class="card" style="width:300px;left:900px;top:1000px"><img src="assets/obras/moca-perola.webp"></div>
+  <div id="phone" class="phone"><div class="scr">
+    <img id="p0" src="assets/s-hoje.png"><img id="p1" src="assets/s-ficha.png"><img id="p2" src="assets/s-acervo.png"><img id="p3" src="assets/s-epocas.png">
+  </div></div>
+</div>
+
+<!-- CENA 5: chamada -->
+<div id="s5" class="scene" style="background:radial-gradient(ellipse at 50% 35%,#8A3047 0%,#6E2438 50%,#4C1626 100%)">
+  <img id="logoW" class="abs" src="assets/logo.png" style="left:380px;top:250px;width:320px">
+  <div id="w5" class="words" style="top:650px;font-size:146px;font-style:normal;font-weight:600;line-height:1"></div>
+  <div id="sub5" class="abs sans" style="left:80px;right:80px;top:1000px;text-align:center;color:rgba(233,224,207,.9);font-size:46px;font-weight:500;line-height:1.35">Uma pintura e a história<br>por trás dela, no seu celular.</div>
+  <div id="rule" class="abs" style="left:440px;width:200px;height:3px;top:1150px;background:var(--gold)"></div>
+  <div id="btn" class="abs sans" style="left:100px;right:100px;top:1220px;height:128px;border-radius:64px;background:var(--paper);color:var(--wine);font-weight:800;font-size:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(0,0,0,.35)">Cadastre-se pelo link na bio</div>
+  <div id="url" class="abs sans" style="left:0;right:0;top:1385px;text-align:center;color:rgba(233,224,207,.85);font-size:34px;font-weight:500;letter-spacing:.02em">pedroasateixeira.github.io/projects/galeria</div>
+</div>
+<div id="grain"></div>
+</div>
+<script>
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,d)=>C((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eob=x=>{const c1=1.3,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const L=(a,b,x)=>a+(b-a)*x;
+const $=id=>document.getElementById(id);
+const ART=["mona-lisa","o-grito","moca-perola","noite-estrelada","o-beijo","as-meninas","almoco-remadores","girassois-van-gogh"].map(n=>"assets/obras/"+n+".webp");
+
+function mk(el,lines,goldLast){
+  const ws=[];
+  lines.forEach((ln,i)=>{const d=document.createElement("span");d.className="ln";
+    ln.forEach((w,j)=>{const s=document.createElement("span");s.className="w";s.textContent=w;
+      if(goldLast&&i===lines.length-1&&j===ln.length-1)s.classList.add("gold");d.appendChild(s);ws.push(s)});el.appendChild(d)});
+  return ws;
+}
+const W1=mk($("w1"),[["Quando","foi","a"],["última","vez","que"],["você","parou","para"],["olhar","uma"],["pintura?"]],true);
+const W2=mk($("w2"),[["Mas","você"],["sabe","o","que"],["elas","escondem?"]],true);
+const W3=mk($("w3"),[["Uma","obra","de","arte"],["por","dia."]],false);
+const W5=mk($("w5"),[["Receba","a","obra"],["do","dia."]],false);
+// destaques
+W1[W1.length-1].style.fontSize="190px";
+W2[W2.length-1].style.fontSize="170px";
+W3[W3.length-1].style.color="#6E2438";W3[W3.length-1].style.fontStyle="italic";W3[W3.length-2].style.fontStyle="italic";W3[W3.length-2].style.color="#6E2438";
+W5[W5.length-1].style.color="#D4AE5A";W5[W5.length-1].style.fontStyle="italic";
+function rv(ws,t,start,gap,dur,dy=46,blur=14){ws.forEach((w,i)=>{const p=eo(P(t,start+i*gap,dur));
+  w.style.opacity=p;w.style.transform=`translateY(${(1-p)*dy}px) scale(${.96+.04*p})`;w.style.filter=blur?`blur(${(1-p)*blur}px)`:"none";});}
+const show=(el,on)=>{el.style.display=on?"block":"none"};
+const IMGS=[...document.querySelectorAll("img")];
+window.ready=Promise.all([document.fonts.ready,...IMGS.map(i=>i.decode().catch(()=>{}))]);
+ART.forEach(s=>{const i=new Image();i.src=s;i.decode().catch(()=>{})});
+
+function setT(t){
+  // ---------- Cena 1 (0 - 2.5)
+  show($("s1"),t<2.5);
+  if(t<2.5){
+    const k=t/2.5; $("s1bg").style.transform=`scale(${1.12+.2*k})`;
+    rv(W1,t,.2,.12,.5);
+    const last=W1[W1.length-1]; const p=eo(P(t,.2+10*.12,.6)); last.style.transform=`translateY(${(1-p)*46}px) scale(${.9+.1*p})`;
+    $("w1").style.transform=`scale(${1+.02*k})`;
+  }
+  // ---------- Cena 2 (2.5 - 6.0)
+  const in2=t>=2.5&&t<6.05; show($("s2"),in2);
+  if(in2){
+    const fl=t<4.5; const idx=Math.min(7,Math.floor((t-2.5)/.25));
+    const u=fl?((t-2.5)%.25)/.25:1;
+    const src=ART[idx]; if($("s2fr").dataset.s!==src){$("s2fr").src=src;$("s2bg").src=src;$("s2fr").dataset.s=src}
+    // painting punch
+    let sc=fl?(1.07-.07*eo(Math.min(1,u*2.2))):1;
+    let op=1,dark=0;
+    if(t>=4.5){const q=eio(P(t,4.5,.7)); sc=1-.12*q; op=1-q; dark=.55*q+.2;}
+    $("s2fr").style.transform=`translate(-50%,-50%) scale(${sc}) translateY(${fl?0:0}px)`;
+    $("s2fr").style.opacity=op;
+    $("s2dark").style.opacity=dark;
+    $("s2flash").style.opacity=fl?Math.max(0,.55*(1-u*3.5)):0;
+    // texto superior
+    const a=eo(P(t,2.55,.35))*(t<4.45?1:1-P(t,4.45,.25));
+    $("t2a").style.opacity=a; $("t2a").style.transform=`translateY(${(1-eo(P(t,2.55,.35)))*30}px)`;
+    // virada
+    rv(W2,t,4.6,.14,.5);
+    const last=W2[W2.length-1]; const p=eo(P(t,4.6+4*.14,.7)); last.style.transform=`translateY(${(1-p)*46}px) scale(${.88+.12*p})`;
+  }
+  // ---------- Cena 3 e 4 (5.9 - 12.9)
+  const in3=t>=5.9&&t<12.95; show($("s3"),in3);
+  if(in3){
+    const r=eio(P(t,5.9,.4))*1900; $("s3").style.clipPath=t<6.3?`circle(${r}px at 50% 52%)`:"none";
+    // logo + titulo
+    const lp=eo(P(t,6.15,.45)); $("logoV").style.opacity=lp; $("logoV").style.transform=`translateY(${(1-lp)*-30}px)`;
+    // headline sai em 9.3
+    const out=eio(P(t,9.25,.4));
+    rv(W3,t,6.3,.1,.5);
+    $("w3").style.opacity=1-out; $("w3").style.transform=`translateY(${-out*60}px)`;
+    const sp=eo(P(t,7.1,.5)); $("sub3").style.opacity=sp*(1-out); $("sub3").style.transform=`translateY(${(1-sp)*24-out*60}px)`;
+    // logo some para dar lugar aos textos
+    $("logoV").style.opacity=lp*(1-eio(P(t,9.25,.35)));
+    // celular
+    const enter=eob(P(t,6.45,.95)); let y=L(1990,860,enter);
+    const up=eio(P(t,9.3,.6)); y=L(y,760,up)+ (t>7.6?Math.sin((t-7.6)*2.2)*10:0);
+    const rot=t<9.3?0:L(-2.5,2.5,P(t,9.4,3.1));
+    $("phone").style.top=y+"px"; $("phone").style.transform=`rotate(${rot}deg) scale(${L(1,1.04,P(t,9.4,3.1))})`;
+    // telas do celular (troca com deslize)
+    const sw=[[0,0],[9.55,1],[10.55,2],[11.55,3]];
+    let cur=0; sw.forEach(([a,i])=>{if(t>=a)cur=i});
+    for(let i=0;i<4;i++){
+      const el=$("p"+i); let o=0,ty=0;
+      if(i===cur){const ap=i===0?1:eo(P(t,sw[i][0],.3)); o=1; ty=(1-ap)*60; if(i>0)o=ap}
+      else if(i<cur){o=(i===cur-1&&P(t,sw[cur][0],.35)<1)?1:0}
+      el.style.opacity=o; el.style.transform=`translateY(${ty}px)`; el.style.zIndex=i===cur?2:1;
+    }
+    // chamadas
+    [[9.5,10.55,"call1"],[10.5,11.55,"call2"],[11.5,12.55,"call3"]].forEach(([a,b,id])=>{
+      const e=$(id); const ip=eo(P(t,a+.05,.35)); const op=P(t,b-.25,.25);
+      e.style.opacity=t<a?0:ip*(1-op)*(id==="call3"?(1-P(t,12.45,.3)):1); e.style.transform=`translateY(${(1-ip)*50-op*30}px)`;
+    });
+    // cards flutuantes
+    const cp=eo(P(t,9.6,.7)), cout=eio(P(t,12.3,.5));
+    $("cardL").style.opacity=cp; $("cardL").style.transform=`translate(${(1-cp)*-200+cout*-200}px,${Math.sin(t*1.6)*14}px) rotate(${-9+Math.sin(t*1.1)*2}deg)`;
+    $("cardR").style.opacity=cp; $("cardR").style.transform=`translate(${(1-cp)*200+cout*200}px,${Math.cos(t*1.4)*14}px) rotate(${8+Math.cos(t*1.2)*2}deg)`;
+    if(t<9.6){$("cardL").style.opacity=0;$("cardR").style.opacity=0}
+    // saída do celular para a chamada final
+    if(t>12.35){const o=eio(P(t,12.35,.55)); $("phone").style.top=(y+o*1300)+"px";}
+  }
+  // ---------- Cena 5 (12.5 - 15)
+  const in5=t>=12.4; show($("s5"),in5);
+  if(in5){
+    const r=eio(P(t,12.4,.55))*2400; $("s5").style.clipPath=`circle(${r}px at 50% 100%)`;
+    const lp=eo(P(t,12.8,.5)); $("logoW").style.opacity=lp; $("logoW").style.transform=`translateY(${(1-lp)*-24}px) scale(${.94+.06*lp})`;
+    rv(W5,t,12.95,.12,.5);
+    const rp=eo(P(t,13.5,.5)); $("rule").style.opacity=rp; $("rule").style.transform=`scaleX(${rp})`;
+    const bp=eob(P(t,13.6,.6)); $("btn").style.opacity=C(bp*2); $("btn").style.transform=`translateY(${(1-bp)*60}px) scale(${1+(t>14.2?.02*Math.sin((t-14.2)*9):0)})`;
+    const up=eo(P(t,14.0,.5)); $("url").style.opacity=up; const sb=eo(P(t,13.45,.5)); $("sub5").style.opacity=sb; $("sub5").style.transform=`translateY(${(1-sb)*30}px)`;
+  }
+}
+window.setT=setT;
+</script></body></html>
