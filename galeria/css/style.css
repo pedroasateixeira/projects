@@ -49,10 +49,10 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:600;line-height:1.08;text-wrap:ba
 /* Barra inferior flutuante (manual, p. 14): cinco destinos, vidro só no controle. */
 body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:50;width:min(420px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:999px;background:rgba(244,239,228,.86);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(20,37,31,.12);box-shadow:0 14px 40px -12px rgba(20,37,31,.35)}
-.tabbar a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;min-height:56px;border-radius:999px;text-decoration:none;color:var(--ink);opacity:.74;font:600 12px/1 var(--f-label);letter-spacing:0;text-align:center;transition:color .2s var(--ease) .06s,opacity .2s var(--ease) .06s,background .25s var(--ease)}
+.tabbar a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;min-height:56px;border-radius:999px;text-decoration:none;color:var(--ink);opacity:.74;font:600 12px/1 var(--f-label);letter-spacing:0;text-align:center;transition:color .2s var(--ease) .1s,opacity .2s var(--ease) .1s,background .25s var(--ease)}
 .tabbar a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a:hover{opacity:1}
-.tabbar a[aria-current="true"]{color:#F4EFE4;opacity:1;transition-delay:.17s}   /* clareia quando a tinta chega */
+.tabbar a[aria-current="true"]{color:#F4EFE4;opacity:1;transition-delay:.2s}   /* clareia quando a tinta chega */
 .tabbar:not(.tinta) a[aria-current="true"]{background:var(--vinho)}             /* antes do script, ou sem ele */
 .tabbar a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* tinta líquida atrás da aba escolhida (js/views.js) */
