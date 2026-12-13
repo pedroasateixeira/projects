@@ -86,3 +86,15 @@ test.describe("com imagens", () => {
     });
   });
 });
+
+test("crédito da imagem leva o link da licença (CC BY-SA e CC0 exigem)", async ({ page }) => {
+  await visitante(page);
+  await page.goto("./#obra-batalha-avai");
+  const c = page.locator("#viewer .p-credit");
+  await expect(c).toContainText("Halley Pacheco de Oliveira");
+  await expect(c).toContainText("imagem redimensionada");
+  await expect(c.locator('a[rel~="license"]')).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/3.0/deed.pt");
+  await page.goto("./#obra-mona-lisa");
+  await page.reload();
+  await expect(page.locator("#viewer .p-credit")).toContainText("Domínio público");
+});

@@ -92,6 +92,15 @@ function urlFor(res,want){
   if(res.orig&&res.ow&&res.ow<=3000) out.push(res.orig);
   return [...new Set(out)];
 }
+/* Crédito da imagem com o link da licença (CC BY-SA e CC0 pedem isso) e aviso de que a imagem foi redimensionada. */
+const LICENCAS={"CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/deed.pt","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/deed.pt","CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/deed.pt","CC0":"https://creativecommons.org/publicdomain/zero/1.0/deed.pt"};
+function creditoHtml(cr){
+  const partes=String(cr||"").split(" · ").map(esc), nomes=String(cr||"").split(" · ");
+  const i=nomes.findIndex(x=>LICENCAS[x]); if(i<0) return partes.join(" · ");
+  partes[i]=`<a href="${LICENCAS[nomes[i]]}" target="_blank" rel="noopener license">${partes[i]}</a>`+(/^CC BY/.test(nomes[i])?" (imagem redimensionada)":"");
+  return partes.join(" · ");
+}
+
 const ownImg=w=>typeof OWN_IMG!=="undefined"&&OWN_IMG[w.id]||null;
 async function imageFor(w){
   const own=ownImg(w); if(own) return {own:"img/obras/"+w.id,v:own.v};       // servida pelo próprio app: rápida e offline
@@ -256,7 +265,7 @@ function placardHTML(w){
     <h1 class="p-title">${esc(w.t)}</h1>
     ${w.o&&norm(w.o)!==norm(w.t)?`<p class="p-orig">${esc(w.o)}</p>`:`<p class="p-orig"></p>`}
     <dl class="p-meta"><dt>Data</dt><dd>${esc(w.y)}</dd><dt>Técnica</dt><dd>${esc(w.tech)}</dd><dt>Onde está</dt><dd>${esc(w.mus)}, ${esc(w.city)}</dd></dl>
-    ${ownImg(w)?`<p class="p-credit">Imagem: ${esc(ownImg(w).cr)} · <a href="${esc(ownImg(w).src)}" target="_blank" rel="noopener">ver fonte</a></p>`:""}
+    ${ownImg(w)?`<p class="p-credit">Imagem: ${creditoHtml(ownImg(w).cr)} · <a href="${esc(ownImg(w).src)}" target="_blank" rel="noopener">ver fonte</a></p>`:""}
     <div class="p-tags"><button class="tag" data-room="${p.id}" style="--c:${p.wall}"><i></i>${esc(p.name)}</button><button class="tag" data-theme-go="${esc(w.th)}">${esc(w.th[0].toUpperCase()+w.th.slice(1))}</button><button class="tag" data-artist="${w.a}">Mais de ${esc(a.name.split(",")[0])}</button></div>
     <div class="p-actions">
       <button class="btn seal" data-fav="${w.id}" aria-pressed="${FAV.has(w.id)}"><span class="wax">${ICON.seal}</span><span class="fav-t">${FAV.has(w.id)?"Obra guardada":"Guardar obra"}</span></button>
