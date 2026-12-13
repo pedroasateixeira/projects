@@ -28,6 +28,8 @@ footer{display:none} html[data-view="ajustes"] footer{display:block}
 html.first-run #welcome[hidden]{display:flex!important}
 html.booting main{visibility:hidden}
 html{scroll-behavior:smooth}
+/* o Android pinta um retângulo azul em todo toque; o foco e o estado "ativo" já têm o desenho do app */
+*{-webkit-tap-highlight-color:transparent}
 section[id],#room{scroll-margin-top:16px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--f-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
