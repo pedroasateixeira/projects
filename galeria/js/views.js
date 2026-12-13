@@ -67,7 +67,8 @@ const GBViews=(()=>{
     const de=bar&&bar.querySelector('a[aria-current="true"]');
     document.querySelectorAll(".tabbar a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+ENTRY[v]?"true":"false"));
     const para=bar&&bar.querySelector('a[aria-current="true"]');
-    if(para) escorrer(antes?de:null,para); else if(tinta) bar.classList.remove("tinta");   // Ajustes: nenhuma aba
+    if(para){ if(v!==antes) escorrer(antes?de:null,para); }   // a mesma tela de novo (ex.: o "voltar" para Hoje) não corta a tinta
+    else if(tinta) bar.classList.remove("tinta");   // Ajustes: nenhuma aba
     if(push) GBNav.after(()=>{ if(location.hash!=="#"+ENTRY[v]) history_(v); });
     if(scroll) window.scrollTo({top:0,behavior:"auto"});
     document.dispatchEvent(new CustomEvent("gb:tela",{detail:{tela:v,antes,pedido:name}}));

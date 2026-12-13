@@ -200,6 +200,19 @@ test("a tinta vinho fica embaixo da aba escolhida e escorre até a próxima", as
   await expect(page.locator('.tabbar a[aria-current="true"]')).toHaveCount(0);
 });
 
+test("voltar para Hoje: a tinta escorre inteira, não só a gotinha", async ({ page }) => {
+  await visitante(page);
+  await page.goto("./");
+  await page.click('.tabbar a[href="#favoritas"]');
+  await expect.poll(() => animando(page)).toBe(0);
+  await page.click('.tabbar a[href="#hoje"]');
+  await page.waitForTimeout(80);
+  expect(await page.evaluate(() => document.querySelector(".ink-m").getAnimations().length)).toBe(1);
+  await expect.poll(() => animando(page)).toBe(0);
+  expect(await tintaNaAba(page)).toBeLessThan(2);
+  await expect(page.locator('.tabbar a[href="#hoje"]')).toHaveAttribute("aria-current", "true");
+});
+
 test.describe("com movimento reduzido", () => {
   test.use({ reducedMotion: "reduce" });
   test("a tinta troca de aba sem escorrer", async ({ page }) => {

@@ -331,6 +331,8 @@ test("dono tira alguém e apaga a turma; quem é tirado perde o acesso na hora",
   await sheet.locator('[data-ts-ger="t1"]').click();
   await expect(sheet.locator(".ts-membros li")).toHaveCount(3);
   await expect(sheet.locator(".ts-membros li").first()).toContainText("Pedro (você)");
+  const caixa = await sheet.locator(".ts-membros .pav").first().boundingBox();     // foto redonda, não oval
+  expect(Math.abs(caixa.width - caixa.height)).toBeLessThan(1);
   await sheet.locator('[data-ts-tirar="u7"]').click();
   await expect(sheet.locator(".ts-membros li")).toHaveCount(2);
   expect(await banco(page, "turmas/t1/membros/u7")).toBeNull();
