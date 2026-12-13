@@ -14,8 +14,8 @@ function acervo() {
   if (!dir) throw new Error("acervo não encontrado (rode npm run copiar-acervo)");
   const ler = f => fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), "utf8") : "";
   const ctx = vm.createContext({});
-  vm.runInContext([ler("data.js"), ler("imagens.js") || "const OWN_IMG={};", ler("daily.js"),
-    ";this.__a={WORKS,ARTISTS,OWN_IMG,dayNum,workForDay};"].join("\n"), ctx);
+  vm.runInContext([ler("data.js"), ler("imagens.js") || "const OWN_IMG={};", ler("daily.js"), ler("avisos.js"),
+    ";this.__a={WORKS,ARTISTS,PERIODS,OWN_IMG,dayNum,workForDay,AVISOS:typeof AVISOS!=='undefined'?AVISOS:null};"].join("\n"), ctx);
   return (ACERVO = ctx.__a);
 }
 
@@ -65,6 +65,68 @@ function validarRegistro(b) {
 }
 const idDoToken = token => crypto.createHash("sha256").update(token).digest("hex").slice(0, 40);
 
+/* ---------- avisos variados (js/avisos.js, o mesmo motor do app) ---------- */
+/* O app conta que foi aberto: dia (número do dia local), sequência, época preferida, idade declarada
+   e as opções de aviso. Nada além disso fica guardado. */
+function validarVisita(b, agora = new Date()) {
+  if (!b || typeof b !== "object") return { erro: "corpo inválido" };
+  const token = b.token;
+  if (typeof token !== "string" || token.length < 20 || token.length > 4096 || /\s/.test(token)) return { erro: "token inválido" };
+  const hoje = Math.floor(agora.getTime() / 864e5);
+  if (!Number.isInteger(b.dia) || Math.abs(b.dia - hoje) > 1) return { erro: "dia inválido" };
+  const s = b.s == null ? 0 : b.s;
+  if (!Number.isInteger(s) || s < 0 || s > 10000) return { erro: "sequência inválida" };
+  const epoca = b.epoca == null ? null : b.epoca;
+  if (epoca !== null && !acervo().PERIODS.some(p => p.id === epoca)) return { erro: "época inválida" };
+  const bool = (x, d) => x == null ? d : x;
+  const menor = bool(b.menor, false), resgate = bool(b.resgate, true), turma = bool(b.turma, true);
+  if (![menor, resgate, turma].every(x => typeof x === "boolean")) return { erro: "opção inválida" };
+  return { ok: true, token, dados: { ultimaVisita: b.dia, s, epoca, menor, resgate, turma } };
+}
+/* Só conta abertura de modelos que existem. */
+function validarAbriu(b) {
+  const m = b && b.modelo;
+  if (typeof m !== "string" || !acervo().AVISOS.MODELOS.some(x => x.id === m)) return { erro: "modelo inválido" };
+  return { ok: true, modelo: m };
+}
+/* O FCM só aceita textos. */
+function paraFcm(m, extra = {}) {
+  const { OWN_IMG } = acervo();
+  const d = { title: m.title, body: m.body, url: m.url, tag: m.tag, obra: m.obra, modelo: m.id, ...extra };
+  if (m.tipo !== "turma" && OWN_IMG && OWN_IMG[m.obra]) d.image = `img/obras/og/${m.obra}.jpg`;
+  return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, String(v)]));
+}
+const enviadosHoje = (d, hoje) => d.enviados && d.enviados.dia === hoje ? (d.enviados.tipos || []) : [];
+/* Decide o aviso desta hora para um aparelho (d = documento avisos/{id}).
+   Devolve null ou {tipo, dados (para o FCM), mudanca (para o documento)}. */
+function avisoAgora(d, agora, pesos = {}, rand = Math.random) {
+  const { AVISOS } = acervo();
+  const hoje = diaNoFuso(agora, d.fuso), hora = local(agora, d.fuso).hora;
+  const ultimaVisita = Number.isInteger(d.ultimaVisita) ? d.ultimaVisita : null, env = enviadosHoje(d, hoje);
+  const tipo = AVISOS.plano({ hoje, hora, horaEscolhida: d.hora, ultimaVisita, enviados: env,
+    despedida: d.despedida != null && d.despedida > (ultimaVisita ?? -1), s: d.s, menor: d.menor === true,
+    resgate: d.resgate, exata: true });
+  if (!tipo) return null;
+  const m = AVISOS.escolher(tipo, { n: hoje, s: d.s || 0, k: ultimaVisita == null ? 1 : hoje - ultimaVisita, h: hora,
+    epoca: d.epoca || null, menor: d.menor === true }, { pesos, ultimo: d.ultimo || null, rand });
+  if (!m) return null;
+  const mudanca = { enviados: { dia: hoje, tipos: [...env, tipo] }, ultimo: m.id };
+  if (tipo === "despedida") mudanca.despedida = hoje;
+  return { tipo, modelo: m.id, dados: paraFcm(m), mudanca };
+}
+/* Alguém comentou na turma: aviso para um aparelho de outro membro, se cabe no dia. */
+function avisoTurma(d, agora, { quem, turma, obra }, pesos = {}, rand = Math.random) {
+  const { AVISOS, WORKS } = acervo();
+  if (!d.fuso || !fusoValido(d.fuso)) return null;
+  const hoje = diaNoFuso(agora, d.fuso), env = enviadosHoje(d, hoje);
+  if (!AVISOS.podeTurma({ turma: d.turma, enviados: env, ultimaVisita: d.ultimaVisita, hoje })) return null;
+  const w = WORKS.find(x => x.id === obra);
+  const m = AVISOS.escolher("turma", { n: hoje, w, quem: String(quem || "Alguém").slice(0, 40), turma: String(turma || "").slice(0, 40),
+    menor: d.menor === true }, { pesos, ultimo: d.ultimo || null, rand });
+  if (!m) return null;
+  return { tipo: "turma", modelo: m.id, dados: paraFcm(m), mudanca: { enviados: { dia: hoje, tipos: [...env, "turma"] }, ultimo: m.id } };
+}
+
 /* Erros de envio que significam "este aparelho não recebe mais": o token é apagado. */
 const TOKEN_MORTO = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);
 
@@ -100,4 +162,4 @@ function limparErro(b, ua) {
   return { mensagem: msg, pilha: s(b.s, 4000), tela, versao: s(b.v, 20), navegador: s(ua, 200) };
 }
 
-module.exports = { acervo, fusoValido, local, diaNoFuso, avisoDoDia, validarRegistro, idDoToken, TOKEN_MORTO, acaoBrevo, contatoBrevo, limparErro };
+module.exports = { validarVisita, validarAbriu, paraFcm, avisoAgora, avisoTurma, acervo, fusoValido, local, diaNoFuso, avisoDoDia, validarRegistro, idDoToken, TOKEN_MORTO, acaoBrevo, contatoBrevo, limparErro };

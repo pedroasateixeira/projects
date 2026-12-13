@@ -112,6 +112,10 @@ Para desligar as funções: GitHub → Settings → Secrets and variables → Ac
 2. Me mande a **chave pública** que aparece (é pública, pode ir no chat). Eu ligo `GB_SERVER`
    em `js/firebase-config.js` e quem já tinha o lembrete ligado passa para o aviso do servidor.
 
+Com o servidor ligado, os avisos ficam completos: mensagens variadas que aprendem quais funcionam
+melhor (coleção `avisos_stats`), o aviso das 21h para salvar a sequência, o aviso quando alguém
+comenta na turma, e a volta/despedida para quem sumiu. No máximo 2 avisos por dia por aparelho.
+
 ### C4. Cadastros na ferramenta de e-mail (Brevo)
 
 Só entram na lista pessoas que **aceitaram** receber novidades e **confirmaram o e-mail**.

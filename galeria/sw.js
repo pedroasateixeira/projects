@@ -1,11 +1,11 @@
 /* Service worker da Galeria de Bolso: modo offline e aviso diário. */
-importScripts("js/data.js","js/daily.js");
+importScripts("js/data.js","js/daily.js","js/avisos.js");
 
-const V="galeria-v20", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
+const V="galeria-v21", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
 const SHELL=["./","index.html","manifest.webmanifest","privacidade.html","termos.html",
   "css/style.css","css/fonts.css","css/doc.css","fonts/manrope.woff2","fonts/cormorant-garamond.woff2","fonts/cormorant-garamond-italic.woff2",
   "js/boot.js","js/erros.js","js/data.js","js/imagens.js","js/avatares.js","js/daily.js","js/storage.js","js/share.js","js/story.js","js/firebase-config.js","js/pwa.js","js/nav.js","js/notify.js",
-  "js/cloud.js","js/avatar.js","js/turmas.js","js/app.js","js/settings.js","js/views.js","js/auth.js","js/profile.js","js/conversa.js",
+  "js/cloud.js","js/avatar.js","js/turmas.js","js/app.js","js/settings.js","js/views.js","js/auth.js","js/profile.js","js/conversa.js","js/marcos.js","js/avisos.js",
   "img/logo.png","img/logo-verde.png","icon-192.png","icon-512.png"];
 
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())); });
@@ -59,13 +59,19 @@ const stateUrl=n=>new URL("state/"+n+".json",self.registration.scope).href;
 async function readState(n,d){ try{ const c=await caches.open(STATE), r=await c.match(stateUrl(n)); return r?await r.json():d; }catch(e){ return d; } }
 async function writeState(n,o){ const c=await caches.open(STATE); await c.put(stateUrl(n),new Response(JSON.stringify(o),{headers:{"content-type":"application/json"}})); }
 
+/* Sem servidor: o Chrome acorda o service worker de tempos em tempos e ele decide (js/avisos.js)
+   se é hora do aviso principal, do resgate da sequência ou de nada. */
 async function dailyNotice(){
   const s=await readState("settings",null); if(!s||!s.on||s.push) return;   // com o servidor, quem avisa é ele
-  const now=new Date(); if(now.getHours()<(s.hour??8)) return;
-  const n=dayNum(now); if(await readState("last",0)===n) return;
-  const m=noticeFor(n);
-  await self.registration.showNotification(m.title,m.options);
-  await writeState("last",n);
+  const now=new Date(), hoje=dayNum(now), vis=await readState("visita",{}), reg=await readState("enviados",{});
+  const ultimaVisita=typeof vis.dia==="number"?vis.dia:null, env=reg.dia===hoje?(reg.tipos||[]):[];
+  const tipo=AVISOS.plano({hoje,hora:now.getHours(),horaEscolhida:s.hour??8,ultimaVisita,enviados:env,
+    despedida:reg.despedida!=null&&reg.despedida>(ultimaVisita??-1),s:vis.s,menor:vis.menor,resgate:s.resgate,exata:false});
+  if(!tipo) return;
+  const m=AVISOS.escolher(tipo,{n:hoje,s:vis.s,k:ultimaVisita==null?1:hoje-ultimaVisita,h:now.getHours(),epoca:vis.epoca,menor:vis.menor},{ultimo:reg.ultimo});
+  if(!m) return;
+  await self.registration.showNotification(m.title,{body:m.body,icon:"icon-192.png",badge:"icon-192.png",tag:m.tag,data:{url:m.url}});
+  await writeState("enviados",{dia:hoje,tipos:[...env,tipo],ultimo:m.id,despedida:tipo==="despedida"?hoje:reg.despedida});
 }
 self.addEventListener("periodicsync",e=>{ if(e.tag===TAG) e.waitUntil(dailyNotice()); });
 
@@ -73,11 +79,10 @@ self.addEventListener("periodicsync",e=>{ if(e.tag===TAG) e.waitUntil(dailyNotic
 self.addEventListener("push",e=>{
   let p={}; try{ p=e.data?e.data.json():{}; }catch(_){ p={body:e.data&&e.data.text()}; }
   const d=p.data||p.notification||p;
-  const n=dayNum(new Date());
   e.waitUntil(self.registration.showNotification(d.title||"Galeria de Bolso",{
     body:d.body||"", icon:"icon-192.png", badge:"icon-192.png", tag:d.tag||TAG,
     image:d.image||undefined, data:{url:d.url||"./"}
-  }).then(()=>writeState("last",n)));
+  }));
 });
 
 self.addEventListener("notificationclick",e=>{

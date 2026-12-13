@@ -1,7 +1,11 @@
 /* Funções do servidor da Galeria de Bolso (Firebase Cloud Functions, plano Blaze).
  *
  *   registrarAviso   o app liga, muda ou desliga o aviso diário deste aparelho
- *   enviarAvisos     a cada hora, envia a obra do dia para quem escolheu aquela hora
+ *   visita           o app conta que foi aberto (dia, sequência, época preferida, opções)
+ *   abriuAviso       alguém abriu o app tocando num aviso: conta para aprender qual mensagem funciona
+ *   enviarAvisos     a cada hora: o aviso do dia (mensagens variadas), o resgate da sequência
+ *                    às 21h, a volta para quem sumiu e a despedida (js/avisos.js decide)
+ *   avisoTurma       alguém comentou na turma: avisa os outros membros (no máximo 2 avisos por dia)
  *   cadastroBrevo    leva para a lista de e-mail só quem aceitou receber novidades
  *                    e confirmou o e-mail; tira quem desistiu ou excluiu a conta
  *   limparConta      quando uma conta é excluída, apaga tudo o que era dela
@@ -12,7 +16,7 @@
 const { setGlobalOptions } = require("firebase-functions/v2");
 const { onRequest } = require("firebase-functions/v2/https");
 const { onSchedule } = require("firebase-functions/v2/scheduler");
-const { onDocumentWritten } = require("firebase-functions/v2/firestore");
+const { onDocumentWritten, onDocumentCreated } = require("firebase-functions/v2/firestore");
 const { defineSecret } = require("firebase-functions/params");
 const functionsV1 = require("firebase-functions/v1");
 const logger = require("firebase-functions/logger");
@@ -77,30 +81,102 @@ exports.registrarAviso = onRequest(corsOpts, async (req, res) => {
   res.json({ ok: true, ativo: true });
 });
 
+/* O app foi aberto: guarda só o necessário para decidir os avisos deste aparelho. */
+exports.visita = onRequest(corsOpts, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("use POST");
+  if (excedeu("visita:" + req.ip, 30)) return res.status(429).send("muitas tentativas");
+  if (!(await appCheckOk(req))) return res.status(401).send("app não verificado");
+  const v = L.validarVisita(corpo(req));
+  if (v.erro) return res.status(400).json({ erro: v.erro });
+  const ref = db().collection("avisos").doc(L.idDoToken(v.token));
+  try { await ref.update({ ...v.dados, atualizadoEm: FieldValue.serverTimestamp() }); }
+  catch (e) { if (e.code === 5 || /NOT_FOUND/.test(e.message)) return res.status(404).json({ erro: "aviso não ligado" }); throw e; }
+  res.json({ ok: true });
+});
+
+/* Abriu pelo aviso: soma uma abertura para o modelo de mensagem (sem nada da pessoa). */
+exports.abriuAviso = onRequest(corsOpts, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("use POST");
+  if (excedeu("abriu:" + req.ip, 10)) return res.status(429).send("muitas tentativas");
+  if (!(await appCheckOk(req))) return res.status(401).send("app não verificado");
+  const v = L.validarAbriu(corpo(req));
+  if (v.erro) return res.status(400).json({ erro: v.erro });
+  await db().collection("avisos_stats").doc(v.modelo).set({ abertos: FieldValue.increment(1) }, { merge: true });
+  res.json({ ok: true });
+});
+
+/* Pesos aprendidos: a taxa de abertura de cada mensagem. */
+async function pesosAtuais() {
+  const snap = await db().collection("avisos_stats").get();
+  const st = {}; snap.docs.forEach(d => { st[d.id] = d.data(); });
+  return L.acervo().AVISOS.pesos(st);
+}
+/* Envia uma lista de [documento, aviso] e registra o que saiu; apaga aparelhos que não recebem mais. */
+async function enviar(itens) {
+  let ok = 0, mortos = 0;
+  const conta = {};
+  for (let i = 0; i < itens.length; i += 500) {
+    const lote = itens.slice(i, i + 500);
+    const r = await getMessaging().sendEach(lote.map(([d, a]) => ({
+      token: d.get("token"), data: a.dados,
+      webpush: { headers: { Urgency: a.tipo === "resgate" ? "high" : "normal", TTL: String((a.tipo === "resgate" ? 3 : 6) * 3600) } },
+    })));
+    const b = db().batch();
+    r.responses.forEach((x, k) => {
+      const [d, a] = lote[k];
+      if (x.success) { ok++; conta[a.modelo] = (conta[a.modelo] || 0) + 1; b.update(d.ref, a.mudanca); }
+      else if (x.error && L.TOKEN_MORTO.has(x.error.code)) { mortos++; b.delete(d.ref); }
+    });
+    for (const [m, n] of Object.entries(conta)) b.set(db().collection("avisos_stats").doc(m), { enviados: FieldValue.increment(n) }, { merge: true });
+    await b.commit();
+    for (const m of Object.keys(conta)) delete conta[m];
+  }
+  return { ok, mortos };
+}
+
 exports.enviarAvisos = onSchedule({ schedule: "0 * * * *", timeZone: "Etc/UTC", retryCount: 0, timeoutSeconds: 300 }, async () => {
   const agora = new Date();
   const meta = await db().collection("avisos_meta").doc("fusos").get();
   const fusos = (meta.exists && meta.data().lista || []).filter(L.fusoValido);
+  const pesos = await pesosAtuais();
+  const { HORA_RESGATE } = L.acervo().AVISOS;
   let enviados = 0, removidos = 0;
   for (const fuso of fusos) {
-    const hora = L.local(agora, fuso).hora;
-    const snap = await db().collection("avisos").where("fuso", "==", fuso).where("hora", "==", hora).get();
-    if (snap.empty) continue;
-    const dados = L.avisoDoDia(L.diaNoFuso(agora, fuso));
-    for (let i = 0; i < snap.docs.length; i += 500) {
-      const lote = snap.docs.slice(i, i + 500);
-      const r = await getMessaging().sendEach(lote.map(d => ({
-        token: d.get("token"),
-        data: dados,
-        webpush: { headers: { Urgency: "normal", TTL: String(6 * 3600) } },
-      })));
-      enviados += r.successCount;
-      const mortos = r.responses.map((x, k) => (!x.success && x.error && L.TOKEN_MORTO.has(x.error.code)) ? lote[k].ref : null).filter(Boolean);
-      await Promise.all(mortos.map(ref => ref.delete()));
-      removidos += mortos.length;
-    }
+    const hora = L.local(agora, fuso).hora, hoje = L.diaNoFuso(agora, fuso);
+    const col = db().collection("avisos").where("fuso", "==", fuso);
+    const docs = new Map();
+    (await col.where("hora", "==", hora).get()).docs.forEach(d => docs.set(d.id, d));
+    // às 21h: quem abriu ontem e ainda não abriu hoje pode perder a sequência
+    if (hora === HORA_RESGATE) (await col.where("resgate", "==", true).where("ultimaVisita", "==", hoje - 1).get()).docs.forEach(d => docs.set(d.id, d));
+    const itens = [];
+    for (const d of docs.values()) { const a = L.avisoAgora(d.data(), agora, pesos); if (a) itens.push([d, a]); }
+    if (!itens.length) continue;
+    const r = await enviar(itens);
+    enviados += r.ok; removidos += r.mortos;
   }
   logger.info("avisos enviados", { enviados, removidos, fusos: fusos.length });
+});
+
+/* Alguém comentou na turma: avisa os outros membros que têm o aviso ligado. */
+exports.avisoTurma = onDocumentCreated({ document: "turmas/{tid}/msgs/{mid}", region: REGIAO_FIRESTORE, retry: false }, async ev => {
+  const msg = ev.data && ev.data.data(); if (!msg) return;
+  const tid = ev.params.tid, agora = new Date();
+  const [turma, membros] = await Promise.all([db().collection("turmas").doc(tid).get(), db().collection("turmas").doc(tid).collection("membros").get()]);
+  if (!turma.exists) return;
+  const autor = membros.docs.find(d => d.id === msg.autor);
+  const outros = membros.docs.map(d => d.id).filter(uid => uid !== msg.autor);
+  if (!outros.length) return;
+  const pesos = await pesosAtuais(), itens = [];
+  for (let i = 0; i < outros.length; i += 30) {
+    const snap = await db().collection("avisos").where("uid", "in", outros.slice(i, i + 30)).get();
+    for (const d of snap.docs) {
+      const a = L.avisoTurma(d.data(), agora, { quem: autor ? autor.get("nome") : "", turma: turma.get("nome"), obra: msg.obra }, pesos);
+      if (a) itens.push([d, a]);
+    }
+  }
+  if (!itens.length) return;
+  const r = await enviar(itens);
+  logger.info("aviso da turma", { enviados: r.ok, removidos: r.mortos });
 });
 
 /* ---------- cadastro para a ferramenta de e-mail (Brevo) ---------- */

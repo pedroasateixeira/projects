@@ -81,3 +81,60 @@ test("erros do app vão para o registro, sem dados pessoais e com limite", async
   expect(Object.keys(e).sort()).toEqual(["m", "s", "u", "v"]);
   erros.length = 0;                                         // os erros acima foram de propósito
 });
+
+test("avisos variados: ajustes do resgate e da turma, visita e abertura pelo aviso", async ({ page, context }) => {
+  await context.grantPermissions(["notifications"]);
+  const pedidos = await servidor(context);
+  await visitante(page);
+  await page.goto("./#ajustes");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect(page.locator("#rem-extras")).toBeHidden();
+  await page.click("label.switch:has(#rem-on)");
+  await expect(page.locator("#rem-extras")).toBeVisible();
+  await expect(page.locator("#rem-resgate")).toBeChecked();
+  await expect(page.locator("#rem-turma")).toBeChecked();
+
+  // desligar o resgate avisa o servidor (só o necessário, sem nome nem e-mail)
+  await page.click("label.switch:has(#rem-resgate)");
+  await expect(page.locator("#rem-resgate")).not.toBeChecked();
+  await expect.poll(() => pedidos.filter(p => p.nome === "visita").map(p => JSON.parse(p.corpo).resgate)).toContain(false);
+  const v = JSON.parse(pedidos.filter(p => p.nome === "visita").at(-1).corpo);
+  expect(Object.keys(v).sort()).toEqual(["dia", "epoca", "menor", "resgate", "s", "token", "turma"]);
+  expect(v).toMatchObject({ s: 1, menor: false, turma: true });
+
+  await page.reload();
+  await expect(page.locator("#rem-resgate")).not.toBeChecked();
+  await expect(page.locator("#rem-extras")).toBeVisible();
+
+  // abriu tocando num aviso: o servidor conta para aprender
+  await page.goto("./?av=r-fogo#hoje");
+  await expect.poll(() => pedidos.filter(p => p.nome === "abriuAviso").map(p => JSON.parse(p.corpo))).toContainEqual({ modelo: "r-fogo" });
+  expect(page.url()).not.toContain("av=");
+});
+
+test("sem servidor, o service worker escolhe um aviso variado e não repete no dia", async ({ page, context }) => {
+  await context.grantPermissions(["notifications"]);
+  await visitante(page);
+  await page.goto("./");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  const sw = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker");
+  const rodar = () => sw.evaluate(async () => {
+    const d = new Date(), hoje = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    const c = await caches.open("gb-state"), url = n => new URL("state/" + n + ".json", self.registration.scope).href;
+    const pôr = (n, o) => c.put(url(n), new Response(JSON.stringify(o), { headers: { "content-type": "application/json" } }));
+    if (!(await c.match(url("enviados")))) {
+      await pôr("settings", { on: true, hour: 0 });
+      await pôr("visita", { dia: hoje - 1, s: 1, epoca: null, menor: false });
+    }
+    await new Promise(ok => {
+      const e = new Event("periodicsync"); e.tag = "gb-daily";
+      const esperas = []; e.waitUntil = p => esperas.push(p);
+      self.dispatchEvent(e); Promise.allSettled(esperas).then(ok);
+    });
+    return (await self.registration.getNotifications()).map(n => n.data.url);
+  });
+  const primeiro = await rodar();
+  expect(primeiro).toHaveLength(1);
+  expect(primeiro[0]).toMatch(/^\.\/\?av=p-[a-z]+/);
+  expect(await rodar(), "não manda outro aviso principal no mesmo dia").toEqual(primeiro);
+});

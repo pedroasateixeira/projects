@@ -21,6 +21,7 @@ if("serviceWorker" in navigator && navigator.serviceWorker.controller){
   try{
     const q=new URLSearchParams(location.search), src=q.get("utm_source")||q.get("ref")||q.get("origem");
     if(src&&!localStorage.getItem("gb-source")) localStorage.setItem("gb-source",JSON.stringify(src.replace(/[^\w.-]/g,"").slice(0,40)));
+    window.GB_AV=q.get("av");                 // aberto por um aviso (js/marcos.js conta)
     if(q.toString()) history.replaceState(history.state,"",location.pathname+location.hash);   // endereço limpo
   }catch(e){}
 })();

@@ -640,3 +640,14 @@ body.lock{overflow:hidden}
 .tp-acts .btn:only-child{grid-column:1/-1}
 #turma .sec-head{margin-bottom:18px}
 
+
+/* comemoração dos marcos da sequência */
+.marco-card{text-align:center;display:grid;gap:12px;justify-items:center;padding-top:30px}
+.marco-fogo{position:relative;width:112px;height:112px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 60%,#f3d58a,#e7c46b 55%,#c99a3a);box-shadow:0 10px 30px -10px rgba(201,154,58,.7)}
+.marco-fogo span{font-size:56px;line-height:1;transform:translateY(-6px)}
+.marco-fogo b{position:absolute;bottom:-10px;min-width:44px;padding:5px 10px;border-radius:999px;background:var(--vinho);color:#F4EFE4;font:700 16px/1 var(--f-label)}
+.marco-t{margin:8px 0 0;font:600 34px/1.05 var(--f-disp);color:var(--ink)}
+.marco-card .set-note{max-width:34ch;margin:0}
+.marco-card .btn{margin-top:6px}
+@media (prefers-reduced-motion:no-preference){ .sheet:not([hidden]) .marco-fogo{animation:marco .7s cubic-bezier(.2,1.4,.4,1) both} }
+@keyframes marco{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}

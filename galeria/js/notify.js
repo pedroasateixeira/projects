@@ -39,7 +39,17 @@ const GBNotify=(()=>{
     try{ await api("registrarAviso",{token:p.token,ativo:false}); }catch(e){}
     try{ await GBCloud.deletePushToken(); }catch(e){}
   }
-  const settings=()=>Object.assign({on:false,hour:8},GBStore.get(KEY,{}));
+  const settings=()=>Object.assign({on:false,hour:8,resgate:true,turma:true},GBStore.get(KEY,{}));
+
+  /* O que o aviso precisa saber da pessoa: o dia em que abriu o app, a sequência, a época
+     de que mais gosta (pelas favoritas) e se declarou ter menos de 18 anos. */
+  function perfil(){
+    const G=window.GALERIA, sq=G&&G.sequencia||{s:0};
+    const conta={}; ((G&&G.favs.list())||[]).forEach(id=>{ const w=G.W[id]; if(w) conta[w.p]=(conta[w.p]||0)+1; });
+    const epoca=Object.keys(conta).sort((a,b)=>conta[b]-conta[a])[0]||null;
+    const menor=typeof GBTurmas!=="undefined"&&GBTurmas.state().maior===false;
+    return {dia:dayNum(new Date()),s:sq.s||0,epoca,menor};
+  }
   const supported=()=>("Notification" in window)&&("serviceWorker" in navigator);
 
   async function stateUrl(name){ const reg=await GBSW; return new URL("state/"+name+".json",reg?reg.scope:location.href).href; }
@@ -56,7 +66,7 @@ const GBNotify=(()=>{
       if(!reg||!reg.periodicSync) return false;
       const st=await navigator.permissions.query({name:"periodic-background-sync"});
       if(st.state!=="granted") return false;
-      await reg.periodicSync.register(TAG,{minInterval:12*3600*1000});
+      await reg.periodicSync.register(TAG,{minInterval:4*3600*1000});   // o Chrome pode espaçar mais
       return true;
     }catch(e){ return false; }
   }
@@ -102,7 +112,26 @@ const GBNotify=(()=>{
     },
 
     /* Marca o dia de hoje como visto: quem já abriu o app não precisa do aviso. */
-    async markSeen(){ await writeState("last",dayNum(new Date())); },
+    async markSeen(){ await this.visita(); },
+
+    /* A pessoa abriu o app: o service worker e o servidor ficam sabendo (o servidor, uma vez por dia
+       ou quando algo muda). */
+    async visita(forcar=false){
+      const s=settings(), p=perfil(); await writeState("visita",p);
+      const push=GBStore.get(PUSH,null); if(!push||!server()) return;
+      const dados={...p,resgate:s.resgate!==false,turma:s.turma!==false}, chave=JSON.stringify(dados);
+      if(!forcar&&GBStore.get("gb-push-visita","")===chave) return;
+      try{ await api("visita",{token:push.token,...dados}); GBStore.set("gb-push-visita",chave); }catch(e){}
+    },
+
+    /* Liga ou desliga um tipo de aviso extra (resgate da sequência, turma). */
+    async opcao(nome,valor){
+      const s=Object.assign(settings(),{[nome]:!!valor}); GBStore.set(KEY,s); await writeState("settings",s);
+      await this.visita(true);
+    },
+
+    /* A pessoa abriu o app tocando num aviso: o servidor conta para aprender. */
+    abriu(modelo){ if(server()) api("abriuAviso",{modelo}).catch(()=>{}); },
 
     /* Ao abrir o app: mantém o estado do service worker em dia. */
     async refresh(){

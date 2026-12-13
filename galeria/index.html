@@ -141,6 +141,12 @@
           </div>
           <p id="rem-note" class="set-note" aria-live="polite">Receba um aviso por dia com a obra do dia.</p>
           <div class="set-row"><label for="rem-hour">Horário do aviso</label><select id="rem-hour"></select></div>
+          <div id="rem-extras" hidden>
+            <div class="set-row set-line"><label for="rem-resgate">Salvar a sequência<small>Às 21h, só se você ainda não abriu o app e a sequência for acabar.</small></label>
+              <label class="switch"><input type="checkbox" id="rem-resgate"><span class="sr">Salvar a sequência</span><i aria-hidden="true"></i></label></div>
+            <div class="set-row set-line"><label for="rem-turma">Avisos da turma<small>Quando alguém da sua turma comentar. No máximo dois avisos por dia, somando todos.</small></label>
+              <label class="switch"><input type="checkbox" id="rem-turma"><span class="sr">Avisos da turma</span><i aria-hidden="true"></i></label></div>
+          </div>
         </div>
         <div class="set-card">
           <div class="set-row set-line"><label for="veil-on">Ocultar nudez artística<small>Obras com nudez aparecem desfocadas até você tocar nelas. Útil para usar com crianças ou no trabalho.</small></label>
@@ -174,7 +180,7 @@
           <p class="set-note">Como cuidamos dos seus dados e as regras de uso do app.</p>
           <div class="set-links"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="privacidade.html#direitos">Seus direitos (LGPD)</a></div>
         </div>
-        <p class="app-ver">Galeria de Bolso · versão <span id="app-ver">1.3.1</span></p>
+        <p class="app-ver">Galeria de Bolso · versão <span id="app-ver">1.4.0</span></p>
       </div>
     </div>
   </section>
@@ -266,6 +272,14 @@
   </div>
 </div>
 
+<div class="sheet" id="marco" role="dialog" aria-modal="true" aria-labelledby="marco-t" aria-describedby="marco-p" hidden>
+  <div class="sheet-card marco-card">
+    <div class="marco-fogo" aria-hidden="true"><span>🔥</span><b id="marco-n"></b></div>
+    <h2 id="marco-t" class="marco-t"></h2>
+    <p id="marco-p" class="set-note"></p>
+    <button class="btn gold wide" type="button" data-close>Continuar</button>
+  </div>
+</div>
 <div class="sheet" id="tjoin" role="dialog" aria-modal="true" aria-labelledby="tjoin-t" hidden>
   <div class="sheet-card">
     <div class="sheet-head"><b id="tjoin-t">Convite para uma turma</b><button class="iconbtn" data-close type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -382,4 +396,5 @@
 <script src="js/auth.js"></script>
 <script src="js/profile.js"></script>
 <script src="js/conversa.js"></script>
+<script src="js/marcos.js"></script>
 </body></html>
