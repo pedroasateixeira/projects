@@ -199,6 +199,12 @@ test("comentar em cima da obra, pelo toque e pelo teclado", async ({ page }) => 
   await expect(page.locator("#pn-img")).toHaveAttribute("src", new RegExp(`img/obras/${id}-1200\\.webp\\?v=`));
   await expect(page.locator("#pn-foot")).toContainText("Toque em qualquer ponto da pintura para comentar ali. Só a sua turma vê.");
   const art = page.locator("#pn-alvo"), b = await art.boundingBox();
+  // a área de toque tem a proporção da pintura (os pinos caem no ponto certo)
+  const prop = await page.evaluate(id => OWN_IMG[id].w / OWN_IMG[id].h, id);
+  expect(b.width / b.height).toBeCloseTo(prop, 1);
+  await expect.poll(() => page.locator("#pn-img").evaluate(i => i.complete && i.naturalWidth)).toBeTruthy();
+  const img = await page.locator("#pn-img").evaluate(i => ({ w: i.naturalWidth, h: i.naturalHeight }));
+  expect(img.w / img.h).toBeCloseTo(prop, 1);
   await page.mouse.click(b.x + b.width * .25, b.y + b.height * .4);
   await expect(page.locator(".pn-pin.novo")).toHaveCount(1);
   await expect(page.locator("#pn-foot")).toContainText("Comentar neste ponto");
