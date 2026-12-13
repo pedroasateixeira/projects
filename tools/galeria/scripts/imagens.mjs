@@ -61,7 +61,7 @@ export function licenca(meta) {
 
 /* ---------- rede ---------- */
 const espera = ms => new Promise(r => setTimeout(r, ms));
-async function pedir(url, tipo = "json", tentativas = 4) {
+export async function pedir(url, tipo = "json", tentativas = 4) {
   for (let i = 0; ; i++) {
     let r;
     try { r = await fetch(url, { headers: { "user-agent": UA, "api-user-agent": UA } }); }
@@ -97,8 +97,8 @@ export async function candidatos(w, artista) {
   return { lista, notas };
 }
 
-async function infoArquivo(titulo) {
-  const j = await pedir(`https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(titulo)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1920`);
+export async function infoArquivo(titulo, largura = 1920) {
+  const j = await pedir(`https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(titulo)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=${largura}`);
   const pg = j && j.query && Object.values(j.query.pages)[0];
   return pg && pg.imageinfo && pg.imageinfo[0];
 }

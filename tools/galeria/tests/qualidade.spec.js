@@ -37,6 +37,17 @@ test.describe("acessibilidade", () => {
     });
   }
 
+  test("escolha da foto de perfil", async ({ page }) => {
+    await visitante(page);
+    await page.goto("./");
+    await page.click("#profile-btn");
+    await page.click('[data-pm="avatar"]');
+    await expect(page.locator("#avsheet")).toBeVisible();
+    await page.locator('#avsheet [data-av="o-grito"]').click();
+    await page.waitForLoadState("networkidle");
+    expect(await auditar(page)).toEqual([]);
+  });
+
   test("janela de entrar", async ({ page }) => {
     await visitante(page);
     await page.goto("./");

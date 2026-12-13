@@ -13,12 +13,14 @@ service cloud.firestore {
     function str(v, max) { return v is string && v.size() <= max; }
     function optStr(v, max) { return v == null || str(v, max); }
 
-    // Favoritas: users/{uid} = { favs: [ids], updatedAt }
+    // Favoritas e foto de perfil: users/{uid} = { favs: [ids], avatar: "id", updatedAt }
+    // avatar é o id de um dos Rostos da Galeria (js/avatares.js) ou "letra" (sem foto).
     match /users/{uid} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
-        && data().keys().hasOnly(['favs', 'updatedAt'])
-        && data().favs is list && data().favs.size() <= 500
+        && data().keys().hasOnly(['favs', 'avatar', 'updatedAt'])
+        && (!('favs' in data()) || (data().favs is list && data().favs.size() <= 500))
+        && (!('avatar' in data()) || (data().avatar is string && data().avatar.matches('[a-z0-9-]{1,40}')))
         && data().updatedAt == request.time;
     }
 

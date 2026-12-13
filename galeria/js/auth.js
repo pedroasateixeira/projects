@@ -25,9 +25,10 @@ function renderButtons(){
 }
 
 /* ---------- camadas (sheet) com foco preso e botão voltar ---------- */
-const openers=new Map();
+const openers=new Map(), trapped=new WeakSet();
 function openSheet(el){
   if(!el.hidden) return;
+  if(!trapped.has(el)){ trapped.add(el); el.addEventListener("keydown",trap); }   // camadas de outros arquivos (ex.: foto de perfil)
   openers.set(el.id,document.activeElement);
   el.hidden=false; document.body.classList.add("lock");
   GBNav.open(el.id,o=>closeSheet(el,o));
@@ -49,7 +50,7 @@ function trap(e){
   if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); }
   else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); }
 }
-["#auth","#optin","#del","#welcome"].forEach(s=>{ const el=$(s); el.addEventListener("keydown",trap); });
+["#auth","#optin","#del","#welcome"].forEach(s=>{ const el=$(s); trapped.add(el); el.addEventListener("keydown",trap); });
 ["#auth","#del"].forEach(s=>{ const el=$(s);
   el.addEventListener("click",e=>{ if(e.target===el||e.target.closest("[data-close]")) closeSheet(el); });
 });

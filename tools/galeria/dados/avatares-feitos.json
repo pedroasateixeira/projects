@@ -1,0 +1,255 @@
+{
+ "aristoteles": {
+  "obra": "escola-atenas",
+  "recorte": [
+   0.535,
+   0.452,
+   0.044
+  ],
+  "fonte": "local-pequena",
+  "lado": 53,
+  "v": "5efcb2e4"
+ },
+ "arnolfini": {
+  "obra": "casal-arnolfini",
+  "recorte": [
+   0.28,
+   0.205,
+   0.17
+  ],
+  "fonte": "local-pequena",
+  "lado": 186,
+  "v": "a0443bdc"
+ },
+ "cachorro-arnolfini": {
+  "obra": "casal-arnolfini",
+  "recorte": [
+   0.512,
+   0.874,
+   0.12
+  ],
+  "fonte": "local-pequena",
+  "lado": 132,
+  "v": "6b4e5517"
+ },
+ "cachorro-cassatt": {
+  "obra": "menina-poltrona-azul",
+  "recorte": [
+   0.133,
+   0.452,
+   0.12
+  ],
+  "fonte": "local-pequena",
+  "lado": 144,
+  "v": "1c8853bf"
+ },
+ "castiglione": {
+  "obra": "retrato-castiglione",
+  "recorte": [
+   0.52,
+   0.33,
+   0.38
+  ],
+  "fonte": "local",
+  "lado": 456,
+  "v": "1a1e8a02"
+ },
+ "cavaleiro-sorridente": {
+  "obra": "cavaleiro-sorridente",
+  "recorte": [
+   0.44,
+   0.24,
+   0.36
+  ],
+  "fonte": "local",
+  "lado": 432,
+  "v": "f9c91653"
+ },
+ "dama-arminho": {
+  "obra": "dama-arminho",
+  "recorte": [
+   0.55,
+   0.25,
+   0.34
+  ],
+  "fonte": "local",
+  "lado": 379,
+  "v": "b1aa5322"
+ },
+ "durer": {
+  "obra": "autorretrato-durer-1500",
+  "recorte": [
+   0.5,
+   0.29,
+   0.42
+  ],
+  "fonte": "local",
+  "lado": 447,
+  "v": "042187f5"
+ },
+ "gato-chardin": {
+  "obra": "a-raia",
+  "recorte": [
+   0.21,
+   0.553,
+   0.14
+  ],
+  "fonte": "local-pequena",
+  "lado": 168,
+  "v": "39fa549c"
+ },
+ "girassol": {
+  "obra": "girassois-van-gogh",
+  "recorte": [
+   0.57,
+   0.36,
+   0.22
+  ],
+  "fonte": "local",
+  "lado": 262,
+  "v": "007acec1"
+ },
+ "kandinsky": {
+  "obra": "composicao-vii",
+  "recorte": [
+   0.45,
+   0.5,
+   0.5
+  ],
+  "fonte": "local",
+  "lado": 600,
+  "v": "1e11dc25"
+ },
+ "leao": {
+  "obra": "cigana-adormecida",
+  "recorte": [
+   0.675,
+   0.489,
+   0.12
+  ],
+  "fonte": "local-pequena",
+  "lado": 144,
+  "v": "c01c4488"
+ },
+ "lua-van-gogh": {
+  "obra": "noite-estrelada",
+  "recorte": [
+   0.89,
+   0.18,
+   0.18
+  ],
+  "fonte": "local-pequena",
+  "lado": 216,
+  "v": "d3e89dd7"
+ },
+ "moca-perola": {
+  "obra": "moca-perola",
+  "recorte": [
+   0.43,
+   0.4,
+   0.46
+  ],
+  "fonte": "local",
+  "lado": 552,
+  "v": "32370b91"
+ },
+ "mona-lisa": {
+  "obra": "mona-lisa",
+  "recorte": [
+   0.42,
+   0.205,
+   0.4
+  ],
+  "fonte": "local",
+  "lado": 403,
+  "v": "c9f7c4db"
+ },
+ "mondrian": {
+  "obra": "composicao-mondrian",
+  "recorte": [
+   0.5,
+   0.5,
+   0.98
+  ],
+  "fonte": "local",
+  "lado": 1176,
+  "v": "0f90ff18"
+ },
+ "o-grito": {
+  "obra": "o-grito",
+  "recorte": [
+   0.525,
+   0.6,
+   0.26
+  ],
+  "fonte": "local",
+  "lado": 312,
+  "v": "347fb8ea"
+ },
+ "pierro": {
+  "obra": "pierrot-gilles",
+  "recorte": [
+   0.475,
+   0.135,
+   0.16
+  ],
+  "fonte": "local-pequena",
+  "lado": 192,
+  "v": "e120adf5"
+ },
+ "platao": {
+  "obra": "escola-atenas",
+  "recorte": [
+   0.4935,
+   0.456,
+   0.046
+  ],
+  "fonte": "local-pequena",
+  "lado": 55,
+  "v": "d4d3e2fb"
+ },
+ "rembrandt": {
+  "obra": "autorretrato-dois-circulos",
+  "recorte": [
+   0.42,
+   0.24,
+   0.3
+  ],
+  "fonte": "local",
+  "lado": 360,
+  "v": "50cf89b7"
+ },
+ "sol-monet": {
+  "obra": "impressao-nascer-sol",
+  "recorte": [
+   0.58,
+   0.42,
+   0.32
+  ],
+  "fonte": "local",
+  "lado": 384,
+  "v": "e78918f0"
+ },
+ "vertumno": {
+  "obra": "vertumno",
+  "recorte": [
+   0.5,
+   0.35,
+   0.62
+  ],
+  "fonte": "local",
+  "lado": 744,
+  "v": "48058145"
+ },
+ "vigee-le-brun": {
+  "obra": "vigee-chapeu-palha",
+  "recorte": [
+   0.48,
+   0.29,
+   0.3
+  ],
+  "fonte": "local",
+  "lado": 324,
+  "v": "80fb43dd"
+ }
+}

@@ -21,6 +21,7 @@ galeria/
 │   ├── erros.js            envia erros inesperados ao servidor (sem dados pessoais), se ligado
 │   ├── data.js             acervo: PERIODS, ARTISTS, WORKS e SENSITIVE (obras com nudez artística)
 │   ├── imagens.js          imagens próprias das obras com créditos e licenças (gerado)
+│   ├── avatares.js         lista das fotos de perfil prontas, os Rostos da Galeria (gerado)
 │   ├── abrir.js            páginas o/<id>.html: levam direto à obra no app
 │   ├── daily.js            obra do dia + texto do aviso (usado também pelo sw.js)
 │   ├── storage.js          leitura e gravação no aparelho
@@ -30,7 +31,8 @@ galeria/
 │   ├── pwa.js              service worker, aviso de versão nova e origem da visita (?origem=)
 │   ├── nav.js              histórico: o botão voltar fecha o que está aberto e depois volta a Hoje
 │   ├── notify.js           lembrete diário (pelo servidor, ou pelo próprio aparelho)
-│   ├── cloud.js            conta (Google, Apple, e-mail), favoritas na nuvem, cadastro (lead), exclusão
+│   ├── cloud.js            conta (Google, Apple, e-mail), favoritas e foto na nuvem, cadastro (lead), exclusão
+│   ├── avatar.js           foto de perfil: escolha entre os Rostos da Galeria e desenho do círculo do perfil
 │   ├── app.js              a galeria: telas, visualizador, quiz, favoritas, imagens, filtro de nudez
 │   ├── settings.js         Ajustes: lembrete, conteúdo, backup e conta
 │   ├── views.js            navegação por telas (cada aba é uma tela inteira)
@@ -40,13 +42,14 @@ galeria/
 │   ├── firestore.rules     regras do banco (cada pessoa só acessa os próprios dados, com validação)
 │   └── LEIA-ME.md          o que configurar no Firebase, passo a passo
 ├── img/                    logotipos, imagem de compartilhamento (og.png)
-│   └── obras/              imagens próprias das obras (WebP 480 e 1200, prévias og/), geradas
+│   ├── obras/              imagens próprias das obras (WebP 480 e 1200, prévias og/), geradas
+│   └── avatares/           fotos de perfil prontas (WebP 256 × 256), recortadas das obras, geradas
 ├── sw.js                   modo offline, cache de imagens com limite e aviso diário
 └── manifest.webmanifest    nome, cores, ícones e atalhos do app
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo, inclua-o na lista `SHELL` do `sw.js` e troque o número da versão (`galeria-v13`).
+Ao criar um arquivo novo, inclua-o na lista `SHELL` do `sw.js` e troque o número da versão (`galeria-v18`).
 
 Fora desta pasta:
 
@@ -55,13 +58,15 @@ firebase.json, .firebaserc      hospedagem (cabeçalhos de segurança, rotas /ap
 tools/galeria/
 ├── tests/                      testes de ponta a ponta (Playwright) com Firebase e Wikipédia simulados
 ├── scripts/imagens.mjs         imagens próprias a partir do Wikimedia Commons (só licenças livres)
+├── scripts/avatares.mjs        fotos de perfil: recorta as obras listadas em dados/avatares.json
 ├── scripts/paginas.mjs         páginas o/<id>.html, sitemap e endereço do site (site.json)
 ├── functions/                  funções do servidor: aviso diário, cadastros no Brevo, limpeza, erros
-└── dados/imagens.json          créditos e licenças de cada imagem (gerado)
+├── dados/imagens.json          créditos e licenças de cada imagem (gerado)
+└── dados/avatares.json         fotos de perfil: obra, nome, grupo e recorte de cada uma (editar à mão)
 .github/workflows/
 ├── galeria-publicar.yml        testes + publicação no Firebase Hosting (prévia em cada PR)
 ├── galeria-testes.yml          testes (chamado pelo de cima, ou à mão)
-└── galeria-imagens.yml         busca e converte imagens novas quando o acervo muda
+└── galeria-imagens.yml         busca e converte imagens novas e recorta as fotos de perfil
 ```
 
 Rodar os testes: `cd tools/galeria && npm ci && npm test` (e `npm run test:unidade`).
@@ -83,7 +88,13 @@ escuro garante o contraste dos textos e botões. Barra inferior flutuante com r�
   marketing (aceite, data e versão do texto). O convite aparece uma vez depois do login, desmarcado por padrão,
   e pode ser mudado em Ajustes. Use só quem tem `marketingOptIn = true`.
 - **Excluir conta** (LGPD e exigência das lojas): Ajustes → Conta. Apaga cadastro, favoritas na nuvem e o login.
-- **Sair da conta:** limpa as favoritas do aparelho; elas continuam na conta.
+- **Sair da conta:** limpa as favoritas e a foto do aparelho; elas continuam na conta.
+- **Foto de perfil:** menu do perfil → Foto de perfil (ou Ajustes → Conta). 23 Rostos da Galeria recortados das
+  obras: retratos (Mona Lisa, Platão, Aristóteles...) e bichos, astros e cores (O Grito, o leão, a lua...).
+  Sem escolha, fica a inicial do nome. Com conta, vale em todos os aparelhos (`users/{uid}.avatar`).
+  Para mudar a lista, edite `tools/galeria/dados/avatares.json`: o workflow de imagens recorta sozinho e usa
+  o original do Commons quando o rosto é pequeno na imagem de 1200 px. Foto própria ainda não: depende do
+  servidor (Parte C), de moderação e da regra de idade.
 - **Ocultar nudez artística:** Ajustes. 30 obras marcadas pela curadoria aparecem desfocadas até a pessoa tocar.
 - **Sem internet:** aviso claro, estudos de cor no lugar das imagens, e as imagens voltam sozinhas.
 - **Publicar no story**, **compartilhar**, **lembrete diário**, **backup das favoritas**, **busca de artistas**.
