@@ -41,12 +41,7 @@ if(!GBStore.get(SEEN,null)&&!GBCloud.cached()&&!location.hash) showWelcome();
 
 /* ---------- Menu do perfil ---------- */
 const btn=$("#profile-btn"), menu=$("#pmenu"), back=$("#pm-backdrop");
-const PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.6 3.5-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>';
-function avatar(el,a){
-  el.classList.toggle("guest",!a.signedIn);
-  if(a.signedIn&&(a.name||a.email)) el.textContent=(a.name||a.email).trim()[0].toUpperCase();
-  else el.innerHTML=PERSON;
-}
+const avatar=(el,a)=>GBAvatar.paint(el,a);   // foto escolhida, inicial ou ícone (js/avatar.js)
 function render(){
   const a=account();
   avatar($("#pav"),a); avatar($("#pm-av"),a);
@@ -86,7 +81,9 @@ const goto=id=>GBViews.show(id);
 menu.addEventListener("click",async e=>{
   const it=e.target.closest("[data-pm]"); if(!it) return;
   const act=it.dataset.pm; closeMenu(false);
-  if(act==="favs") goto("favoritas");
+  if(act==="avatar") GBNav.after(()=>GBAvatar.open(account));
+  else if(act==="turmas") GBNav.after(()=>GBConversa.turmas());
+  else if(act==="favs") goto("favoritas");
   else if(act==="settings") goto("ajustes");
   else if(account().signedIn){ await GBCloud.signOut(); G.toast("Você saiu. Suas favoritas continuam salvas na sua conta."); }
   else GBNav.after(()=>GBAuth.open());
@@ -101,5 +98,6 @@ GBCloud.subscribe(st=>{
   wasSigned=st.signedIn;
 });
 GBStore.on("gb-favs",render);
+GBStore.on(GBAvatar.KEY,render);
 render();
 })();

@@ -73,7 +73,10 @@ const accOut=$("#acc-out"), accIn=$("#acc-in");
 if(accOut){
   const PROV={google:"Google",apple:"Apple",email:"e-mail"};
   const mkt=$("#acc-mkt");
-  const avatar=st=>{ const el=$("#acc-av"); el.textContent=((st.name||st.email||"?").trim()[0]||"?").toUpperCase(); };
+  let last={signedIn:false};
+  const avatar=st=>{ last=Object.assign({signedIn:true},st); GBAvatar.paint($("#acc-av"),last); };
+  GBStore.on(GBAvatar.KEY,()=>avatar(last));
+  $("#acc-photo").addEventListener("click",()=>GBAvatar.open(()=>last));
   const render=st=>{
     if(!st.signedIn&&!st.known&&GBCloud.cached()) return;   // ainda confirmando a sessão
     accOut.hidden=!!st.signedIn; accIn.hidden=!st.signedIn;

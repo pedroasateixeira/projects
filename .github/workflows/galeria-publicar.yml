@@ -1,6 +1,7 @@
 # Testes e publicação da Galeria de Bolso no Firebase Hosting.
 #  - pull request: roda os testes e publica uma prévia (link temporário, 7 dias) comentada no PR
-#  - main: roda os testes e publica o site, as regras do banco e (se ligadas) as funções do servidor
+#  - main: roda os testes e publica o site, as regras do banco e as funções do servidor
+#    (as funções só quando o projeto está no plano Blaze; ver scripts/servidor-pronto.cjs)
 # Sem o segredo FIREBASE_SERVICE_ACCOUNT, só os testes rodam. Ver galeria/firebase/LEIA-ME.md.
 name: Galeria · testes e publicação
 
@@ -32,10 +33,12 @@ jobs:
   publicar:
     needs: testes
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       TEM_CHAVE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
-      FUNCOES: ${{ vars.GALERIA_FUNCOES == 'true' }}
+      # GALERIA_FUNCOES: "true" liga as funções, "false" desliga; sem valor, ligam sozinhas
+      # quando o projeto estiver no plano Blaze (servidor-pronto.cjs confere a cada publicação)
+      FUNCOES_VAR: ${{ vars.GALERIA_FUNCOES }}
       PRINCIPAL: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     steps:
       - name: Publicação configurada?
@@ -53,10 +56,6 @@ jobs:
         if: env.TEM_CHAVE == 'true' && vars.SITE_URL != ''
         run: node tools/galeria/scripts/paginas.mjs --base="${{ vars.SITE_URL }}"
 
-      - name: Sem funções no servidor, o site publica sem as rotas /api
-        if: env.TEM_CHAVE == 'true' && env.FUNCOES != 'true'
-        run: jq 'del(.hosting.rewrites)' firebase.json > firebase.tmp && mv firebase.tmp firebase.json
-
       - name: Credenciais do Google Cloud
         if: env.TEM_CHAVE == 'true' && env.PRINCIPAL == 'true'
         env:
@@ -65,8 +64,33 @@ jobs:
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
 
+      - name: Servidor pode ligar? (plano Blaze e região do banco)
+        id: servidor
+        if: env.TEM_CHAVE == 'true' && env.PRINCIPAL == 'true' && env.FUNCOES_VAR != 'false'
+        run: |
+          (cd tools/galeria/functions && npm ci --omit=dev --no-audit --no-fund)
+          node tools/galeria/scripts/servidor-pronto.cjs
+
+      - name: Ligar as funções?
+        id: ligar
+        if: env.TEM_CHAVE == 'true' && env.PRINCIPAL == 'true'
+        env:
+          BLAZE: ${{ steps.servidor.outputs.blaze }}
+          GATILHOS: ${{ steps.servidor.outputs.gatilhos }}
+        run: |
+          if [ "$FUNCOES_VAR" = "false" ]; then L=false
+          elif [ "$FUNCOES_VAR" = "true" ] || [ "$BLAZE" = "true" ]; then L=true
+          else L=false; fi
+          echo "ligar=$L" >> "$GITHUB_OUTPUT"
+          if [ "$L" = "true" ] && [ -n "$GATILHOS" ]; then sed -i "s/^REGIAO_FIRESTORE=.*/REGIAO_FIRESTORE=$GATILHOS/" tools/galeria/functions/.env; fi
+          {
+            echo "## Servidor"
+            echo "- plano Blaze: ${BLAZE:-não conferido}"
+            echo "- funções: $([ "$L" = "true" ] && echo "publicadas nesta rodada" || echo "desligadas (ligam sozinhas quando o projeto estiver no plano Blaze)")"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Chave do Brevo (lista de e-mails)
-        if: env.TEM_CHAVE == 'true' && env.PRINCIPAL == 'true' && env.FUNCOES == 'true'
+        if: steps.ligar.outputs.ligar == 'true'
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           BREVO_LISTA: ${{ vars.BREVO_LISTA }}
@@ -78,12 +102,38 @@ jobs:
           fi
           sed -i "s/^BREVO_ATIVO=.*/BREVO_ATIVO=true/; s/^BREVO_LISTA=.*/BREVO_LISTA=$BREVO_LISTA/" tools/galeria/functions/.env
 
-      - name: Regras do banco e funções do servidor
+      - name: Regras do banco
         if: env.TEM_CHAVE == 'true' && env.PRINCIPAL == 'true'
+        run: npx -y $FIREBASE_TOOLS deploy --only firestore:rules --project $PROJETO --non-interactive --force
+
+      # Uma falha aqui (comum na primeira vez, enquanto o Google ativa as APIs) não impede
+      # a publicação do site: a próxima publicação tenta de novo.
+      - name: Funções do servidor
+        id: funcoes
+        if: steps.ligar.outputs.ligar == 'true'
+        continue-on-error: true
         run: |
-          ALVOS="firestore:rules"
-          if [ "$FUNCOES" = "true" ]; then (cd tools/galeria/functions && npm ci --omit=dev); ALVOS="$ALVOS,functions:galeria"; fi
-          npx -y $FIREBASE_TOOLS deploy --only "$ALVOS" --project $PROJETO --non-interactive --force
+          [ -d tools/galeria/functions/node_modules ] || (cd tools/galeria/functions && npm ci --omit=dev --no-audit --no-fund)
+          npx -y $FIREBASE_TOOLS deploy --only functions:galeria --project $PROJETO --non-interactive --force
+
+      - name: Site com ou sem o servidor
+        env:
+          RESULTADO: ${{ steps.funcoes.outcome }}
+        if: env.TEM_CHAVE == 'true'
+        run: |
+          COM=false
+          if [ "$RESULTADO" = "success" ]; then COM=true
+          elif [ "$RESULTADO" = "failure" ] && npx -y $FIREBASE_TOOLS functions:list --project $PROJETO 2>/dev/null | grep -q registrarErro; then
+            COM=true; echo "::warning::As funções não foram atualizadas nesta rodada; o site segue usando as que já estavam no ar."
+          elif [ "$PRINCIPAL" != "true" ] && [ "$FUNCOES_VAR" = "true" ]; then COM=true
+          fi
+          if [ "$COM" = "true" ]; then
+            sed -i 's/^  ativo:false,/  ativo:true,/' galeria/js/firebase-config.js
+            grep -q "^  ativo:true," galeria/js/firebase-config.js
+          else
+            jq 'del(.hosting.rewrites)' firebase.json > firebase.tmp && mv firebase.tmp firebase.json
+          fi
+          echo "Site publicado $([ "$COM" = "true" ] && echo "com" || echo "sem") o servidor."
 
       - name: Site (prévia no pull request ou publicação no main)
         if: env.TEM_CHAVE == 'true'

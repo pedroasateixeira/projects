@@ -57,6 +57,15 @@
     </div>
   </section>
 
+  <section data-screen="hoje" class="block" id="turma-sec" aria-labelledby="turma-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Turma</span><h2 id="turma-title">Comente com <em>seus amigos</em></h2><p>Vote no veredito, zoe a obra e deixe comentários em cima da pintura. Só a sua turma vê.</p></div>
+      </div>
+      <div class="tbox" id="turma-hoje"></div>
+    </div>
+  </section>
+
   <section data-screen="hoje" class="block" id="quiz-sec" aria-labelledby="quiz-title">
     <div class="wrap">
       <div class="sec-head rv">
@@ -154,7 +163,7 @@
             <div class="set-row" style="margin-top:12px"><button class="btn gold" id="acc-login" type="button" data-auth-open>Entrar ou criar conta</button></div>
           </div>
           <div id="acc-in" hidden>
-            <div class="acc-who"><span class="pav big" id="acc-av" aria-hidden="true"></span><div><b id="acc-name"></b><p class="set-note" id="acc-mail"></p></div></div>
+            <div class="acc-who"><span class="pav big" id="acc-av" aria-hidden="true"></span><div><b id="acc-name"></b><p class="set-note" id="acc-mail"></p><button class="linkbtn" id="acc-photo" type="button">Trocar foto de perfil</button></div></div>
             <p class="set-note" id="acc-status" aria-live="polite"></p>
             <p class="set-note set-warn" id="acc-verify" hidden>Confirme seu e-mail pelo link que enviamos. <button class="linkbtn" id="acc-resend" type="button">Reenviar e-mail</button></p>
             <div class="set-row set-line"><label for="acc-mkt">Novidades por e-mail<small>Uma carta por mês com exposições e curiosidades. Cancele quando quiser.</small></label>
@@ -167,7 +176,7 @@
           <p class="set-note">Como cuidamos dos seus dados e as regras de uso do app.</p>
           <div class="set-links"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="privacidade.html#direitos">Seus direitos (LGPD)</a></div>
         </div>
-        <p class="app-ver">Galeria de Bolso · versão <span id="app-ver">1.1.1</span></p>
+        <p class="app-ver">Galeria de Bolso · versão <span id="app-ver">1.2.0</span></p>
       </div>
     </div>
   </section>
@@ -190,6 +199,8 @@
 
 <div class="pmenu" id="pmenu" role="menu" aria-label="Perfil" hidden>
   <div class="pm-head"><span class="pav big" id="pm-av"></span><div><b id="pm-name">Visitante</b><small id="pm-sub"></small></div></div>
+  <button class="pm-item" role="menuitem" type="button" data-pm="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="12" cy="10.5" r="2.8"/><path d="M6.5 19.5c.9-2.8 3-4.2 5.5-4.2s4.6 1.4 5.5 4.2"/></svg><span>Foto de perfil</span></button>
+  <button class="pm-item" role="menuitem" type="button" data-pm="turmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.4-3.2 2.8-5 6-5s5.6 1.8 6 5"/><path d="M16 5.4a3 3 0 0 1 0 5.6M18 14.4c1.8.6 2.8 2 3 4.6"/></svg><span>Turmas</span></button>
   <button class="pm-item" role="menuitem" type="button" data-pm="favs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/></svg><span>Obras favoritas</span><em class="pm-count" id="pm-count"></em></button>
   <button class="pm-item" role="menuitem" type="button" data-pm="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Configurações</span></button>
   <button class="pm-item" role="menuitem" type="button" data-pm="auth" id="pm-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></svg><span id="pm-auth-t">Entrar ou criar conta</span></button>
@@ -202,6 +213,86 @@
     <div class="story-prev"><img id="story-img" alt="" hidden></div>
     <p class="set-note" id="story-status" aria-live="polite"></p>
     <div class="set-row"><button class="btn gold" id="story-share" type="button" disabled>Compartilhar</button><button class="btn" id="story-save" type="button" disabled>Salvar imagem</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="avsheet" role="dialog" aria-modal="true" aria-labelledby="avsheet-t" hidden>
+  <div class="sheet-card av-card">
+    <div class="sheet-head"><b id="avsheet-t">Foto de perfil</b><button class="iconbtn" data-close type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="av-now"><span class="pav av-big" id="av-big" aria-hidden="true"></span><div><p aria-live="polite"><b id="av-name"></b><small id="av-from"></small></p><button class="linkbtn" type="button" data-av="letra" hidden>Ficar sem foto</button></div></div>
+    <p class="set-note">Escolha um rosto das obras da Galeria. Toque para trocar quando quiser.</p>
+    <div id="av-groups"></div>
+    <button class="btn gold wide" data-close type="button">Pronto</button>
+  </div>
+</div>
+
+<div class="layer" id="conversa" role="dialog" aria-modal="true" aria-labelledby="cv-t" hidden>
+  <div class="cv-head">
+    <button class="iconbtn" type="button" data-cv="fechar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="cv-title"><b id="cv-t"></b><small id="cv-sub"></small></div>
+    <button class="iconbtn" type="button" data-cv="turmas" aria-label="Turma: membros e convite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.4-3.2 2.8-5 6-5s5.6 1.8 6 5"/><path d="M16 5.4a3 3 0 0 1 0 5.6M18 14.4c1.8.6 2.8 2 3 4.6"/></svg></button>
+  </div>
+  <div class="cv-list" id="cv-list" role="log" aria-label="Mensagens"></div>
+  <form class="cv-form" id="cv-form" novalidate>
+    <div class="cv-ctx" id="cv-ctx"></div>
+    <div class="cv-frases" id="cv-frases" role="group" aria-label="Frases prontas"></div>
+    <div class="cv-row" id="cv-row">
+      <button class="iconbtn" type="button" id="cv-fr" aria-label="Frases prontas" aria-expanded="false" aria-controls="cv-frases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
+      <label class="sr" for="cv-in">Mensagem para a turma</label>
+      <input id="cv-in" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="Escreva para a turma...">
+      <button class="cv-send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button>
+    </div>
+    <p class="cv-note" id="cv-note"></p>
+  </form>
+</div>
+
+<div class="layer dark" id="pins" role="dialog" aria-modal="true" aria-labelledby="pn-t" hidden>
+  <div class="pn-head">
+    <button class="iconbtn" type="button" data-pn="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 class="sr" id="pn-t">Comentários em cima da obra</h2>
+    <div class="pn-seg" role="group" aria-label="Mostrar">
+      <button type="button" data-pn="obra" aria-pressed="false">Só a obra</button>
+      <button type="button" data-pn="coment" aria-pressed="true">Comentários (<span id="pn-n">0</span>)</button>
+    </div>
+  </div>
+  <div class="pn-stage"><div class="pn-art" id="pn-art"><img id="pn-img" alt="" decoding="async"><div class="pn-alvo" id="pn-alvo" tabindex="0" role="button" aria-describedby="pn-dica"></div><div class="pn-pins" id="pn-pins"></div><div class="pn-bal" id="pn-bal" hidden></div></div><p class="sr" id="pn-dica">Toque num ponto da pintura para comentar ali. No teclado, Enter marca o centro e as setas movem o ponto.</p></div>
+  <div class="pn-foot" id="pn-foot"></div>
+</div>
+
+<div class="sheet" id="tsheet" role="dialog" aria-modal="true" aria-labelledby="tsheet-t" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><b id="tsheet-t">Suas turmas</b><button class="iconbtn" data-close type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="ts-body" id="ts-body"></div>
+  </div>
+</div>
+
+<div class="sheet" id="tjoin" role="dialog" aria-modal="true" aria-labelledby="tjoin-t" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><b id="tjoin-t">Convite para uma turma</b><button class="iconbtn" data-close type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="ts-body" id="tj-body"></div>
+  </div>
+</div>
+
+<div class="sheet" id="tidade" role="dialog" aria-modal="true" aria-labelledby="tidade-t" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><b id="tidade-t">Escrever o que quiser</b><button class="iconbtn" data-close type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="set-note">Mensagens livres são para quem tem 18 anos ou mais. Quem tem menos conversa com as frases prontas, que também valem para votar e comentar em cima da obra.</p>
+    <form class="ti-form" id="ti-form" novalidate>
+      <fieldset class="ti-nasc"><legend>Quando você nasceu?</legend>
+        <label class="field"><span>Mês</span><select id="ti-mes" required><option value="">Mês</option></select></label>
+        <label class="field"><span>Ano</span><select id="ti-ano" required><option value="">Ano</option></select></label>
+      </fieldset>
+      <p class="set-note set-err" id="ti-err" role="alert"></p>
+      <button class="btn gold wide" type="submit">Confirmar</button>
+      <p class="legal">Guardamos só se você tem 18 anos ou mais, não a data. Declarar uma idade falsa vai contra os <a href="termos.html">Termos de Uso</a>.</p>
+    </form>
+  </div>
+</div>
+
+<div class="sheet" id="tmsg" role="dialog" aria-modal="true" aria-labelledby="tmsg-t" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><b id="tmsg-t">Mensagem</b><button class="iconbtn" data-close type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="ts-body" id="tm-body"></div>
   </div>
 </div>
 
@@ -273,6 +364,7 @@
 <script src="js/erros.js"></script>
 <script src="js/data.js"></script>
 <script src="js/imagens.js"></script>
+<script src="js/avatares.js"></script>
 <script src="js/daily.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/share.js"></script>
@@ -282,9 +374,12 @@
 <script src="js/nav.js"></script>
 <script src="js/notify.js"></script>
 <script src="js/cloud.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/turmas.js"></script>
 <script src="js/app.js"></script>
 <script src="js/settings.js"></script>
 <script src="js/views.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/profile.js"></script>
+<script src="js/conversa.js"></script>
 </body></html>

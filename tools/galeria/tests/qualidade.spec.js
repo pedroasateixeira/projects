@@ -1,5 +1,5 @@
 /* Qualidade: acessibilidade (axe), estabilidade do layout, telas largas, dados do acervo e arquivos do modo offline. */
-const { test, expect, visitante } = require("./apoio");
+const { test, expect, visitante, pessoa, turma } = require("./apoio");
 const AXE = require.resolve("axe-core/axe.min.js");
 
 async function auditar(page) {
@@ -36,6 +36,46 @@ test.describe("acessibilidade", () => {
       expect(await auditar(page)).toEqual([]);
     });
   }
+
+  test("escolha da foto de perfil", async ({ page }) => {
+    await visitante(page);
+    await page.goto("./");
+    await page.click("#profile-btn");
+    await page.click('[data-pm="avatar"]');
+    await expect(page.locator("#avsheet")).toBeVisible();
+    await page.locator('#avsheet [data-av="o-grito"]').click();
+    await page.waitForLoadState("networkidle");
+    expect(await auditar(page)).toEqual([]);
+  });
+
+  test("turma: Hoje, conversa, ações e comentários em cima da obra", async ({ page }) => {
+    await pessoa(page, "u1", "Pedro", { ...turma({ msgs: { a1: { autor: "u7", texto: "Que olhar", obra: "mona-lisa" }, a2: { autor: "u1", frase: "kkk", reac: { u7: "riso" } } } }), "users/u1": { turmas: ["t1"], maior: true } });
+    await page.goto("./");
+    await expect(page.locator("#turma-hoje .vd")).toBeVisible();
+    await page.locator('#turma-hoje [data-vd="prima"]').click();
+    await page.locator("#turma-sec").scrollIntoViewIfNeeded();
+    expect(await auditar(page), "Hoje").toEqual([]);
+    await page.locator('#turma-hoje [data-tp="conversa"]').click();
+    await expect(page.locator(".cm")).toHaveCount(2);
+    expect(await auditar(page), "conversa").toEqual([]);
+    await page.locator('.cm[data-mid="a1"] [data-cv-mais]').click();
+    await expect(page.locator("#tmsg")).toBeVisible();
+    expect(await auditar(page), "ações da mensagem").toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#tmsg")).toBeHidden();
+    await expect(page.locator("#conversa")).toBeVisible();                     // Esc fecha só a folha
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#conversa")).toBeHidden();
+    const id = await page.evaluate(() => WORKS.find(w => OWN_IMG[w.id] && !w.rights && !SENSITIVE.has(w.id)).id);
+    await page.evaluate(id => GALERIA.open(id), id);
+    await page.locator('#v-turma [data-tp="pins"]').click();
+    const b = await page.locator("#pn-alvo").boundingBox();
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 3);
+    await page.locator('[data-pn-frase="cores"]').click();
+    await page.locator(".pn-pin").click();
+    await expect(page.locator("#pn-bal")).toBeVisible();
+    expect(await auditar(page), "comentários na obra").toEqual([]);
+  });
 
   test("janela de entrar", async ({ page }) => {
     await visitante(page);

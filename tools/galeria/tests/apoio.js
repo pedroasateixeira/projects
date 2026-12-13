@@ -25,4 +25,27 @@ const test = base.extend({
 const visitante = page => page.addInitScript(() => localStorage.setItem("gb-welcome", '"guest"'));
 const tela = page => page.evaluate(() => document.documentElement.dataset.view);
 
-module.exports = { test, expect, visitante, tela };
+/* Turmas: põe documentos no banco falso (uma vez por teste) e entra como uma pessoa.
+   Páginas do mesmo teste dividem o banco; cada uma continua sendo quem entrou nela. */
+const pessoa = (page, uid, nome, docs = {}) => page.addInitScript(([uid, nome, docs]) => {
+  localStorage.setItem("gb-welcome", '"guest"');
+  if (!localStorage.getItem("semeado")) { localStorage.setItem("semeado", "1"); for (const [p, d] of Object.entries(docs)) localStorage.setItem("fake-db:" + p, JSON.stringify(d)); }
+  if (!uid) return;
+  localStorage.setItem("fake-db:leads/" + uid, '{"marketingAsked":true}');
+  localStorage.setItem("gb-account", JSON.stringify({ name: nome, email: uid + "@x.com" }));
+  localStorage.setItem("fake-user", JSON.stringify({ uid, displayName: nome, email: uid + "@x.com", emailVerified: true }));
+}, [uid, nome, docs]);
+/* Documentos de uma turma pronta: turma, convite, membros e mensagens. */
+function turma({ tid = "t1", nome = "Família", dono = "u1", membros = { u1: "Pedro", u7: "Marina" }, cod = "CodigoDeConvite00001", msgs = {} } = {}) {
+  const antes = Date.now() - 3600e3, d = {};
+  d[`turmas/${tid}`] = { nome, dono, convite: cod, criada: antes };
+  d[`convites/${cod}`] = { turma: tid, nome, dono, criado: antes };
+  for (const [u, n] of Object.entries(membros)) d[`turmas/${tid}/membros/${u}`] = { nome: n, avatar: null, convite: cod, desde: antes };
+  let i = 0;
+  for (const [id, m] of Object.entries(msgs)) d[`turmas/${tid}/msgs/${id}`] = { obra: null, resp: null, reac: {}, criada: antes + 60e3 * ++i, ...m };
+  return d;
+}
+const banco = (page, p) => page.evaluate(k => JSON.parse(localStorage.getItem("fake-db:" + k) || "null"), p);
+const colecao = (page, p) => page.evaluate(pre => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("fake-db:" + pre + "/") && k.slice(9 + pre.length).indexOf("/") < 0) o[k.slice(9 + pre.length)] = JSON.parse(localStorage.getItem(k)); } return o; }, p);
+
+module.exports = { test, expect, visitante, tela, pessoa, turma, banco, colecao };

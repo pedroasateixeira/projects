@@ -5,7 +5,9 @@
    Formas de entrar (ligadas em js/firebase-config.js, GB_AUTH): Google, Apple e e-mail com senha.
 
    Dados na nuvem (regras em firebase/firestore.rules):
-   - users/{uid} = { favs: [ids das obras], updatedAt }         favoritas sincronizadas
+   - users/{uid} = { favs, avatar, turmas, maior, updatedAt }   favoritas, foto de perfil, turmas
+     (turmas e maior, a idade declarada, são cuidados por js/turmas.js)
+     (avatar é o id de um dos Rostos da Galeria, js/avatar.js, ou "letra" para a inicial)
    - leads/{uid} = { email, name, provider, marketingOptIn, ... } cadastro, com o consentimento
      de marketing registrado (data e versão do texto aceito), como pede a LGPD.
    Só a própria pessoa lê e grava os documentos dela. A exportação para o marketing
@@ -18,7 +20,8 @@ const GBCloud=(()=>{
   const TERMS_VERSION="2026-12";       // versão dos Termos e da Política aceitos ao criar a conta
   const MKT_TEXT_VERSION="mkt-2026-12";// versão do texto do consentimento de marketing
   const AUTH=Object.assign({google:true,apple:false,email:true},typeof GB_AUTH==="object"?GB_AUTH:{});
-  let fb=null, user=null, known=false, unsub=null, applying=false, timer=null, G=null, lead=null;
+  const AVATAR="gb-avatar";            // foto de perfil escolhida (js/avatar.js)
+  let fb=null, user=null, known=false, unsub=null, applying=false, timer=null, avTimer=null, G=null, lead=null;
   const subs=new Set();
 
   const ERR={
@@ -93,20 +96,42 @@ const GBCloud=(()=>{
       const merged=[...new Set([...remote,...G.favs.list()])].filter(id=>G.W[id]);
       if(!sameSet(merged,G.favs.list())) apply(merged);
       if(!sameSet(merged,remote)) await write(merged);
+      await startAvatar(snap.exists()?snap.data().avatar:null);
       unsub=fb.F.onSnapshot(ref(),s=>{
         if(s.metadata.hasPendingWrites||!s.exists()) return;
         const r=(s.data().favs||[]).filter(id=>G.W[id]);
         if(!sameSet(r,G.favs.list())) apply(r);
+        const av=AV(), ra=s.data().avatar;
+        if(av&&ra&&av.valid(ra)&&ra!==av.chosen()) applyAvatar(ra);
       },e=>emit({error:e.code||"sync"}));
     }catch(e){ emit({error:e.code||"sync"}); }
   }
-  function stopSync(){ if(unsub){ unsub(); unsub=null; } clearTimeout(timer); }
+  function stopSync(){ if(unsub){ unsub(); unsub=null; } clearTimeout(timer); clearTimeout(avTimer); }
   const write=ids=>fb.F.setDoc(ref(),{favs:ids.slice(0,500),updatedAt:fb.F.serverTimestamp()},{merge:true});
 
   function onLocalFavs(list){
     if(!user||applying) return;
     clearTimeout(timer);
     timer=setTimeout(()=>write(list).catch(e=>emit({error:e.code||"sync"})),400);
+  }
+
+  /* ---------- foto de perfil ---------- */
+  const AV=()=>typeof GBAvatar!=="undefined"?GBAvatar:null;
+  let applyingAv=false;
+  const applyAvatar=id=>{ applyingAv=true; try{ GBStore.set(AVATAR,id); }finally{ applyingAv=false; } };
+  const writeAvatar=id=>fb.F.setDoc(ref(),{avatar:id,updatedAt:fb.F.serverTimestamp()},{merge:true});
+  /* A foto da conta vale em todos os aparelhos. Conta sem foto ainda: leva a escolhida
+     neste aparelho (por exemplo, antes de criar a conta). Sem nenhuma, fica a inicial. */
+  async function startAvatar(remote){
+    const av=AV(); if(!av) return;
+    if(remote&&av.valid(remote)){ if(remote!==av.chosen()) applyAvatar(remote); return; }
+    const local=av.chosen();
+    if(av.valid(local)) await writeAvatar(local);
+  }
+  function onLocalAvatar(id){
+    if(!user||applyingAv||!id) return;
+    clearTimeout(avTimer);
+    avTimer=setTimeout(()=>writeAvatar(id).catch(e=>emit({error:e.code||"sync"})),500);
   }
 
   /* ---------- cadastro (lead) ---------- */
@@ -154,11 +179,13 @@ const GBCloud=(()=>{
     async appCheckToken(){ if(!fb||!fb.appCheck) return null; try{ return (await fb.AC.getToken(fb.appCheck,false)).token; }catch(e){ return null; } },
     errorText:code=>ERR[code]||"Não foi possível concluir agora. Tente de novo em instantes.",
     cached:()=>GBStore.get(ACCOUNT,null),
+    /* Acesso ao banco para js/turmas.js: só com alguém logado. */
+    async fire(){ const f=await load(); return user?{F:f.F,db:f.db,uid:user.uid,user}:null; },
     subscribe(f){ subs.add(f); return ()=>subs.delete(f); },
 
     /* Chamado uma vez, depois que o app (js/app.js) está pronto. */
     init(galeria){
-      G=galeria; GBStore.on("gb-favs",onLocalFavs);
+      G=galeria; GBStore.on("gb-favs",onLocalFavs); GBStore.on(AVATAR,onLocalAvatar);
       if(this.cached()) load().catch(()=>emit({error:"network"}));   // restaura a sessão
     },
     async signIn(name){
@@ -202,6 +229,7 @@ const GBCloud=(()=>{
     async signOut(){
       const f=await load(); stopSync(); await f.Au.signOut(f.auth);
       applying=true; try{ G.favs.set([]); }finally{ applying=false; }
+      applyAvatar(null);
     },
 
     /* Excluir conta (pedido da LGPD e das lojas de apps): apaga os documentos e o login.
@@ -216,9 +244,12 @@ const GBCloud=(()=>{
           else await f.Au.reauthenticateWithPopup(u,providerFor(prov));
         }
         stopSync();
+        // turmas: apaga as mensagens, os votos e a participação (e as turmas que a pessoa criou)
+        if(typeof GBTurmas!=="undefined") await GBTurmas.limparConta().catch(e=>console.warn("Turmas não limpas:",e.code||e));
         await Promise.allSettled([f.F.deleteDoc(fb.F.doc(fb.db,"users",u.uid)),f.F.deleteDoc(leadRef(u))]);
         await f.Au.deleteUser(u);
         applying=true; try{ G.favs.set([]); }finally{ applying=false; }
+        applyAvatar(null);
         GBStore.set(ACCOUNT,null);
         return {ok:true};
       }catch(e){ return fail(e); }

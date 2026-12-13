@@ -1,0 +1,29 @@
+{
+  "nota": "Fotos de perfil recortadas das obras do acervo. recorte = [centro x, centro y, lado], o centro relativo à largura e à altura da obra e o lado relativo à largura. Quem tem recorte pequeno na imagem de 1200 px é refeito a partir do arquivo original no Commons (scripts/avatares.mjs).",
+  "grupos": { "retratos": "Retratos", "outros": "Bichos, astros e cores" },
+  "avatares": [
+    { "id": "mona-lisa", "obra": "mona-lisa", "nome": "Mona Lisa", "grupo": "retratos", "recorte": [0.42, 0.205, 0.40] },
+    { "id": "moca-perola", "obra": "moca-perola", "nome": "Moça com Brinco de Pérola", "grupo": "retratos", "recorte": [0.43, 0.40, 0.46] },
+    { "id": "platao", "obra": "escola-atenas", "nome": "Platão", "grupo": "retratos", "recorte": [0.4948, 0.4523, 0.034] },
+    { "id": "aristoteles", "obra": "escola-atenas", "nome": "Aristóteles", "grupo": "retratos", "recorte": [0.5347, 0.4476, 0.034] },
+    { "id": "dama-arminho", "obra": "dama-arminho", "nome": "Dama com Arminho", "grupo": "retratos", "recorte": [0.55, 0.25, 0.34] },
+    { "id": "durer", "obra": "autorretrato-durer-1500", "nome": "Dürer", "grupo": "retratos", "recorte": [0.50, 0.29, 0.42] },
+    { "id": "rembrandt", "obra": "autorretrato-dois-circulos", "nome": "Rembrandt", "grupo": "retratos", "recorte": [0.42, 0.24, 0.30] },
+    { "id": "cavaleiro-sorridente", "obra": "cavaleiro-sorridente", "nome": "Cavaleiro Sorridente", "grupo": "retratos", "recorte": [0.44, 0.24, 0.36] },
+    { "id": "vigee-le-brun", "obra": "vigee-chapeu-palha", "nome": "Vigée Le Brun", "grupo": "retratos", "recorte": [0.48, 0.29, 0.30] },
+    { "id": "arnolfini", "obra": "casal-arnolfini", "nome": "Arnolfini", "grupo": "retratos", "recorte": [0.28, 0.205, 0.17] },
+    { "id": "castiglione", "obra": "retrato-castiglione", "nome": "Castiglione", "grupo": "retratos", "recorte": [0.52, 0.33, 0.38] },
+    { "id": "pierro", "obra": "pierrot-gilles", "nome": "Pierrô", "grupo": "retratos", "recorte": [0.475, 0.135, 0.16] },
+    { "id": "o-grito", "obra": "o-grito", "nome": "O Grito", "grupo": "outros", "recorte": [0.525, 0.60, 0.26] },
+    { "id": "vertumno", "obra": "vertumno", "nome": "Vertumno", "grupo": "outros", "recorte": [0.50, 0.35, 0.62] },
+    { "id": "leao", "obra": "cigana-adormecida", "nome": "O Leão", "grupo": "outros", "recorte": [0.675, 0.489, 0.12] },
+    { "id": "cachorro-arnolfini", "obra": "casal-arnolfini", "nome": "O Cachorro", "grupo": "outros", "recorte": [0.512, 0.874, 0.12] },
+    { "id": "gato-chardin", "obra": "a-raia", "nome": "O Gato", "grupo": "outros", "recorte": [0.21, 0.553, 0.14] },
+    { "id": "cachorro-cassatt", "obra": "menina-poltrona-azul", "nome": "O Cãozinho", "grupo": "outros", "recorte": [0.133, 0.452, 0.12] },
+    { "id": "girassol", "obra": "girassois-van-gogh", "nome": "Girassol", "grupo": "outros", "recorte": [0.57, 0.36, 0.22] },
+    { "id": "lua-van-gogh", "obra": "noite-estrelada", "nome": "A Lua", "grupo": "outros", "recorte": [0.89, 0.18, 0.18] },
+    { "id": "sol-monet", "obra": "impressao-nascer-sol", "nome": "O Sol", "grupo": "outros", "recorte": [0.58, 0.42, 0.32] },
+    { "id": "mondrian", "obra": "composicao-mondrian", "nome": "Mondrian", "grupo": "outros", "recorte": [0.50, 0.50, 0.98] },
+    { "id": "kandinsky", "obra": "composicao-vii", "nome": "Kandinsky", "grupo": "outros", "recorte": [0.45, 0.50, 0.50] }
+  ]
+}

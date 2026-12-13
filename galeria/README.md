@@ -21,6 +21,7 @@ galeria/
 │   ├── erros.js            envia erros inesperados ao servidor (sem dados pessoais), se ligado
 │   ├── data.js             acervo: PERIODS, ARTISTS, WORKS e SENSITIVE (obras com nudez artística)
 │   ├── imagens.js          imagens próprias das obras com créditos e licenças (gerado)
+│   ├── avatares.js         lista das fotos de perfil prontas, os Rostos da Galeria (gerado)
 │   ├── abrir.js            páginas o/<id>.html: levam direto à obra no app
 │   ├── daily.js            obra do dia + texto do aviso (usado também pelo sw.js)
 │   ├── storage.js          leitura e gravação no aparelho
@@ -30,23 +31,27 @@ galeria/
 │   ├── pwa.js              service worker, aviso de versão nova e origem da visita (?origem=)
 │   ├── nav.js              histórico: o botão voltar fecha o que está aberto e depois volta a Hoje
 │   ├── notify.js           lembrete diário (pelo servidor, ou pelo próprio aparelho)
-│   ├── cloud.js            conta (Google, Apple, e-mail), favoritas na nuvem, cadastro (lead), exclusão
+│   ├── cloud.js            conta (Google, Apple, e-mail), favoritas e foto na nuvem, cadastro (lead), exclusão
+│   ├── avatar.js           foto de perfil: escolha entre os Rostos da Galeria e desenho do círculo do perfil
+│   ├── turmas.js           turmas: grupos, convites, mensagens, veredito, idade declarada (só dados)
 │   ├── app.js              a galeria: telas, visualizador, quiz, favoritas, imagens, filtro de nudez
 │   ├── settings.js         Ajustes: lembrete, conteúdo, backup e conta
 │   ├── views.js            navegação por telas (cada aba é uma tela inteira)
 │   ├── auth.js             telas de conta: entrar, criar conta, novidades por e-mail, excluir conta
-│   └── profile.js          boas-vindas e menu do perfil
+│   ├── profile.js          boas-vindas e menu do perfil
+│   └── conversa.js         telas das turmas: Hoje, conversa, comentários em cima da obra, convite
 ├── firebase/
 │   ├── firestore.rules     regras do banco (cada pessoa só acessa os próprios dados, com validação)
 │   └── LEIA-ME.md          o que configurar no Firebase, passo a passo
 ├── img/                    logotipos, imagem de compartilhamento (og.png)
-│   └── obras/              imagens próprias das obras (WebP 480 e 1200, prévias og/), geradas
+│   ├── obras/              imagens próprias das obras (WebP 480 e 1200, prévias og/), geradas
+│   └── avatares/           fotos de perfil prontas (WebP 256 × 256), recortadas das obras, geradas
 ├── sw.js                   modo offline, cache de imagens com limite e aviso diário
 └── manifest.webmanifest    nome, cores, ícones e atalhos do app
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo, inclua-o na lista `SHELL` do `sw.js` e troque o número da versão (`galeria-v13`).
+Ao criar um arquivo novo, inclua-o na lista `SHELL` do `sw.js` e troque o número da versão (`galeria-v18`).
 
 Fora desta pasta:
 
@@ -54,17 +59,21 @@ Fora desta pasta:
 firebase.json, .firebaserc      hospedagem (cabeçalhos de segurança, rotas /api), regras e funções
 tools/galeria/
 ├── tests/                      testes de ponta a ponta (Playwright) com Firebase e Wikipédia simulados
+├── regras/                     testes das regras do banco no emulador do Firestore (precisa de Java 21)
 ├── scripts/imagens.mjs         imagens próprias a partir do Wikimedia Commons (só licenças livres)
+├── scripts/avatares.mjs        fotos de perfil: recorta as obras listadas em dados/avatares.json
 ├── scripts/paginas.mjs         páginas o/<id>.html, sitemap e endereço do site (site.json)
 ├── functions/                  funções do servidor: aviso diário, cadastros no Brevo, limpeza, erros
-└── dados/imagens.json          créditos e licenças de cada imagem (gerado)
+├── dados/imagens.json          créditos e licenças de cada imagem (gerado)
+└── dados/avatares.json         fotos de perfil: obra, nome, grupo e recorte de cada uma (editar à mão)
 .github/workflows/
 ├── galeria-publicar.yml        testes + publicação no Firebase Hosting (prévia em cada PR)
 ├── galeria-testes.yml          testes (chamado pelo de cima, ou à mão)
-└── galeria-imagens.yml         busca e converte imagens novas quando o acervo muda
+└── galeria-imagens.yml         busca e converte imagens novas e recorta as fotos de perfil
 ```
 
 Rodar os testes: `cd tools/galeria && npm ci && npm test` (e `npm run test:unidade`).
+Regras do banco: `cd tools/galeria/regras && npm ci && npm test`.
 Depois de mudar o acervo: `npm run paginas` (o workflow de imagens faz isso sozinho).
 
 ## Visual
@@ -83,7 +92,22 @@ escuro garante o contraste dos textos e botões. Barra inferior flutuante com r�
   marketing (aceite, data e versão do texto). O convite aparece uma vez depois do login, desmarcado por padrão,
   e pode ser mudado em Ajustes. Use só quem tem `marketingOptIn = true`.
 - **Excluir conta** (LGPD e exigência das lojas): Ajustes → Conta. Apaga cadastro, favoritas na nuvem e o login.
-- **Sair da conta:** limpa as favoritas do aparelho; elas continuam na conta.
+- **Sair da conta:** limpa as favoritas e a foto do aparelho; elas continuam na conta.
+- **Foto de perfil:** menu do perfil → Foto de perfil (ou Ajustes → Conta). 23 Rostos da Galeria recortados das
+  obras: retratos (Mona Lisa, Platão, Aristóteles...) e bichos, astros e cores (O Grito, o leão, a lua...).
+  Sem escolha, fica a inicial do nome. Com conta, vale em todos os aparelhos (`users/{uid}.avatar`).
+  Para mudar a lista, edite `tools/galeria/dados/avatares.json`: o workflow de imagens recorta sozinho e usa
+  o original do Commons quando o rosto é pequeno na imagem de 1200 px. Foto própria ainda não: depende do
+  servidor (Parte C), de moderação e da regra de idade.
+- **Turmas:** grupos fechados de amigos (até 30 pessoas; até 20 turmas por conta) que comentam a obra do dia
+  juntos. Na tela Hoje e em cada obra: o **veredito da turma** (Obra-prima, Não entendi, Meu sobrinho faria),
+  as últimas mensagens e os botões **Abrir a conversa** e **Comentar em cima da obra** (pinos na pintura,
+  só em obras com imagem própria, sem direito autoral e sem véu). Entra quem abre o link de convite
+  (`#turma=<código>`); quem criou pode trocar o link, tirar pessoas, apagar mensagens e a turma.
+  Texto livre só para quem declara 18 anos ou mais (guardamos só `users/{uid}.maior`); os demais usam
+  15 frases prontas. Links são recusados (no app e nas regras do banco). Toda mensagem pode ser denunciada
+  (`denuncias`, que só se lê pelo console do Firebase) e qualquer pessoa pode ser bloqueada (só no aparelho).
+  Excluir a conta apaga as turmas que a pessoa criou e as mensagens, votos e participação nas outras.
 - **Ocultar nudez artística:** Ajustes. 30 obras marcadas pela curadoria aparecem desfocadas até a pessoa tocar.
 - **Sem internet:** aviso claro, estudos de cor no lugar das imagens, e as imagens voltam sozinhas.
 - **Publicar no story**, **compartilhar**, **lembrete diário**, **backup das favoritas**, **busca de artistas**.
@@ -92,7 +116,7 @@ escuro garante o contraste dos textos e botões. Barra inferior flutuante com r�
 
 Passo a passo em `firebase/LEIA-ME.md`: regras, login com e-mail, chave restrita, publicação
 automática no Firebase Hosting, plano Blaze com alerta de custo, funções do servidor, aviso diário,
-Brevo, App Check, erros e login com a Apple.
+Brevo, App Check, erros, denúncias das turmas e login com a Apple.
 
 ## Curadoria
 

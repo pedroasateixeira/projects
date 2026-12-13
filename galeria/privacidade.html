@@ -24,11 +24,12 @@
 
 <h2 id="dados">2. Dados que usamos</h2>
 <h3>Sem conta</h3>
-<p>Você pode usar o app sem criar conta. Nesse caso, suas favoritas, sua sequência de dias, o lembrete e as preferências ficam <b>só no seu aparelho</b>, e não recebemos esses dados.</p>
+<p>Você pode usar o app sem criar conta. Nesse caso, suas favoritas, a foto de perfil escolhida, sua sequência de dias, o lembrete e as preferências ficam <b>só no seu aparelho</b>, e não recebemos esses dados.</p>
 <h3>Com conta</h3>
 <ul>
 <li><b>Cadastro:</b> nome, e-mail, forma de entrar (Apple, Google ou e-mail e senha), se o e-mail foi confirmado, idioma do aparelho, se você usa o app instalado ou o site, datas de criação e de último acesso.</li>
-<li><b>Uso do app:</b> a lista de obras favoritas, para sincronizar entre seus aparelhos.</li>
+<li><b>Uso do app:</b> a lista de obras favoritas e a foto de perfil que você escolheu entre os Rostos da Galeria (recortes das obras do acervo, nunca uma foto sua), para sincronizar entre seus aparelhos.</li>
+<li><b>Turmas (se você participar de alguma):</b> as turmas de que você faz parte, o nome que você usa em cada uma, as mensagens que você envia (texto ou frase pronta e, nos comentários em cima da obra, o ponto da pintura), seus votos no veredito, suas reações e as denúncias que você fizer. Também guardamos se você declarou ter 18 anos ou mais (só isso, não a data de nascimento).</li>
 <li><b>Consentimento de marketing:</b> se você aceitou receber novidades por e-mail, quando aceitou ou recusou e a versão do texto apresentado.</li>
 </ul>
 <p>A senha de quem entra com e-mail é guardada pelo Firebase Authentication de forma protegida; nós não temos acesso a ela. Quem entra com Apple pode escolher ocultar o e-mail; nesse caso recebemos um endereço de encaminhamento criado pela Apple.</p>
@@ -39,7 +40,9 @@
 <table class="doc-table">
 <thead><tr><th>Finalidade</th><th>Dados</th><th>Base legal (LGPD)</th></tr></thead>
 <tbody>
-<tr><td>Criar e manter sua conta, sincronizar favoritas</td><td>Cadastro e favoritas</td><td>Execução de contrato (art. 7º, V)</td></tr>
+<tr><td>Criar e manter sua conta, sincronizar favoritas e foto de perfil</td><td>Cadastro, favoritas e foto de perfil escolhida</td><td>Execução de contrato (art. 7º, V)</td></tr>
+<tr><td>Turmas: conversar, votar e comentar as obras com quem você convidou</td><td>Participação, nome na turma, mensagens, votos, reações e idade declarada</td><td>Execução de contrato (art. 7º, V)</td></tr>
+<tr><td>Moderar as turmas e atender denúncias</td><td>Mensagem denunciada, quem a escreveu, quem denunciou e o motivo</td><td>Legítimo interesse (art. 7º, IX) e cumprimento de obrigação legal (art. 7º, II)</td></tr>
 <tr><td>Enviar novidades, exposições e convites por e-mail</td><td>Nome e e-mail</td><td>Consentimento (art. 7º, I), que você pode retirar a qualquer momento</td></tr>
 <tr><td>Prevenir fraudes e abusos, proteger contas</td><td>Dados técnicos de acesso</td><td>Legítimo interesse (art. 7º, IX) e cumprimento de obrigação legal (art. 7º, II)</td></tr>
 <tr><td>Guardar registros de acesso exigidos por lei</td><td>Registros de acesso ao aplicativo</td><td>Obrigação legal (Marco Civil da Internet, art. 15)</td></tr>
@@ -49,7 +52,8 @@
 
 <h2 id="compartilhamento">4. Com quem compartilhamos</h2>
 <ul>
-<li><b>Google (Firebase Authentication e Cloud Firestore):</b> guarda a conta, as favoritas e o cadastro, como operador de dados.</li>
+<li><b>Google (Firebase Authentication e Cloud Firestore):</b> guarda a conta, as favoritas, a foto de perfil escolhida, as turmas e o cadastro, como operador de dados.</li>
+<li><b>As pessoas da sua turma:</b> veem o nome que você usa na turma, sua foto de perfil escolhida, suas mensagens, votos e reações. Ninguém de fora da turma vê. A denúncia não mostra para a pessoa denunciada quem denunciou.</li>
 <li><b>Apple e Google:</b> confirmam sua identidade quando você escolhe entrar com eles.</li>
 <li><b>Ferramenta de envio de e-mails:</b> quando houver envio de novidades, recebe nome e e-mail de quem aceitou. [indicar o fornecedor escolhido]</li>
 <li><b>Autoridades:</b> quando houver obrigação legal ou ordem judicial.</li>
@@ -57,7 +61,8 @@
 <p>Alguns desses fornecedores guardam dados fora do Brasil. Nesses casos, a transferência segue o art. 33 da LGPD, com cláusulas contratuais e garantias de proteção oferecidas por eles.</p>
 
 <h2 id="guarda">5. Por quanto tempo guardamos</h2>
-<p>Os dados da conta ficam guardados enquanto ela existir. Ao excluir a conta, apagamos o cadastro e as favoritas na hora; cópias de segurança são eliminadas no ciclo normal dos fornecedores. Registros de acesso são guardados por 6 meses, como exige o Marco Civil da Internet. Se você retirar o consentimento de marketing, paramos de enviar e-mails e guardamos só o registro da sua escolha.</p>
+<p>Os dados da conta ficam guardados enquanto ela existir. Ao excluir a conta, apagamos o cadastro, as favoritas, a foto de perfil escolhida, suas mensagens, votos e participação nas turmas, e as turmas que você criou, na hora; cópias de segurança são eliminadas no ciclo normal dos fornecedores. Registros de acesso são guardados por 6 meses, como exige o Marco Civil da Internet. Se você retirar o consentimento de marketing, paramos de enviar e-mails e guardamos só o registro da sua escolha.</p>
+<p>Nas turmas, cada mensagem fica até ser apagada por quem escreveu ou por quem criou a turma, ou até a turma ser apagada. Se você sair de uma turma, suas mensagens antigas continuam lá, sem o seu nome; apague-as antes de sair se preferir. Denúncias ficam guardadas pelo tempo necessário para a moderação e para cumprir a lei. O bloqueio de uma pessoa fica só no seu aparelho.</p>
 
 <h2 id="direitos">6. Seus direitos</h2>
 <p>Pela LGPD (art. 18), você pode pedir a qualquer momento:</p>
@@ -76,6 +81,7 @@
 
 <h2 id="criancas">8. Crianças e adolescentes</h2>
 <p>O app é pensado para o público geral. A criação de conta é destinada a maiores de 13 anos; adolescentes devem usá-lo com o conhecimento dos responsáveis. Algumas obras clássicas mostram nudez artística. Se soubermos que uma criança criou conta sem autorização dos responsáveis, a conta será excluída.</p>
+<p>Nas turmas, só entra quem recebe um link de convite, e só a turma vê o que é escrito. Mensagens de texto livre são só para quem declara ter 18 anos ou mais; quem tem menos conversa com frases prontas, sem links e sem texto livre. Toda mensagem pode ser denunciada, e qualquer pessoa pode ser bloqueada.</p>
 
 <h2 id="mudancas">9. Mudanças nesta política</h2>
 <p>Se esta política mudar de forma importante, avisaremos no app antes de a mudança valer. A data da versão fica no topo desta página.</p>

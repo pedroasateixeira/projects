@@ -13,12 +13,18 @@ service cloud.firestore {
     function str(v, max) { return v is string && v.size() <= max; }
     function optStr(v, max) { return v == null || str(v, max); }
 
-    // Favoritas: users/{uid} = { favs: [ids], updatedAt }
+    // Perfil: users/{uid} = { favs: [ids], avatar: "id", turmas: [ids], maior, updatedAt }
+    // avatar é o id de um dos Rostos da Galeria (js/avatares.js) ou "letra" (sem foto).
+    // turmas lista as turmas de que a pessoa participa. maior é a idade declarada
+    // (18 anos ou mais), que libera escrever mensagens livres nas turmas.
     match /users/{uid} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
-        && data().keys().hasOnly(['favs', 'updatedAt'])
-        && data().favs is list && data().favs.size() <= 500
+        && data().keys().hasOnly(['favs', 'avatar', 'turmas', 'maior', 'updatedAt'])
+        && (!('favs' in data()) || (data().favs is list && data().favs.size() <= 500))
+        && (!('avatar' in data()) || (data().avatar is string && data().avatar.matches('[a-z0-9-]{1,40}')))
+        && (!('turmas' in data()) || (data().turmas is list && data().turmas.size() <= 20))
+        && (!('maior' in data()) || data().maior is bool)
         && data().updatedAt == request.time;
     }
 
@@ -53,6 +59,126 @@ service cloud.firestore {
         && data().createdAt == resource.data.createdAt
         && data().termsVersion == resource.data.termsVersion
         && data().source == resource.data.source;
+    }
+
+    // ---------- Turmas: grupos fechados de amigos que comentam as obras ----------
+    // Só quem é membro lê e escreve. Entra quem tem o código do convite (link enviado
+    // por alguém da turma). Mensagens livres só para quem declarou ter 18 anos ou mais;
+    // os demais usam as frases prontas do app. Ver js/turmas.js.
+    function codigo(c) { return c is string && c.matches('[A-Za-z0-9]{16,32}'); }
+    function membro(tid) {
+      return signedIn() && exists(/databases/$(database)/documents/turmas/$(tid)/membros/$(request.auth.uid));
+    }
+    function donoDe(tid) {
+      return signedIn() && get(/databases/$(database)/documents/turmas/$(tid)).data.dono == request.auth.uid;
+    }
+    function maior() {
+      let u = /databases/$(database)/documents/users/$(request.auth.uid);
+      return exists(u) && get(u).data.get('maior', false) == true;
+    }
+    function avatarOk(d) {
+      return !('avatar' in d) || d.avatar == null || (d.avatar is string && d.avatar.matches('[a-z0-9-]{1,40}'));
+    }
+
+    // Convite: convites/{código} = { turma, nome, dono, criado }. Quem tem o link lê
+    // o convite para saber em que turma vai entrar; ninguém lista os convites.
+    match /convites/{cod} {
+      allow get: if signedIn();
+      allow create: if signedIn() && codigo(cod)
+        && data().keys().hasOnly(['turma', 'nome', 'dono', 'criado'])
+        && data().dono == request.auth.uid
+        && str(data().turma, 40) && str(data().nome, 40)
+        && getAfter(/databases/$(database)/documents/turmas/$(data().turma)).data.dono == request.auth.uid
+        && getAfter(/databases/$(database)/documents/turmas/$(data().turma)).data.convite == cod
+        && data().criado == request.time;
+      allow update: if signedIn() && resource.data.dono == request.auth.uid
+        && data().diff(resource.data).affectedKeys().hasOnly(['nome']) && str(data().nome, 40);
+      allow delete: if signedIn() && resource.data.dono == request.auth.uid;
+    }
+
+    match /turmas/{tid} {
+      allow get: if membro(tid);
+      // quem cria já entra como membro no mesmo lote
+      allow create: if signedIn()
+        && data().keys().hasOnly(['nome', 'dono', 'convite', 'criada'])
+        && data().dono == request.auth.uid
+        && str(data().nome, 40) && data().nome.size() > 0
+        && codigo(data().convite)
+        && data().criada == request.time
+        && existsAfter(/databases/$(database)/documents/turmas/$(tid)/membros/$(request.auth.uid));
+      allow update: if signedIn() && resource.data.dono == request.auth.uid
+        && data().diff(resource.data).affectedKeys().hasOnly(['nome', 'convite'])
+        && str(data().nome, 40) && data().nome.size() > 0 && codigo(data().convite);
+      allow delete: if signedIn() && resource.data.dono == request.auth.uid;
+
+      // Membros: turmas/{tid}/membros/{uid} = { nome, avatar, convite, desde }
+      match /membros/{uid} {
+        allow read: if membro(tid);
+        allow create: if isOwner(uid)
+          && data().keys().hasOnly(['nome', 'avatar', 'convite', 'desde'])
+          && str(data().nome, 40) && data().nome.size() > 0
+          && avatarOk(data())
+          && codigo(data().convite)
+          && getAfter(/databases/$(database)/documents/turmas/$(tid)).data.convite == data().convite
+          && data().desde == request.time;
+        allow update: if isOwner(uid)
+          && data().diff(resource.data).affectedKeys().hasOnly(['nome', 'avatar'])
+          && str(data().nome, 40) && data().nome.size() > 0 && avatarOk(data());
+        allow delete: if isOwner(uid) || donoDe(tid);
+      }
+
+      // Mensagens: { autor, obra, texto | frase, x, y (comentário em cima da obra), resp, reac, criada }
+      match /msgs/{mid} {
+        function msgOk(d) {
+          return d.keys().hasOnly(['autor', 'obra', 'texto', 'frase', 'x', 'y', 'resp', 'reac', 'criada'])
+            && d.autor == request.auth.uid
+            && d.criada == request.time
+            && (d.obra == null || str(d.obra, 80))
+            && (('texto' in d) != ('frase' in d))
+            && (!('texto' in d) || (d.texto is string && d.texto.size() > 0 && d.texto.size() <= 280
+                                    && !d.texto.matches('(?is).*(https?:|www[.]).*') && maior()))
+            && (!('frase' in d) || (d.frase is string && d.frase.matches('[a-z0-9-]{1,30}')))
+            && (('x' in d) == ('y' in d))
+            && (!('x' in d) || (d.obra is string && d.x is number && d.y is number
+                                && d.x >= 0 && d.x <= 1 && d.y >= 0 && d.y <= 1))
+            && (!('resp' in d) || d.resp == null || str(d.resp, 40))
+            && (!('reac' in d) || d.reac.size() == 0);
+        }
+        allow read: if membro(tid);
+        allow create: if membro(tid) && msgOk(request.resource.data);
+        // reações: cada pessoa só mexe na própria (reac.{uid})
+        allow update: if membro(tid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reac'])
+          && request.resource.data.reac.diff(resource.data.get('reac', {})).affectedKeys().hasOnly([request.auth.uid])
+          && (!(request.auth.uid in request.resource.data.reac)
+              || request.resource.data.reac[request.auth.uid] in ['riso', 'uau', 'amor', 'hmm']);
+        allow delete: if signedIn() && (resource.data.autor == request.auth.uid || donoDe(tid));
+      }
+
+      // Veredito da turma sobre uma obra: vereditos/{obra} = { votos: { uid: opção } }
+      match /vereditos/{obra} {
+        function votoOk(antes) {
+          return request.resource.data.keys().hasOnly(['votos'])
+            && request.resource.data.votos.diff(antes).affectedKeys().hasOnly([request.auth.uid])
+            && (!(request.auth.uid in request.resource.data.votos)
+                || request.resource.data.votos[request.auth.uid] in ['prima', 'naoentendi', 'sobrinho']);
+        }
+        allow read: if membro(tid);
+        allow create: if membro(tid) && votoOk({});
+        allow update: if membro(tid) && votoOk(resource.data.votos);
+        allow delete: if donoDe(tid);
+      }
+    }
+
+    // Denúncia de mensagem: vai para a moderação (painel do Firebase); ninguém lê pelo app.
+    match /denuncias/{id} {
+      allow create: if signedIn()
+        && data().keys().hasOnly(['turma', 'msg', 'autor', 'texto', 'motivo', 'por', 'criada'])
+        && data().por == request.auth.uid
+        && data().criada == request.time
+        && str(data().turma, 40) && str(data().msg, 40) && str(data().autor, 128)
+        && str(data().texto, 300) && data().motivo in ['ofensa', 'assedio', 'spam', 'outro']
+        && exists(/databases/$(database)/documents/turmas/$(data().turma)/membros/$(request.auth.uid));
     }
 
     // Qualquer outro caminho: fechado.

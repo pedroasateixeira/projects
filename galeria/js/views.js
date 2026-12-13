@@ -3,7 +3,7 @@
    inferior; Ajustes vem do menu do perfil. Carregado depois de js/app.js. */
 const GBViews=(()=>{
   const SCREENS={
-    hoje:["hoje","quiz-sec","arquivo"],
+    hoje:["hoje","turma-sec","quiz-sec","arquivo"],
     epocas:["salas"],
     artistas:["artistas"],
     acervo:["acervo"],

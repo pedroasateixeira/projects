@@ -2,12 +2,13 @@
 # Busca no Wikimedia Commons as imagens das obras novas (só domínio público e licenças livres),
 # gera WebP e prévias de link, atualiza os créditos e as páginas de compartilhamento
 # e grava tudo de volta no mesmo branch.
-# Roda sozinho quando o acervo (galeria/js/data.js) muda, ou à mão na aba Actions.
+# Também recorta as fotos de perfil prontas (Rostos da Galeria, tools/galeria/dados/avatares.json).
+# Roda sozinho quando o acervo (galeria/js/data.js) ou a lista de fotos muda, ou à mão na aba Actions.
 name: Galeria · imagens
 
 on:
   push:
-    paths: ["galeria/js/data.js", "tools/galeria/scripts/**", "tools/galeria/site.json", ".github/workflows/galeria-imagens.yml"]
+    paths: ["galeria/js/data.js", "tools/galeria/scripts/**", "tools/galeria/site.json", "tools/galeria/dados/avatares.json", ".github/workflows/galeria-imagens.yml"]
   workflow_dispatch:
     inputs:
       forcar:
@@ -50,6 +51,12 @@ jobs:
           SO: ${{ inputs.so && format('--so={0}', inputs.so) || '' }}
         # o Wikimedia libera poucos downloads por minuto: o script para sozinho antes do limite do job
         run: node scripts/imagens.mjs --minutos=70 $FORCAR $SO
+      - name: Fotos de perfil (Rostos da Galeria)
+        env:
+          WIKI_UA: ${{ vars.WIKI_UA }}
+          FORCAR: ${{ inputs.forcar && '--forcar' || '' }}
+        # rostos pequenos na imagem de 1200 px (Platão, Aristóteles) saem do original do Commons
+        run: node scripts/avatares.mjs $FORCAR
       - name: Atualizar páginas de compartilhamento
         env:
           SITE_URL: ${{ vars.SITE_URL }}
@@ -57,7 +64,7 @@ jobs:
       - name: Gravar no branch
         working-directory: .
         run: |
-          git add -A galeria/img/obras galeria/js/imagens.js galeria/o galeria/sitemap.xml galeria/robots.txt galeria/index.html galeria/js/story.js tools/galeria/dados
+          git add -A galeria/img/obras galeria/js/imagens.js galeria/img/avatares galeria/js/avatares.js galeria/o galeria/sitemap.xml galeria/robots.txt galeria/index.html galeria/js/story.js tools/galeria/dados
           if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Galeria: imagens próprias e páginas de compartilhamento (automático)"

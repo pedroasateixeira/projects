@@ -1,0 +1,14 @@
+{
+  "name": "galeria-regras",
+  "private": true,
+  "description": "Testes das regras do banco (firebase/firestore.rules) no emulador do Firestore. Precisa de Java 21.",
+  "type": "module",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-galeria \"node --test regras.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-tools": "^14.27.0"
+  }
+}

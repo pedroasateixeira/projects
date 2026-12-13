@@ -6,6 +6,7 @@
   "scripts": {
     "test": "playwright test",
     "imagens": "node scripts/imagens.mjs",
+    "avatares": "node scripts/avatares.mjs",
     "paginas": "node scripts/paginas.mjs",
     "paginas:checar": "node scripts/paginas.mjs --checar",
     "test:unidade": "node --test \"scripts/*.test.mjs\" \"functions/test/*.test.js\""
