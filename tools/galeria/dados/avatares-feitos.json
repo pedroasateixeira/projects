@@ -6,9 +6,9 @@
    0.452,
    0.044
   ],
-  "fonte": "local-pequena",
-  "lado": 53,
-  "v": "5efcb2e4"
+  "fonte": "commons",
+  "lado": 168,
+  "v": "8da09e9b"
  },
  "arnolfini": {
   "obra": "casal-arnolfini",
@@ -17,9 +17,9 @@
    0.205,
    0.17
   ],
-  "fonte": "local-pequena",
-  "lado": 186,
-  "v": "a0443bdc"
+  "fonte": "commons",
+  "lado": 653,
+  "v": "b15e9bc0"
  },
  "cachorro-arnolfini": {
   "obra": "casal-arnolfini",
@@ -28,9 +28,9 @@
    0.874,
    0.12
   ],
-  "fonte": "local-pequena",
-  "lado": 132,
-  "v": "6b4e5517"
+  "fonte": "commons",
+  "lado": 461,
+  "v": "3d87f5ed"
  },
  "cachorro-cassatt": {
   "obra": "menina-poltrona-azul",
@@ -39,9 +39,9 @@
    0.452,
    0.12
   ],
-  "fonte": "local-pequena",
-  "lado": 144,
-  "v": "1c8853bf"
+  "fonte": "commons",
+  "lado": 461,
+  "v": "3838db60"
  },
  "castiglione": {
   "obra": "retrato-castiglione",
@@ -127,9 +127,9 @@
    0.489,
    0.12
   ],
-  "fonte": "local-pequena",
-  "lado": 144,
-  "v": "c01c4488"
+  "fonte": "commons",
+  "lado": 649,
+  "v": "808da9c1"
  },
  "lua-van-gogh": {
   "obra": "noite-estrelada",
@@ -138,9 +138,9 @@
    0.18,
    0.18
   ],
-  "fonte": "local-pequena",
-  "lado": 216,
-  "v": "d3e89dd7"
+  "fonte": "commons",
+  "lado": 338,
+  "v": "6c45ec64"
  },
  "moca-perola": {
   "obra": "moca-perola",
@@ -193,9 +193,9 @@
    0.135,
    0.16
   ],
-  "fonte": "local-pequena",
-  "lado": 192,
-  "v": "e120adf5"
+  "fonte": "commons",
+  "lado": 1185,
+  "v": "a7cb26c7"
  },
  "platao": {
   "obra": "escola-atenas",
@@ -204,9 +204,9 @@
    0.456,
    0.046
   ],
-  "fonte": "local-pequena",
-  "lado": 55,
-  "v": "d4d3e2fb"
+  "fonte": "commons",
+  "lado": 176,
+  "v": "55dbebf2"
  },
  "rembrandt": {
   "obra": "autorretrato-dois-circulos",
