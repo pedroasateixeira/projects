@@ -21,7 +21,7 @@ test.describe("acessibilidade", () => {
     expect(await auditar(page)).toEqual([]);
   });
 
-  for (const tela of ["hoje", "salas", "artistas", "acervo", "favoritas", "ajustes"]) {
+  for (const tela of ["hoje", "salas", "turma", "artistas", "acervo", "favoritas", "ajustes"]) {
     test(`tela ${tela}`, async ({ page }) => {
       await visitante(page);
       await page.goto("./#" + tela);
@@ -48,13 +48,21 @@ test.describe("acessibilidade", () => {
     expect(await auditar(page)).toEqual([]);
   });
 
-  test("turma: Hoje, conversa, ações e comentários em cima da obra", async ({ page }) => {
+  test("criar turma: configurações com as épocas abertas", async ({ page }) => {
+    await pessoa(page, "u1", "Pedro");
+    await page.goto("./#turma");
+    await page.locator('#turma-hoje [data-tt="criar"]').click();
+    await page.locator("#tsheet").getByText("Épocas que eu escolher").click();
+    await page.locator('[name="ep"][value="barroco"]').check();
+    expect(await auditar(page)).toEqual([]);
+  });
+
+  test("turma: aba, conversa, ações e comentários em cima da obra", async ({ page }) => {
     await pessoa(page, "u1", "Pedro", { ...turma({ msgs: { a1: { autor: "u7", texto: "Que olhar", obra: "mona-lisa" }, a2: { autor: "u1", frase: "kkk", reac: { u7: "riso" } } } }), "users/u1": { turmas: ["t1"], maior: true } });
-    await page.goto("./");
+    await page.goto("./#turma");
     await expect(page.locator("#turma-hoje .vd")).toBeVisible();
     await page.locator('#turma-hoje [data-vd="prima"]').click();
-    await page.locator("#turma-sec").scrollIntoViewIfNeeded();
-    expect(await auditar(page), "Hoje").toEqual([]);
+    expect(await auditar(page), "aba Turma").toEqual([]);
     await page.locator('#turma-hoje [data-tp="conversa"]').click();
     await expect(page.locator(".cm")).toHaveCount(2);
     expect(await auditar(page), "conversa").toEqual([]);
@@ -107,7 +115,7 @@ for (const largura of [360, 768, 1280]) {
   test(`sem rolagem lateral em ${largura}px`, async ({ page }) => {
     await page.setViewportSize({ width: largura, height: 900 });
     await visitante(page);
-    for (const h of ["#hoje", "#salas", "#artistas", "#acervo", "#ajustes"]) {
+    for (const h of ["#hoje", "#salas", "#turma", "#artistas", "#acervo", "#ajustes"]) {
       await page.goto("./" + h);
       const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(sobra, h).toBeLessThanOrEqual(0);

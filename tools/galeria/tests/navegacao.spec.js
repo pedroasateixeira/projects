@@ -46,8 +46,9 @@ test("título e prévia de compartilhamento", async ({ page }) => {
 test("abas e botão voltar", async ({ page }) => {
   await visitante(page);
   await page.goto("./");
-  await page.click('.tabbar a[href="#artistas"]');
-  await expect.poll(() => tela(page)).toBe("artistas");
+  await page.click('.tabbar a[href="#turma"]');
+  await expect.poll(() => tela(page)).toBe("turma");
+  await expect(page).toHaveURL(/#turma$/);
   await page.click('.tabbar a[href="#acervo"]');
   await expect.poll(() => tela(page)).toBe("acervo");
   await expect(page).toHaveURL(/#acervo$/);
@@ -120,7 +121,7 @@ test("links de tema e de sala dentro da obra mudam de tela", async ({ page }) =>
 
 test("abrir direto numa aba pelo endereço", async ({ page }) => {
   await visitante(page);
-  for (const [hash, view] of [["#artistas", "artistas"], ["#acervo", "acervo"], ["#favoritas", "favoritas"], ["#ajustes", "ajustes"], ["#salas", "epocas"]]) {
+  for (const [hash, view] of [["#turma", "turma"], ["#artistas", "acervo"], ["#acervo", "acervo"], ["#favoritas", "favoritas"], ["#ajustes", "ajustes"], ["#salas", "epocas"]]) {
     await page.goto("./" + hash);
     await expect.poll(() => tela(page)).toBe(view);
   }
@@ -138,4 +139,74 @@ test("link direto para uma aba: voltar e a aba Hoje levam para Hoje", async ({ p
   await page.goto("./#artistas");
   await page.goBack();
   await expect.poll(() => tela(page)).toBe("hoje");
+});
+
+test("Acervo: obras e artistas no mesmo lugar, com atalho para o artista na busca", async ({ page }) => {
+  await visitante(page);
+  await page.goto("./#acervo");
+  await expect(page.locator("#acv-obras")).toBeVisible();
+  await expect(page.locator("#artistas")).toBeHidden();
+  await page.click('[data-acv="artistas"]');
+  await expect(page.locator("#artistas")).toBeVisible();
+  await expect(page.locator("#acv-obras")).toBeHidden();
+  await expect(page.locator('[data-acv="artistas"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#col-title")).toContainText("artistas");
+  await expect(page.locator("#artists .card, #artists button, #artists a").first()).toBeVisible();
+  await page.click('[data-acv="obras"]');
+  await expect(page.locator("#acv-obras")).toBeVisible();
+  await expect(page.locator('[data-acv="obras"]')).toHaveAttribute("aria-pressed", "true");
+
+  // procurar pelo nome mostra um atalho para a página do artista
+  const nome = await page.evaluate(() => ARTISTS[WORKS[0].a].name);
+  await page.fill("#q", nome);
+  const atalho = page.locator("#acv-quem [data-artist]");
+  await expect(atalho.first()).toBeVisible();
+  await expect(atalho.first()).toContainText(nome);
+  await atalho.first().click();
+  await expect(page.locator("#viewer")).toBeVisible();
+  await expect(page.locator("#viewer .artist-hero h2")).toHaveText(nome);
+
+  // o endereço antigo #artistas abre o Acervo já na lista de artistas
+  await page.goto("./#artistas");
+  await expect.poll(() => tela(page)).toBe("acervo");
+  await expect(page.locator("#artistas")).toBeVisible();
+});
+
+const tintaNaAba = page => page.evaluate(() => {
+  const g = document.querySelector(".ink-m").getBoundingClientRect(), a = document.querySelector('.tabbar a[aria-current="true"]').getBoundingClientRect();
+  return Math.abs(g.left - a.left) + Math.abs(g.width - a.width);
+});
+const animando = page => page.evaluate(() => document.querySelector(".tab-ink").getAnimations({ subtree: true }).length);
+
+test("a tinta vinho fica embaixo da aba escolhida e escorre até a próxima", async ({ page }) => {
+  await visitante(page);
+  await page.goto("./");
+  await expect(page.locator(".tabbar")).toHaveClass(/tinta/);
+  expect(await tintaNaAba(page)).toBeLessThan(2);
+  await page.click('.tabbar a[href="#turma"]');
+  expect(await animando(page)).toBeGreaterThan(0);
+  await expect.poll(() => animando(page)).toBe(0);
+  expect(await tintaNaAba(page)).toBeLessThan(2);
+  // trocar de novo no meio do caminho parte de onde a tinta está, sem pular
+  await page.click('.tabbar a[href="#favoritas"]');
+  await page.click('.tabbar a[href="#hoje"]');
+  await expect.poll(() => animando(page)).toBe(0);
+  expect(await tintaNaAba(page)).toBeLessThan(2);
+  // em Ajustes nenhuma aba fica marcada
+  await page.click("#profile-btn");
+  await page.click('[data-pm="settings"]');
+  await expect.poll(() => tela(page)).toBe("ajustes");
+  await expect(page.locator(".tabbar")).not.toHaveClass(/tinta/);
+  await expect(page.locator('.tabbar a[aria-current="true"]')).toHaveCount(0);
+});
+
+test.describe("com movimento reduzido", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("a tinta troca de aba sem escorrer", async ({ page }) => {
+    await visitante(page);
+    await page.goto("./");
+    await page.click('.tabbar a[href="#acervo"]');
+    expect(await animando(page)).toBe(0);
+    expect(await tintaNaAba(page)).toBeLessThan(2);
+  });
 });

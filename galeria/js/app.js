@@ -416,9 +416,24 @@ function renderFilters(){
   $("#q").addEventListener("input",()=>{ clearTimeout(renderGrid.t); renderGrid.t=setTimeout(renderGrid,120); });
   $("#fp").addEventListener("change",renderGrid);
 }
+/* Acervo: obras ou artistas (os artistas moram dentro do acervo; #artistas abre direto neles). */
+function acvPainel(p){
+  const art=p==="artistas";
+  $("#acv-obras").hidden=art; $("#artistas").hidden=!art;
+  document.querySelectorAll("[data-acv]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.acv===p)));
+  $("#col-label").textContent=art?"Quem pintou":"Acervo completo";
+  $("#col-title").innerHTML=art?"Os <em>artistas</em>":"Todas as <em>obras</em>";
+  $("#col-sub").hidden=!art;
+}
+document.querySelector(".acv-seg").addEventListener("click",e=>{ const b=e.target.closest("[data-acv]"); if(b) acvPainel(b.dataset.acv); });
+document.addEventListener("gb:tela",e=>{ if(e.detail.pedido==="artistas") acvPainel("artistas"); });
 let GRID_LIST=[];
 function renderGrid(){
   const q=norm($("#q").value.trim()), p=$("#fp").value;
+  // quem busca um artista ganha o atalho para a página dele
+  const quem=$("#acv-quem"), arts=q.length>=3?ARTIST_ORDER.filter(id=>norm(ARTISTS[id].name).includes(q)).slice(0,4):[];
+  quem.hidden=!arts.length;
+  quem.innerHTML=arts.length?`<span class="label">${arts.length>1?"Artistas":"Artista"}</span>`+arts.map(id=>`<button class="tag" type="button" data-artist="${id}">${esc(ARTISTS[id].name)} <span aria-hidden="true">→</span></button>`).join(""):"";
   GRID_LIST=BY_YEAR.filter(w=>(!p||w.p===p)&&(!THEME||w.th===THEME)&&(!q||norm([w.t,w.o,artistOf(w).name,w.mus,w.city,PER[w.p].name].join(" ")).includes(q)));
   $("#count").textContent=GRID_LIST.length===1?"1 obra":`${GRID_LIST.length} obras`;
   const g=$("#grid"); g.innerHTML="";
@@ -510,7 +525,7 @@ document.addEventListener("click",e=>{
   const open=t.closest("[data-open]"); if(open){ openViewer(open.dataset.open,open.dataset.list); return; }
   const room=t.closest("[data-room]"); if(room){ const inViewer=!!t.closest("#viewer"); ROOM=room.dataset.room; if(inViewer) closeViewer(); renderRoom(room.closest("#salas")&&!inViewer?"room":true); return; }
   const ar=t.closest("[data-artist]"); if(ar){ openArtist(ar.dataset.artist); return; }
-  const th=t.closest("[data-theme-go]"); if(th){ closeViewer(); THEME=th.dataset.themeGo; $("#fp").value=""; $("#q").value=""; document.querySelectorAll("#themes [data-th]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.th===THEME)); renderGrid(); if(typeof GBViews!=="undefined") GBViews.show("acervo"); else $("#acervo").scrollIntoView({behavior:motionOK?"smooth":"auto"}); return; }
+  const th=t.closest("[data-theme-go]"); if(th){ closeViewer(); acvPainel("obras"); THEME=th.dataset.themeGo; $("#fp").value=""; $("#q").value=""; document.querySelectorAll("#themes [data-th]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.th===THEME)); renderGrid(); if(typeof GBViews!=="undefined") GBViews.show("acervo"); else $("#acervo").scrollIntoView({behavior:motionOK?"smooth":"auto"}); return; }
   const fav=t.closest("[data-fav]"); if(fav){ const on=toggleFav(fav.dataset.fav); if(on&&motionOK){ fav.classList.remove("stamp"); void fav.offsetWidth; fav.classList.add("stamp"); } toast(on?"Obra guardada nas favoritas":"Obra removida das favoritas"); return; }
   const sh=t.closest("[data-share]"); if(sh){ const w=W[sh.dataset.share]; GBShare.share(w,artistOf(w)).then(r=>{ if(r==="copied") toast("Link copiado. É só colar na conversa."); else if(r==="fail") toast("Não foi possível compartilhar"); }); return; }
   const stb=t.closest("[data-story]"); if(stb){ const w=W[stb.dataset.story]; GBStory.open(w,storyDeps(w)); return; }

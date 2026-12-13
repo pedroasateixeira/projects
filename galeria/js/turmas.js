@@ -2,7 +2,9 @@
    Só dados (Cloud Firestore); as telas ficam em js/conversa.js.
 
    No banco (regras em firebase/firestore.rules):
-   - turmas/{tid} = { nome, dono, convite, criada }
+   - turmas/{tid} = { nome, dono, convite, criada, tema, epocas, livre }
+       tema "dia": a obra do dia do app; tema "epocas": todo dia uma obra das épocas escolhidas
+       (para um professor dar aula sobre um período). livre false: só frases prontas.
    - turmas/{tid}/membros/{uid} = { nome, avatar, convite, desde }
    - turmas/{tid}/msgs/{mid} = { autor, obra, texto | frase, x, y, resp, reac: {uid: reação}, criada }
        x e y (0 a 1) marcam um comentário em cima da pintura
@@ -26,7 +28,27 @@ const FRASES=[
 const REACOES=[{id:"riso",e:"😂",n:"Rir"},{id:"uau",e:"😮",n:"Uau"},{id:"amor",e:"❤️",n:"Amei"},{id:"hmm",e:"🧐",n:"Hmm"}];
 const VEREDITOS=[{id:"prima",e:"🖼️",t:"Obra-prima"},{id:"naoentendi",e:"🤔",t:"Não entendi"},{id:"sobrinho",e:"🖍️",t:"Meu sobrinho faria"}];
 const MAX_TURMAS=20, MAX_MEMBROS=30, MAX_TEXTO=280;
+const EPOCAS=PERIODS.map(p=>p.id);
+/* Configurações da turma, com os valores de antes delas existirem. */
+function config(t){
+  const epocas=Array.isArray(t&&t.epocas)?t.epocas.filter(e=>EPOCAS.includes(e)):[];
+  return {tema:t&&t.tema==="epocas"&&epocas.length?"epocas":"dia",epocas,livre:!(t&&t.livre===false)};
+}
+function limparConfig(o={}){
+  const epocas=[...new Set((o.epocas||[]).filter(e=>EPOCAS.includes(e)))];
+  return {tema:o.tema==="epocas"?"epocas":"dia",epocas:o.tema==="epocas"?epocas:[],livre:o.livre!==false};
+}
+/* Obra da turma no dia: a do app, ou uma das épocas escolhidas (a mesma para todos da turma). */
+function obraDoDia(t,d=new Date()){
+  const c=config(t); if(c.tema!=="epocas") return null;
+  let pool=DAILY_POOL.filter(w=>c.epocas.includes(w.p));
+  if(!pool.length) pool=WORKS.filter(w=>c.epocas.includes(w.p));
+  if(!pool.length) return null;
+  return pool[(dayNum(d)+hash(t.id))%pool.length];
+}
 const BLOQ="gb-bloqueados", ATUAL="gb-turma-atual", VISTO="gb-turma-visto";
+// até quando a pessoa já viu a conversa; por conta, para duas contas no mesmo aparelho não se confundirem
+const chaveVisto=tid=>VISTO+"-"+(fire?fire.uid+"-":"")+tid;
 
 let fire=null, turmas=[], membros={}, maior=null, pronto=false, unsubs=[];
 const subs=new Set();
@@ -59,6 +81,8 @@ async function iniciar(){
 }
 function parar(){ unsubs.forEach(f=>f()); unsubs=[]; turmas=[]; membros={}; maior=null; pronto=false; fire=null; }
 function ouvirMembros(t){
+  // nome e configurações mudam quando quem criou edita a turma
+  unsubs.push(fire.F.onSnapshot(P("turmas",t.id),s=>{ if(!s.exists()) return; Object.assign(t,s.data()); emit(); },()=>{}));
   // se a pessoa foi tirada da turma (ou a turma acabou), ela some da lista
   const fora=()=>{ if(!fire||!turmas.some(x=>x.id===t.id)) return; turmas=turmas.filter(x=>x.id!==t.id); salvarLista().catch(()=>{}); emit(); };
   unsubs.push(fire.F.onSnapshot(C("turmas",t.id,"membros"),s=>{
@@ -72,18 +96,19 @@ const meuNome=()=>{ const u=fire&&fire.user; return ((u&&u.displayName)||"").tri
 const minhaFoto=()=>{ const a=typeof GBAvatar!=="undefined"?GBAvatar.chosen():null; return a&&GBAvatar.byId(a)?a:null; };
 
 /* ---------- turmas ---------- */
-async function criar(nome,eu){
+async function criar(nome,eu,opcoes={}){
   if(!fire) return {ok:false,code:"no-user"};
   if(turmas.length>=MAX_TURMAS) return {ok:false,code:"limite"};
   nome=String(nome||"").trim().slice(0,40); eu=String(eu||"").trim().slice(0,40);
   if(!nome||!eu) return {ok:false,code:"vazio"};
+  const cfg=limparConfig(opcoes); if(cfg.tema==="epocas"&&!cfg.epocas.length) return {ok:false,code:"epocas"};
   try{
     const F=fire.F, ref=F.doc(C("turmas")), tid=typeof ref==="string"?ref.split("/").pop():ref.id, cod=codigoNovo(), b=F.writeBatch(fire.db);
-    b.set(ref,{nome,dono:fire.uid,convite:cod,criada:F.serverTimestamp()});
+    b.set(ref,{nome,dono:fire.uid,convite:cod,criada:F.serverTimestamp(),...cfg});
     b.set(P("turmas",tid,"membros",fire.uid),{nome:eu,avatar:minhaFoto(),convite:cod,desde:F.serverTimestamp()});
     b.set(P("convites",cod),{turma:tid,nome,dono:fire.uid,criado:F.serverTimestamp()});
     await b.commit();
-    const t={id:tid,nome,dono:fire.uid,convite:cod};
+    const t={id:tid,nome,dono:fire.uid,convite:cod,...cfg};
     turmas.push(t); ouvirMembros(t); await salvarLista();
     GBStore.set(ATUAL,tid); emit();
     return {ok:true,turma:t};
@@ -150,6 +175,18 @@ async function novoConvite(tid){
     await b.commit(); t.convite=cod; emit(); return {ok:true,convite:cod};
   }catch(e){ return fail(e); }
 }
+/* Só quem criou: nome e configurações. O convite leva o nome novo. */
+async function configurar(tid,{nome,...opcoes}){
+  const t=turmas.find(x=>x.id===tid); if(!t||t.dono!==fire.uid) return {ok:false,code:"permission-denied"};
+  nome=String(nome||"").trim().slice(0,40); if(!nome) return {ok:false,code:"vazio"};
+  const cfg=limparConfig(opcoes); if(cfg.tema==="epocas"&&!cfg.epocas.length) return {ok:false,code:"epocas"};
+  try{
+    const F=fire.F, b=F.writeBatch(fire.db);
+    b.update(P("turmas",tid),{nome,...cfg});
+    if(nome!==t.nome&&t.convite) b.update(P("convites",t.convite),{nome});
+    await b.commit(); Object.assign(t,{nome,...cfg}); emit(); return {ok:true};
+  }catch(e){ return fail(e); }
+}
 async function remover(tid,uid){
   try{ await fire.F.deleteDoc(P("turmas",tid,"membros",uid)); return {ok:true}; }catch(e){ return fail(e); }
 }
@@ -169,6 +206,12 @@ function ouvir(tid,{obra}={},cb){
   const F=fire.F, q=obra?F.query(C("turmas",tid,"msgs"),F.where("obra","==",obra)):F.query(C("turmas",tid,"msgs"),F.orderBy("criada","desc"),F.limit(120));
   return F.onSnapshot(q,s=>cb(s.docs.map(lerMsg).sort((a,b)=>a.criada-b.criada)),e=>cb(null,e));
 }
+/* Mensagens que chegaram depois de um momento (para o aviso na aba Turma). Lê no máximo 10. */
+function ouvirNovas(tid,desde,cb){
+  if(!fire) return ()=>{};
+  const F=fire.F, q=F.query(C("turmas",tid,"msgs"),F.where("criada",">",new Date(desde||0)),F.orderBy("criada"),F.limit(10));
+  return F.onSnapshot(q,s=>cb(s.docs.map(lerMsg)),()=>cb([]));
+}
 async function enviar(tid,{obra=null,texto,frase,x,y,resp}={}){
   if(!fire) return {ok:false,code:"no-user"};
   const d={autor:fire.uid,obra:obra||null,criada:fire.F.serverTimestamp()};
@@ -177,12 +220,13 @@ async function enviar(tid,{obra=null,texto,frase,x,y,resp}={}){
     if(!texto) return {ok:false,code:"vazio"};
     if(temLink(texto)) return {ok:false,code:"link"};
     if(maior!==true) return {ok:false,code:"idade"};
+    if(!config(turmas.find(t=>t.id===tid)).livre) return {ok:false,code:"livre"};
     d.texto=texto;
   } else if(frase&&FRASES.some(f=>f.id===frase)) d.frase=frase;
   else return {ok:false,code:"vazio"};
   if(typeof x==="number"&&typeof y==="number"&&obra){ d.x=Math.min(1,Math.max(0,+x.toFixed(4))); d.y=Math.min(1,Math.max(0,+y.toFixed(4))); }
   if(resp) d.resp=resp;
-  try{ await fire.F.addDoc(C("turmas",tid,"msgs"),d); GBStore.set(VISTO+"-"+tid,Date.now()); return {ok:true}; }catch(e){ return fail(e); }
+  try{ await fire.F.addDoc(C("turmas",tid,"msgs"),d); GBStore.set(chaveVisto(tid),Date.now()); return {ok:true}; }catch(e){ return fail(e); }
 }
 async function reagir(tid,mid,r){
   try{ await fire.F.updateDoc(P("turmas",tid,"msgs",mid),{["reac."+fire.uid]:r?r:fire.F.deleteField()}); return {ok:true}; }catch(e){ return fail(e); }
@@ -235,6 +279,7 @@ async function limparConta(){
       await F.deleteDoc(P("turmas",t.id,"membros",uid));
     }catch(e){ console.warn("Turma não limpa:",t.id,e.code||e); }
   }
+  try{ Object.keys(localStorage).filter(k=>k.startsWith(VISTO+"-"+uid+"-")).forEach(k=>localStorage.removeItem(k)); }catch(e){}
   turmas=[]; emit();
 }
 
@@ -251,10 +296,10 @@ return {
   membros:tid=>membros[tid]||{},
   atual(){ const id=GBStore.get(ATUAL,null); return turmas.find(t=>t.id===id)||turmas[0]||null; },
   escolher(tid){ GBStore.set(ATUAL,tid); emit(); },
-  visto:(tid,t)=>t==null?GBStore.get(VISTO+"-"+tid,0):GBStore.set(VISTO+"-"+tid,t),
+  visto:(tid,t)=>t==null?GBStore.get(chaveVisto(tid),0):GBStore.set(chaveVisto(tid),t),
   bloqueados,bloquear,textoFrase,temLink,
-  criar,convite,entrar,sair,apagar,novoConvite,remover,meuNomeNa,
-  ouvir,enviar,reagir,apagarMsg,denunciar,ouvirVeredito,votar,declararIdade,limparConta,
+  criar,convite,entrar,sair,apagar,novoConvite,remover,meuNomeNa,configurar,config,obraDoDia,EPOCAS,
+  ouvir,ouvirNovas,enviar,reagir,apagarMsg,denunciar,ouvirVeredito,votar,declararIdade,limparConta,
   linkConvite:t=>location.origin+location.pathname.replace(/[^/]*$/,"")+"#turma="+t.convite
 };
 })();

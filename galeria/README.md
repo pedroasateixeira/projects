@@ -51,7 +51,7 @@ galeria/
 ```
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa os que vêm antes.
-Ao criar um arquivo novo, inclua-o na lista `SHELL` do `sw.js` e troque o número da versão (`galeria-v18`).
+Ao criar um arquivo novo, inclua-o na lista `SHELL` do `sw.js` e troque o número da versão (`galeria-v19`).
 
 Fora desta pasta:
 
@@ -87,6 +87,10 @@ escuro garante o contraste dos textos e botões. Barra inferior flutuante com r�
 ## Funções
 
 - **Telas por aba** e **botão voltar** de app: fecha obra, story, menu ou login; depois volta para Hoje; só então sai.
+  Barra inferior: Hoje, Épocas, **Turma**, Acervo e Favoritas. Os artistas ficam dentro do Acervo (botão
+  Obras | Artistas; procurar um nome também mostra um atalho para o artista; o link antigo `#artistas` continua valendo).
+  Ao trocar de aba, a marca vinho escorre como tinta da aba atual para a nova (filtro SVG "goo" e Web Animations,
+  menos de 0,6 s, com aceleração e freio suaves); com "reduzir movimento" ela só muda de lugar.
 - **Conta:** Apple, Google ou e-mail e senha (com confirmação de e-mail e "esqueci minha senha"). Opcional.
 - **Cadastro para marketing (lead):** `leads/{uid}` com nome, e-mail, forma de entrar, origem e o consentimento de
   marketing (aceite, data e versão do texto). O convite aparece uma vez depois do login, desmarcado por padrão,
@@ -100,10 +104,15 @@ escuro garante o contraste dos textos e botões. Barra inferior flutuante com r�
   o original do Commons quando o rosto é pequeno na imagem de 1200 px. Foto própria ainda não: depende do
   servidor (Parte C), de moderação e da regra de idade.
 - **Turmas:** grupos fechados de amigos (até 30 pessoas; até 20 turmas por conta) que comentam a obra do dia
-  juntos. Na tela Hoje e em cada obra: o **veredito da turma** (Obra-prima, Não entendi, Meu sobrinho faria),
-  as últimas mensagens e os botões **Abrir a conversa** e **Comentar em cima da obra** (pinos na pintura,
-  só em obras com imagem própria, sem direito autoral e sem véu). Entra quem abre o link de convite
-  (`#turma=<código>`); quem criou pode trocar o link, tirar pessoas, apagar mensagens e a turma.
+  juntos. Na aba **Turma** (e em cada obra): a obra do dia, os botões **Abrir a conversa** e **Comentar na obra**,
+  o **veredito da turma** (Obra-prima, Não entendi, Meu sobrinho faria) e as últimas mensagens. Um ponto dourado
+  na aba avisa que chegou mensagem nova desde a última visita. **Comentar em cima da obra** põe pinos na pintura
+  (só em obras com imagem própria, sem direito autoral e sem véu). Entra quem abre o link de convite
+  (`#turma=<código>`): sem conta, o link abre direto o login e, ao entrar, a pessoa já cai dentro da turma
+  (com o primeiro nome da conta). Ao criar, quem cria escolhe **sobre o que a turma conversa** (a obra do dia, ou
+  épocas do acervo, para um professor dar aula sobre um período: todo dia uma obra dessas épocas, a mesma para todos)
+  e **como a turma escreve** (frases prontas e texto livre, ou só frases prontas, valendo também nas regras do banco).
+  Quem criou pode mudar isso depois em Configurações da turma, trocar o link, tirar pessoas, apagar mensagens e a turma.
   Texto livre só para quem declara 18 anos ou mais (guardamos só `users/{uid}.maior`); os demais usam
   15 frases prontas. Links são recusados (no app e nas regras do banco). Toda mensagem pode ser denunciada
   (`denuncias`, que só se lê pelo console do Firebase) e qualquer pessoa pode ser bloqueada (só no aparelho).

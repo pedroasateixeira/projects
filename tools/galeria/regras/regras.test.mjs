@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { test, after } from "node:test";
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
-import { doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, collection, query, where, writeBatch, serverTimestamp as ts, deleteField, addDoc } from "firebase/firestore";
+import { doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, collection, query, where, orderBy, limit, writeBatch, serverTimestamp as ts, deleteField, addDoc } from "firebase/firestore";
 
 const REGRAS = new URL("../../../galeria/firebase/firestore.rules", import.meta.url);
 const env = await initializeTestEnvironment({ projectId: "demo-galeria", firestore: { rules: fs.readFileSync(REGRAS, "utf8"), host: "127.0.0.1", port: 8181 } });
@@ -33,7 +33,7 @@ const A = env.authenticatedContext("ana").firestore();      // dona, maior
 const B = env.authenticatedContext("bia").firestore();      // entra pelo convite, sem idade declarada
 const C = env.authenticatedContext("caio").firestore();     // de fora
 const anon = env.unauthenticatedContext().firestore();
-const COD = "Abc123Abc123Abc1", COD2 = "Xyz987Xyz987Xyz9";
+const COD = "Abc123Abc123Abc1", COD2 = "Xyz987Xyz987Xyz9", COD3 = "Aula555Aula555Au";
 const msgs = c => collection(c, "turmas/t1/msgs");
 
 caso("Ana declara 18+", () => assertSucceeds(setDoc(doc(A, "users/ana"), { maior: true, turmas: ["t1"], updatedAt: ts() }, { merge: true })));
@@ -60,6 +60,21 @@ caso("Bia troca o próprio nome e foto", () => assertSucceeds(updateDoc(doc(B, "
 caso("Bia não troca o nome da Ana", () => assertFails(updateDoc(doc(B, "turmas/t1/membros/ana"), { nome: "Boba" })));
 caso("Bia não muda o nome da turma", () => assertFails(updateDoc(doc(B, "turmas/t1"), { nome: "Minha" })));
 caso("Ana renomeia a turma", () => assertSucceeds(updateDoc(doc(A, "turmas/t1"), { nome: "Turma da facul 2" })));
+// configurações: obra do dia ou épocas escolhidas; só frases prontas
+caso("Ana escolhe épocas para a turma", () => assertSucceeds(updateDoc(doc(A, "turmas/t1"), { tema: "epocas", epocas: ["renascimento", "barroco"], livre: true })));
+caso("época que não existe", () => assertFails(updateDoc(doc(A, "turmas/t1"), { epocas: ["renascimento", "<script>"] })));
+caso("tema épocas sem nenhuma época", () => assertFails(updateDoc(doc(A, "turmas/t1"), { tema: "epocas", epocas: [] })));
+caso("tema inventado", () => assertFails(updateDoc(doc(A, "turmas/t1"), { tema: "tudo" })));
+caso("livre que não é sim ou não", () => assertFails(updateDoc(doc(A, "turmas/t1"), { livre: "não" })));
+caso("Bia não muda as configurações", () => assertFails(updateDoc(doc(B, "turmas/t1"), { tema: "dia", epocas: [] })));
+caso("Ana volta para a obra do dia", () => assertSucceeds(updateDoc(doc(A, "turmas/t1"), { tema: "dia", epocas: [] })));
+caso("criar turma de aula só com frases prontas", () => { const b = writeBatch(A);
+  b.set(doc(A, "turmas/t9"), { nome: "Arte 2B", dono: "ana", convite: COD3, criada: ts(), tema: "epocas", epocas: ["gotico"], livre: false });
+  b.set(doc(A, "turmas/t9/membros/ana"), { nome: "Ana", avatar: null, convite: COD3, desde: ts() });
+  b.set(doc(A, "convites/" + COD3), { turma: "t9", nome: "Arte 2B", dono: "ana", criado: ts() });
+  return assertSucceeds(b.commit()); });
+caso("turma só com frases: nem quem tem 18+ escreve texto", () => assertFails(addDoc(collection(A, "turmas/t9/msgs"), { autor: "ana", obra: null, texto: "oi", criada: ts() })));
+caso("turma só com frases: frase pronta vale", () => assertSucceeds(addDoc(collection(A, "turmas/t9/msgs"), { autor: "ana", obra: null, frase: "kkk", criada: ts() })));
 
 caso("Ana (18+) escreve texto livre", () => assertSucceeds(setDoc(doc(A, "turmas/t1/msgs/m1"), { autor: "ana", obra: "casal-arnolfini", texto: "Esse chapéu é uma panela de pressão 😂", criada: ts() })));
 caso("Bia (sem idade declarada) não escreve texto livre", () => assertFails(addDoc(msgs(B), { autor: "bia", obra: null, texto: "oi", criada: ts() })));
@@ -81,6 +96,10 @@ caso("campo desconhecido", () => assertFails(addDoc(msgs(A), { autor: "ana", obr
 caso("de fora não escreve", () => assertFails(addDoc(msgs(C), { autor: "caio", obra: null, frase: "oi", criada: ts() })));
 caso("de fora não lê", () => assertFails(getDocs(msgs(C))));
 caso("Bia lê as mensagens de uma obra", () => assertSucceeds(getDocs(query(msgs(B), where("obra", "==", "casal-arnolfini")))));
+// aviso de mensagem nova na aba Turma
+const novas = db => query(msgs(db), where("criada", ">", new Date(Date.now() - 864e5)), orderBy("criada"), limit(10));
+caso("Bia procura mensagens novas", () => assertSucceeds(getDocs(novas(B))));
+caso("de fora não procura mensagens novas", () => assertFails(getDocs(novas(C))));
 caso("Bia reage", () => assertSucceeds(updateDoc(doc(B, "turmas/t1/msgs/m1"), { "reac.bia": "riso" })));
 caso("Bia tira a reação", () => assertSucceeds(updateDoc(doc(B, "turmas/t1/msgs/m1"), { "reac.bia": deleteField() })));
 caso("Bia não reage no lugar da Ana", () => assertFails(updateDoc(doc(B, "turmas/t1/msgs/m1"), { "reac.ana": "riso" })));

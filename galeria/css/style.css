@@ -22,7 +22,7 @@
 [hidden]{display:none!important}
 /* Telas: só a tela atual aparece (html[data-view], definido por js/boot.js e js/views.js). */
 main>section[data-screen]{display:none}
-html[data-view="hoje"] [data-screen="hoje"],html[data-view="epocas"] [data-screen="epocas"],html[data-view="artistas"] [data-screen="artistas"],
+html[data-view="hoje"] [data-screen="hoje"],html[data-view="epocas"] [data-screen="epocas"],html[data-view="turma"] [data-screen="turma"],
 html[data-view="acervo"] [data-screen="acervo"],html[data-view="favoritas"] [data-screen="favoritas"],html[data-view="ajustes"] [data-screen="ajustes"]{display:block}
 footer{display:none} html[data-view="ajustes"] footer{display:block}
 html.first-run #welcome[hidden]{display:flex!important}
@@ -49,12 +49,22 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:600;line-height:1.08;text-wrap:ba
 /* Barra inferior flutuante (manual, p. 14): cinco destinos, vidro só no controle. */
 body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:50;width:min(420px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:999px;background:rgba(244,239,228,.86);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(20,37,31,.12);box-shadow:0 14px 40px -12px rgba(20,37,31,.35)}
-.tabbar a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;min-height:56px;border-radius:999px;text-decoration:none;color:var(--ink);opacity:.74;font:600 12px/1 var(--f-label);letter-spacing:0;text-align:center;transition:background .25s var(--ease),opacity .25s var(--ease)}
+.tabbar a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;min-height:56px;border-radius:999px;text-decoration:none;color:var(--ink);opacity:.74;font:600 12px/1 var(--f-label);letter-spacing:0;text-align:center;transition:color .2s var(--ease) .1s,opacity .2s var(--ease) .1s,background .25s var(--ease)}
 .tabbar a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a:hover{opacity:1}
-.tabbar a[aria-current="true"]{background:var(--vinho);color:#F4EFE4;opacity:1}
+.tabbar a[aria-current="true"]{color:#F4EFE4;opacity:1;transition-delay:.2s}   /* clareia quando a tinta chega */
+.tabbar:not(.tinta) a[aria-current="true"]{background:var(--vinho)}             /* antes do script, ou sem ele */
 .tabbar a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){ .tabbar a{transition:none} }
+/* tinta líquida atrás da aba escolhida (js/views.js) */
+.tab-ink{position:absolute;inset:0;pointer-events:none;filter:url(#liquido);opacity:0;transition:opacity .2s var(--ease)}
+.tabbar.tinta .tab-ink{opacity:1}
+.tab-ink i{position:absolute;display:block;background:var(--vinho);border-radius:999px}
+.ink-m{top:6px;bottom:6px;left:0;width:0;transform-origin:50% 50%}
+.ink-d{top:50%;left:0;width:0;height:0;opacity:0}
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+.tab-dot{position:absolute;top:7px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--card)}
+.tabbar a[aria-current="true"] .tab-dot{background:#F4EFE4;box-shadow:0 0 0 2px var(--vinho)}
+@media (prefers-reduced-motion:reduce){ .tabbar a,.tab-ink,.tab-ink i{transition:none} }
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{height:44px;width:auto;display:block}   /* da altura do botão de perfil: o topo é só uma barra */
 .top .wrap{justify-content:space-between}
@@ -419,7 +429,7 @@ body.lock{overflow:hidden}
 .legal a{color:var(--ink);text-underline-offset:3px}
 .auth-card form{display:flex;flex-direction:column;gap:14px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--paper-2)}
-.seg button{min-height:44px;border:0;border-radius:999px;background:none;font:600 14px/1 var(--f-label);color:var(--muted)}
+.seg button{min-height:44px;border:0;border-radius:999px;background:none;font:600 14px/1 var(--f-label);color:#4A564F}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px var(--shadow)}
 .field{display:flex;flex-direction:column;gap:6px}
 .field span{font:600 13px/1.2 var(--f-label);letter-spacing:.02em}
@@ -585,6 +595,24 @@ body.lock{overflow:hidden}
 .ts-membros li{display:flex;align-items:center;gap:12px;min-height:48px}
 .ts-membros li>span{flex:1;min-width:0;display:flex;flex-direction:column}
 .tj-nome{margin:0;font:italic 600 30px/1.1 var(--f-disp);color:var(--wine)}
+/* configurações da turma: tema (obra do dia ou épocas) e como a turma escreve */
+.ts-fs{margin:0;padding:0;border:0;display:grid;gap:8px;min-width:0}
+.ts-fs legend{padding:0;margin-bottom:8px;font:600 13px/1.2 var(--f-label);letter-spacing:.02em}
+.ts-op{position:relative;display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.ts-op input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--vinho)}
+.ts-op span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ts-op b{font:600 15px/1.3 var(--f-label)}
+.ts-op small{font:500 13px/1.4 var(--f-label);color:var(--muted)}
+.ts-op:has(input:checked){border-color:var(--vinho);background:var(--card);box-shadow:inset 0 0 0 1px var(--vinho)}
+.ts-eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:4px 0 2px}
+.ts-ep{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer}
+.ts-ep input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--vinho)}
+.ts-ep span{display:flex;flex-direction:column;gap:2px;font:600 14px/1.2 var(--f-label);min-width:0}
+.ts-ep small{font:500 11.5px/1.2 var(--f-label);color:var(--muted)}
+.ts-ep:has(input:checked){border-color:var(--vinho);background:var(--card)}
+.ts-resumo{margin:0;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:var(--paper);font:600 15px/1.35 var(--f-label)}
+#turma-pitch{max-width:52ch}
+@media (prefers-reduced-motion:reduce){ .ts-op{transition:none} }
 .ti-form{display:grid;gap:14px}
 .ti-nasc{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin:0;padding:0;border:0}
 .ti-nasc legend{padding:0;margin-bottom:8px;font:600 14px/1.3 var(--f-label)}
@@ -593,3 +621,21 @@ body.lock{overflow:hidden}
 .tm-reac{display:flex;justify-content:space-between;gap:8px}
 .tm-reac button{flex:1;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-size:24px;line-height:1}
 .tm-reac button[aria-pressed="true"]{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+
+/* ---------- Acervo: obras ou artistas; aba Turma ---------- */
+.acv-seg{width:min(100%,260px)}
+.acv-quem{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 18px}
+.acv-quem .label{margin-right:4px}
+.tp-top{justify-content:space-between;flex-wrap:wrap}
+.tp-top .btn{min-height:44px}
+.tp-obra{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;padding:10px 14px 10px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:left;color:var(--ink)}
+.tp-obra:hover{border-color:var(--ink)}
+.tp-obra img,.tp-obra .tp-sw{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.tp-obra b{display:block;font:italic 600 21px/1.15 var(--f-disp)}
+.tp-obra small{display:block;margin-top:2px;font:500 13px/1.3 var(--f-label);color:var(--muted)}
+.tp-obra svg{width:18px;height:18px;color:var(--muted)}
+.tp-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tp-acts .btn{justify-content:center;min-height:50px;text-align:center;line-height:1.2}
+.tp-acts .btn:only-child{grid-column:1/-1}
+#turma .sec-head{margin-bottom:18px}
+
