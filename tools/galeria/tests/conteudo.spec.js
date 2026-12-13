@@ -86,3 +86,31 @@ test.describe("com imagens", () => {
     });
   });
 });
+
+test("crédito da imagem leva o link da licença (CC BY-SA e CC0 exigem)", async ({ page }) => {
+  await visitante(page);
+  await page.goto("./#obra-batalha-avai");
+  const c = page.locator("#viewer .p-credit");
+  await expect(c).toContainText("Halley Pacheco de Oliveira");
+  await expect(c).toContainText("imagem redimensionada");
+  await expect(c.locator('a[rel~="license"]')).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/3.0/deed.pt");
+  await page.goto("./#obra-mona-lisa");
+  await page.reload();
+  await expect(page.locator("#viewer .p-credit")).toContainText("Domínio público");
+});
+
+test("botão de baixar a imagem da obra", async ({ page }) => {
+  await visitante(page);
+  await page.goto("./#obra-mona-lisa");
+  const [arquivo] = await Promise.all([page.waitForEvent("download"), page.click('#viewer [data-download="mona-lisa"]')]);
+  expect(arquivo.suggestedFilename()).toBe("galeria-de-bolso-mona-lisa.webp");
+  const caminho = await arquivo.path();
+  const cab = require("fs").readFileSync(caminho).subarray(0, 12).toString("latin1");
+  expect(cab.startsWith("RIFF") && cab.endsWith("WEBP")).toBe(true);       // é uma imagem WebP de verdade
+  await expect(page.locator("#toast")).toContainText("Imagem salva. Crédito: Leonardo da Vinci");
+  // obra protegida por direito autoral: não tem imagem, não tem botão
+  await page.goto("./#obra-guernica");
+  await page.reload();
+  await expect(page.locator("#viewer .p-actions")).toBeVisible();
+  await expect(page.locator("#viewer [data-download]")).toHaveCount(0);
+});

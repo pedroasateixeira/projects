@@ -16,6 +16,7 @@ const ICON={
   seal:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/></svg>',
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>',
   out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>',
   share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="12" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="m8 11 8-4M8 13l8 4"/></svg>',
   story:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><circle cx="12" cy="12" r="3.2"/><path d="M10 5.5h4"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -92,7 +93,29 @@ function urlFor(res,want){
   if(res.orig&&res.ow&&res.ow<=3000) out.push(res.orig);
   return [...new Set(out)];
 }
+/* Crédito da imagem com o link da licença (CC BY-SA e CC0 pedem isso) e aviso de que a imagem foi redimensionada. */
+const LICENCAS={"CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/deed.pt","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/deed.pt","CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/deed.pt","CC0":"https://creativecommons.org/publicdomain/zero/1.0/deed.pt"};
+function creditoHtml(cr){
+  const partes=String(cr||"").split(" · ").map(esc), nomes=String(cr||"").split(" · ");
+  const i=nomes.findIndex(x=>LICENCAS[x]); if(i<0) return partes.join(" · ");
+  partes[i]=`<a href="${LICENCAS[nomes[i]]}" target="_blank" rel="noopener license">${partes[i]}</a>`+(/^CC BY/.test(nomes[i])?" (imagem redimensionada)":"");
+  return partes.join(" · ");
+}
+
 const ownImg=w=>typeof OWN_IMG!=="undefined"&&OWN_IMG[w.id]||null;
+/* Baixa a imagem da obra (só as que o app tem, todas com licença livre). Funciona sem internet, pois vem do próprio app. */
+async function baixarImagem(w,btn){
+  const own=ownImg(w); if(!w||!own) return;
+  if(btn) btn.disabled=true;
+  try{
+    const r=await fetch(`img/obras/${w.id}-1200.webp?v=${own.v}`); if(!r.ok) throw new Error(r.status);
+    const url=URL.createObjectURL(await r.blob()), a=document.createElement("a");
+    a.href=url; a.download=`galeria-de-bolso-${w.id}.webp`; document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    toast("Imagem salva. Crédito: "+own.cr.replace(/ · Wikimedia Commons$/,""));
+  }catch(e){ toast("Não foi possível baixar a imagem"); }
+  finally{ if(btn) btn.disabled=false; }
+}
 async function imageFor(w){
   const own=ownImg(w); if(own) return {own:"img/obras/"+w.id,v:own.v};       // servida pelo próprio app: rápida e offline
   if(w.rights||IMG_BLOCKED) return null;
@@ -256,11 +279,12 @@ function placardHTML(w){
     <h1 class="p-title">${esc(w.t)}</h1>
     ${w.o&&norm(w.o)!==norm(w.t)?`<p class="p-orig">${esc(w.o)}</p>`:`<p class="p-orig"></p>`}
     <dl class="p-meta"><dt>Data</dt><dd>${esc(w.y)}</dd><dt>Técnica</dt><dd>${esc(w.tech)}</dd><dt>Onde está</dt><dd>${esc(w.mus)}, ${esc(w.city)}</dd></dl>
-    ${ownImg(w)?`<p class="p-credit">Imagem: ${esc(ownImg(w).cr)} · <a href="${esc(ownImg(w).src)}" target="_blank" rel="noopener">ver fonte</a></p>`:""}
+    ${ownImg(w)?`<p class="p-credit">Imagem: ${creditoHtml(ownImg(w).cr)} · <a href="${esc(ownImg(w).src)}" target="_blank" rel="noopener">ver fonte</a></p>`:""}
     <div class="p-tags"><button class="tag" data-room="${p.id}" style="--c:${p.wall}"><i></i>${esc(p.name)}</button><button class="tag" data-theme-go="${esc(w.th)}">${esc(w.th[0].toUpperCase()+w.th.slice(1))}</button><button class="tag" data-artist="${w.a}">Mais de ${esc(a.name.split(",")[0])}</button></div>
     <div class="p-actions">
       <button class="btn seal" data-fav="${w.id}" aria-pressed="${FAV.has(w.id)}"><span class="wax">${ICON.seal}</span><span class="fav-t">${FAV.has(w.id)?"Obra guardada":"Guardar obra"}</span></button>
       <button class="btn" data-share="${w.id}">${ICON.share}Compartilhar</button>
+      ${ownImg(w)?`<button class="btn" data-download="${w.id}">${ICON.down}Baixar imagem</button>`:""}
       <button class="btn" data-story="${w.id}">${ICON.story}Publicar no story</button>
       <button class="btn" data-copy="${w.id}">${ICON.copy}Copiar ficha</button>
       <a class="btn" href="${wikiLink(w)}" target="_blank" rel="noopener">${ICON.out}Wikipédia</a>
@@ -541,6 +565,7 @@ document.addEventListener("click",e=>{
   const ar=t.closest("[data-artist]"); if(ar){ openArtist(ar.dataset.artist); return; }
   const th=t.closest("[data-theme-go]"); if(th){ closeViewer(); acvPainel("obras"); THEME=th.dataset.themeGo; $("#fp").value=""; $("#q").value=""; document.querySelectorAll("#themes [data-th]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.th===THEME)); renderGrid(); if(typeof GBViews!=="undefined") GBViews.show("acervo"); else $("#acervo").scrollIntoView({behavior:motionOK?"smooth":"auto"}); return; }
   const fav=t.closest("[data-fav]"); if(fav){ const on=toggleFav(fav.dataset.fav); if(on&&motionOK){ fav.classList.remove("stamp"); void fav.offsetWidth; fav.classList.add("stamp"); } toast(on?"Obra guardada nas favoritas":"Obra removida das favoritas"); return; }
+  const dl=t.closest("[data-download]"); if(dl){ baixarImagem(W[dl.dataset.download],dl); return; }
   const sh=t.closest("[data-share]"); if(sh){ const w=W[sh.dataset.share]; GBShare.share(w,artistOf(w)).then(r=>{ if(r==="copied") toast("Link copiado. É só colar na conversa."); else if(r==="fail") toast("Não foi possível compartilhar"); }); return; }
   const stb=t.closest("[data-story]"); if(stb){ const w=W[stb.dataset.story]; GBStory.open(w,storyDeps(w)); return; }
   const cp=t.closest("[data-copy]"); if(cp){ copyFicha(W[cp.dataset.copy]); return; }
