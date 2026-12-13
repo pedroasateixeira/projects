@@ -39,3 +39,31 @@ jobs:
           name: relatorio-testes
           path: tools/galeria/test-results
           retention-days: 7
+
+  regras:
+    # Regras do banco (galeria/firebase/firestore.rules) no emulador do Firestore: quem lê e grava o quê
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/galeria/regras
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/galeria/regras/package-lock.json
+      - name: Emulador guardado entre execuções
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: emulador-firestore-${{ hashFiles('tools/galeria/regras/package-lock.json') }}
+      - run: npm ci
+      - name: Testes das regras do banco
+        run: npm test
+

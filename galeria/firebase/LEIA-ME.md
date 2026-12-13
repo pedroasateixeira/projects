@@ -161,6 +161,16 @@ Firestore Database → coleção **leads**. Cada documento é uma pessoa com:
 `marketingOptIn` (aceitou receber e-mails), `marketingOptInAt` (quando) e `marketingTextVersion` (texto aceito).
 Com o passo C4 feito, a lista do Brevo é mantida sozinha.
 
+## Denúncias das turmas
+
+Firestore Database → coleção **denuncias**. Cada documento tem a turma (`turma`), a mensagem (`msg`),
+quem escreveu (`autor`), o texto denunciado (`texto`), o motivo (`ofensa`, `assedio`, `spam` ou `outro`),
+quem denunciou (`por`) e a data (`criada`). Ninguém lê essa coleção pelo app: só pelo console.
+Para remover uma mensagem: `turmas/{turma}/msgs/{msg}` → excluir documento. Para tirar alguém de uma
+turma: `turmas/{turma}/membros/{uid}` → excluir. Para suspender uma conta: Authentication → Users →
+desativar. Olhe as denúncias pelo menos uma vez por semana. Se houver sinal de risco a uma criança ou
+adolescente, guarde as provas (não apague antes de copiar) e procure as autoridades, como o Disque 100.
+
 ## Imagens das obras
 
 O workflow "Galeria · imagens" baixa do Wikimedia Commons as imagens em domínio público ou com

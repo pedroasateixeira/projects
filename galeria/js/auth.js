@@ -37,7 +37,7 @@ function openSheet(el){
 function closeSheet(el,o){
   if(el.hidden) return;
   el.hidden=true;
-  if(!document.querySelector(".sheet:not([hidden]),.welcome:not([hidden])")) document.body.classList.remove("lock");
+  if(!document.querySelector(".sheet:not([hidden]),.welcome:not([hidden]),.layer:not([hidden])")) document.body.classList.remove("lock");
   if(!(o&&o.fromHistory)) GBNav.closed(el.id);
   const op=openers.get(el.id); if(op&&op.focus&&document.contains(op)) op.focus({preventScroll:true});
 }

@@ -454,11 +454,12 @@ function openViewer(id,list){
 function showViewer(){
   const v=$("#viewer"), w=W[V.list[V.i]], n=V.list.length;
   v.innerHTML=`<div class="v-bar"><span class="ctx-name">${esc(V.name)}${n>1?` · ${V.i+1} de ${n}`:""}</span>${n>1?`<button class="iconbtn" data-v="prev" aria-label="Obra anterior">${ICON.prev}</button><button class="iconbtn" data-v="next" aria-label="Próxima obra">${ICON.next}</button>`:""}<button class="iconbtn" data-v="close" aria-label="Fechar">${ICON.x}</button></div>
-    <div class="wall" id="v-wall"><div class="wrap hero"><div class="stage" id="v-stage"></div></div></div><div class="wrap"><div class="reading" id="v-reading"></div></div>`;
+    <div class="wall" id="v-wall"><div class="wrap hero"><div class="stage" id="v-stage"></div></div></div><div class="wrap"><div class="tbox tbox-v" id="v-turma" hidden></div><div class="reading" id="v-reading"></div></div>`;
   setWall($("#v-wall"),PER[w.p]); stageInto($("#v-stage"),w); $("#v-reading").innerHTML=readingHTML(w);
   v.setAttribute("aria-label",w.t);
   if(v.hidden){ v.hidden=false; document.body.style.overflow="hidden"; requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add("on"))); }
   v.scrollTop=0; observeReveal(v,v);
+  document.dispatchEvent(new CustomEvent("gb:obra",{detail:{id:w.id}}));   // js/conversa.js mostra a turma
   if(GBNav.isOpen("viewer")) GBNav.replace("#obra-"+w.id); else GBNav.open("viewer",closeViewer,"#obra-"+w.id);
   v.querySelector('[data-v="close"]').focus({preventScroll:true});
 }
@@ -469,6 +470,7 @@ function openArtist(aid){
     <div class="wall" id="v-wall"><div class="wrap artist-hero"><span class="label">${esc(a.nat)} · ${esc(a.life)}</span><h2>${esc(a.name)}</h2><p>${esc(a.bio)}</p></div></div>
     <div class="wrap" style="padding-block:40px 70px"><span class="label">${ws.length} ${ws.length>1?"obras":"obra"} no acervo</span><div class="grid" id="v-grid" style="margin-top:18px"></div></div>`;
   setWall($("#v-wall"),p); const g=$("#v-grid"); ws.forEach((w,i)=>g.append(cardFor(w,"artista:"+aid,i)));
+  document.dispatchEvent(new CustomEvent("gb:obra",{detail:{id:null}}));
   v.setAttribute("aria-label",a.name);
   if(!GBNav.isOpen("viewer")) GBNav.open("viewer",closeViewer);
   if(v.hidden){ v.hidden=false; document.body.style.overflow="hidden"; requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add("on"))); }
@@ -476,6 +478,7 @@ function openArtist(aid){
 }
 function closeViewer(opts){
   const v=$("#viewer"); if(v.hidden) return; v.classList.remove("on"); document.body.style.overflow="";
+  document.dispatchEvent(new CustomEvent("gb:obra",{detail:{id:null}}));
   setTimeout(()=>{ if(!v.classList.contains("on")){ v.hidden=true; v.innerHTML=""; } },motionOK?320:0);
   if(!(opts&&opts.fromHistory)) GBNav.closed("viewer");
   if(V.last&&V.last.focus) V.last.focus({preventScroll:true});
@@ -519,7 +522,7 @@ function copyFicha(w){
   const fallback=()=>{ const ta=document.createElement("textarea"); ta.value=text; ta.style.cssText="position:fixed;top:0;left:0;opacity:0"; document.body.append(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} ta.remove(); toast(ok?"Ficha copiada":"Não foi possível copiar aqui"); };
   try{ navigator.clipboard.writeText(text).then(()=>toast("Ficha copiada"),fallback); }catch(e){ fallback(); }
 }
-addEventListener("keydown",e=>{ const v=$("#viewer"); if(v.hidden) return;
+addEventListener("keydown",e=>{ const v=$("#viewer"); if(v.hidden||e.defaultPrevented||document.querySelector(".layer:not([hidden]),.sheet:not([hidden])")) return;   // conversa ou folha por cima
   if(e.key==="Escape") closeViewer();
   else if(e.key==="ArrowRight"&&V.list.length>1&&$("#v-stage")){ V.i=(V.i+1)%V.list.length; showViewer(); }
   else if(e.key==="ArrowLeft"&&V.list.length>1&&$("#v-stage")){ V.i=(V.i-1+V.list.length)%V.list.length; showViewer(); }
@@ -557,5 +560,6 @@ GBStory.bind(()=>storyDeps(W[document.querySelector("#story").dataset.work]));
 
 /* Ponte para js/settings.js (backup das favoritas). */
 function setFavs(ids){ FAV=new Set(ids.filter(id=>W[id])); store.set("gb-favs",[...FAV]); renderFavs(); paintFavButtons(); }
-window.GALERIA={WORKS,PERIODS,ARTISTS,todayWork,imageFor,workForDay,TODAY,W,drawStudy,favs:{list:()=>[...FAV],set:setFavs},toast,ensure:renderRest};
+window.GALERIA={WORKS,PERIODS,ARTISTS,todayWork,imageFor,workForDay,TODAY,W,drawStudy,favs:{list:()=>[...FAV],set:setFavs},toast,ensure:renderRest,
+  open:(id,list)=>{ renderRest(); openViewer(id,list||"acervo"); },veiled};
 })();

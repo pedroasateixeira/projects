@@ -82,6 +82,7 @@ menu.addEventListener("click",async e=>{
   const it=e.target.closest("[data-pm]"); if(!it) return;
   const act=it.dataset.pm; closeMenu(false);
   if(act==="avatar") GBNav.after(()=>GBAvatar.open(account));
+  else if(act==="turmas") GBNav.after(()=>GBConversa.turmas());
   else if(act==="favs") goto("favoritas");
   else if(act==="settings") goto("ajustes");
   else if(account().signedIn){ await GBCloud.signOut(); G.toast("Você saiu. Suas favoritas continuam salvas na sua conta."); }

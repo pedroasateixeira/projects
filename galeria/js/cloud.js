@@ -5,7 +5,8 @@
    Formas de entrar (ligadas em js/firebase-config.js, GB_AUTH): Google, Apple e e-mail com senha.
 
    Dados na nuvem (regras em firebase/firestore.rules):
-   - users/{uid} = { favs: [ids das obras], avatar, updatedAt } favoritas e foto de perfil
+   - users/{uid} = { favs, avatar, turmas, maior, updatedAt }   favoritas, foto de perfil, turmas
+     (turmas e maior, a idade declarada, são cuidados por js/turmas.js)
      (avatar é o id de um dos Rostos da Galeria, js/avatar.js, ou "letra" para a inicial)
    - leads/{uid} = { email, name, provider, marketingOptIn, ... } cadastro, com o consentimento
      de marketing registrado (data e versão do texto aceito), como pede a LGPD.
@@ -178,6 +179,8 @@ const GBCloud=(()=>{
     async appCheckToken(){ if(!fb||!fb.appCheck) return null; try{ return (await fb.AC.getToken(fb.appCheck,false)).token; }catch(e){ return null; } },
     errorText:code=>ERR[code]||"Não foi possível concluir agora. Tente de novo em instantes.",
     cached:()=>GBStore.get(ACCOUNT,null),
+    /* Acesso ao banco para js/turmas.js: só com alguém logado. */
+    async fire(){ const f=await load(); return user?{F:f.F,db:f.db,uid:user.uid,user}:null; },
     subscribe(f){ subs.add(f); return ()=>subs.delete(f); },
 
     /* Chamado uma vez, depois que o app (js/app.js) está pronto. */
@@ -241,6 +244,8 @@ const GBCloud=(()=>{
           else await f.Au.reauthenticateWithPopup(u,providerFor(prov));
         }
         stopSync();
+        // turmas: apaga as mensagens, os votos e a participação (e as turmas que a pessoa criou)
+        if(typeof GBTurmas!=="undefined") await GBTurmas.limparConta().catch(e=>console.warn("Turmas não limpas:",e.code||e));
         await Promise.allSettled([f.F.deleteDoc(fb.F.doc(fb.db,"users",u.uid)),f.F.deleteDoc(leadRef(u))]);
         await f.Au.deleteUser(u);
         applying=true; try{ G.favs.set([]); }finally{ applying=false; }

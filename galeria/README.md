@@ -33,11 +33,13 @@ galeria/
 │   ├── notify.js           lembrete diário (pelo servidor, ou pelo próprio aparelho)
 │   ├── cloud.js            conta (Google, Apple, e-mail), favoritas e foto na nuvem, cadastro (lead), exclusão
 │   ├── avatar.js           foto de perfil: escolha entre os Rostos da Galeria e desenho do círculo do perfil
+│   ├── turmas.js           turmas: grupos, convites, mensagens, veredito, idade declarada (só dados)
 │   ├── app.js              a galeria: telas, visualizador, quiz, favoritas, imagens, filtro de nudez
 │   ├── settings.js         Ajustes: lembrete, conteúdo, backup e conta
 │   ├── views.js            navegação por telas (cada aba é uma tela inteira)
 │   ├── auth.js             telas de conta: entrar, criar conta, novidades por e-mail, excluir conta
-│   └── profile.js          boas-vindas e menu do perfil
+│   ├── profile.js          boas-vindas e menu do perfil
+│   └── conversa.js         telas das turmas: Hoje, conversa, comentários em cima da obra, convite
 ├── firebase/
 │   ├── firestore.rules     regras do banco (cada pessoa só acessa os próprios dados, com validação)
 │   └── LEIA-ME.md          o que configurar no Firebase, passo a passo
@@ -57,6 +59,7 @@ Fora desta pasta:
 firebase.json, .firebaserc      hospedagem (cabeçalhos de segurança, rotas /api), regras e funções
 tools/galeria/
 ├── tests/                      testes de ponta a ponta (Playwright) com Firebase e Wikipédia simulados
+├── regras/                     testes das regras do banco no emulador do Firestore (precisa de Java 21)
 ├── scripts/imagens.mjs         imagens próprias a partir do Wikimedia Commons (só licenças livres)
 ├── scripts/avatares.mjs        fotos de perfil: recorta as obras listadas em dados/avatares.json
 ├── scripts/paginas.mjs         páginas o/<id>.html, sitemap e endereço do site (site.json)
@@ -70,6 +73,7 @@ tools/galeria/
 ```
 
 Rodar os testes: `cd tools/galeria && npm ci && npm test` (e `npm run test:unidade`).
+Regras do banco: `cd tools/galeria/regras && npm ci && npm test`.
 Depois de mudar o acervo: `npm run paginas` (o workflow de imagens faz isso sozinho).
 
 ## Visual
@@ -95,6 +99,15 @@ escuro garante o contraste dos textos e botões. Barra inferior flutuante com r�
   Para mudar a lista, edite `tools/galeria/dados/avatares.json`: o workflow de imagens recorta sozinho e usa
   o original do Commons quando o rosto é pequeno na imagem de 1200 px. Foto própria ainda não: depende do
   servidor (Parte C), de moderação e da regra de idade.
+- **Turmas:** grupos fechados de amigos (até 30 pessoas; até 20 turmas por conta) que comentam a obra do dia
+  juntos. Na tela Hoje e em cada obra: o **veredito da turma** (Obra-prima, Não entendi, Meu sobrinho faria),
+  as últimas mensagens e os botões **Abrir a conversa** e **Comentar em cima da obra** (pinos na pintura,
+  só em obras com imagem própria, sem direito autoral e sem véu). Entra quem abre o link de convite
+  (`#turma=<código>`); quem criou pode trocar o link, tirar pessoas, apagar mensagens e a turma.
+  Texto livre só para quem declara 18 anos ou mais (guardamos só `users/{uid}.maior`); os demais usam
+  15 frases prontas. Links são recusados (no app e nas regras do banco). Toda mensagem pode ser denunciada
+  (`denuncias`, que só se lê pelo console do Firebase) e qualquer pessoa pode ser bloqueada (só no aparelho).
+  Excluir a conta apaga as turmas que a pessoa criou e as mensagens, votos e participação nas outras.
 - **Ocultar nudez artística:** Ajustes. 30 obras marcadas pela curadoria aparecem desfocadas até a pessoa tocar.
 - **Sem internet:** aviso claro, estudos de cor no lugar das imagens, e as imagens voltam sozinhas.
 - **Publicar no story**, **compartilhar**, **lembrete diário**, **backup das favoritas**, **busca de artistas**.
@@ -103,7 +116,7 @@ escuro garante o contraste dos textos e botões. Barra inferior flutuante com r�
 
 Passo a passo em `firebase/LEIA-ME.md`: regras, login com e-mail, chave restrita, publicação
 automática no Firebase Hosting, plano Blaze com alerta de custo, funções do servidor, aviso diário,
-Brevo, App Check, erros e login com a Apple.
+Brevo, App Check, erros, denúncias das turmas e login com a Apple.
 
 ## Curadoria
 
