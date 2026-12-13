@@ -48,6 +48,15 @@ test.describe("acessibilidade", () => {
     expect(await auditar(page)).toEqual([]);
   });
 
+  test("criar turma: configurações com as épocas abertas", async ({ page }) => {
+    await pessoa(page, "u1", "Pedro");
+    await page.goto("./#turma");
+    await page.locator('#turma-hoje [data-tt="criar"]').click();
+    await page.locator("#tsheet").getByText("Épocas que eu escolher").click();
+    await page.locator('[name="ep"][value="barroco"]').check();
+    expect(await auditar(page)).toEqual([]);
+  });
+
   test("turma: aba, conversa, ações e comentários em cima da obra", async ({ page }) => {
     await pessoa(page, "u1", "Pedro", { ...turma({ msgs: { a1: { autor: "u7", texto: "Que olhar", obra: "mona-lisa" }, a2: { autor: "u1", frase: "kkk", reac: { u7: "riso" } } } }), "users/u1": { turmas: ["t1"], maior: true } });
     await page.goto("./#turma");

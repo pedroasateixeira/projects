@@ -595,6 +595,24 @@ body.lock{overflow:hidden}
 .ts-membros li{display:flex;align-items:center;gap:12px;min-height:48px}
 .ts-membros li>span{flex:1;min-width:0;display:flex;flex-direction:column}
 .tj-nome{margin:0;font:italic 600 30px/1.1 var(--f-disp);color:var(--wine)}
+/* configurações da turma: tema (obra do dia ou épocas) e como a turma escreve */
+.ts-fs{margin:0;padding:0;border:0;display:grid;gap:8px;min-width:0}
+.ts-fs legend{padding:0;margin-bottom:8px;font:600 13px/1.2 var(--f-label);letter-spacing:.02em}
+.ts-op{position:relative;display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.ts-op input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--vinho)}
+.ts-op span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ts-op b{font:600 15px/1.3 var(--f-label)}
+.ts-op small{font:500 13px/1.4 var(--f-label);color:var(--muted)}
+.ts-op:has(input:checked){border-color:var(--vinho);background:var(--card);box-shadow:inset 0 0 0 1px var(--vinho)}
+.ts-eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:4px 0 2px}
+.ts-ep{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer}
+.ts-ep input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--vinho)}
+.ts-ep span{display:flex;flex-direction:column;gap:2px;font:600 14px/1.2 var(--f-label);min-width:0}
+.ts-ep small{font:500 11.5px/1.2 var(--f-label);color:var(--muted)}
+.ts-ep:has(input:checked){border-color:var(--vinho);background:var(--card)}
+.ts-resumo{margin:0;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:var(--paper);font:600 15px/1.35 var(--f-label)}
+#turma-pitch{max-width:52ch}
+@media (prefers-reduced-motion:reduce){ .ts-op{transition:none} }
 .ti-form{display:grid;gap:14px}
 .ti-nasc{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin:0;padding:0;border:0}
 .ti-nasc legend{padding:0;margin-bottom:8px;font:600 14px/1.3 var(--f-label)}

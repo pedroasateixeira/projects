@@ -108,7 +108,11 @@ escuro garante o contraste dos textos e botões. Barra inferior flutuante com r�
   o **veredito da turma** (Obra-prima, Não entendi, Meu sobrinho faria) e as últimas mensagens. Um ponto dourado
   na aba avisa que chegou mensagem nova desde a última visita. **Comentar em cima da obra** põe pinos na pintura
   (só em obras com imagem própria, sem direito autoral e sem véu). Entra quem abre o link de convite
-  (`#turma=<código>`); quem criou pode trocar o link, tirar pessoas, apagar mensagens e a turma.
+  (`#turma=<código>`): sem conta, o link abre direto o login e, ao entrar, a pessoa já cai dentro da turma
+  (com o primeiro nome da conta). Ao criar, quem cria escolhe **sobre o que a turma conversa** (a obra do dia, ou
+  épocas do acervo, para um professor dar aula sobre um período: todo dia uma obra dessas épocas, a mesma para todos)
+  e **como a turma escreve** (frases prontas e texto livre, ou só frases prontas, valendo também nas regras do banco).
+  Quem criou pode mudar isso depois em Configurações da turma, trocar o link, tirar pessoas, apagar mensagens e a turma.
   Texto livre só para quem declara 18 anos ou mais (guardamos só `users/{uid}.maior`); os demais usam
   15 frases prontas. Links são recusados (no app e nas regras do banco). Toda mensagem pode ser denunciada
   (`denuncias`, que só se lê pelo console do Firebase) e qualquer pessoa pode ser bloqueada (só no aparelho).

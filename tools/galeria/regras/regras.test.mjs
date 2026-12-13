@@ -33,7 +33,7 @@ const A = env.authenticatedContext("ana").firestore();      // dona, maior
 const B = env.authenticatedContext("bia").firestore();      // entra pelo convite, sem idade declarada
 const C = env.authenticatedContext("caio").firestore();     // de fora
 const anon = env.unauthenticatedContext().firestore();
-const COD = "Abc123Abc123Abc1", COD2 = "Xyz987Xyz987Xyz9";
+const COD = "Abc123Abc123Abc1", COD2 = "Xyz987Xyz987Xyz9", COD3 = "Aula555Aula555Au";
 const msgs = c => collection(c, "turmas/t1/msgs");
 
 caso("Ana declara 18+", () => assertSucceeds(setDoc(doc(A, "users/ana"), { maior: true, turmas: ["t1"], updatedAt: ts() }, { merge: true })));
@@ -60,6 +60,21 @@ caso("Bia troca o próprio nome e foto", () => assertSucceeds(updateDoc(doc(B, "
 caso("Bia não troca o nome da Ana", () => assertFails(updateDoc(doc(B, "turmas/t1/membros/ana"), { nome: "Boba" })));
 caso("Bia não muda o nome da turma", () => assertFails(updateDoc(doc(B, "turmas/t1"), { nome: "Minha" })));
 caso("Ana renomeia a turma", () => assertSucceeds(updateDoc(doc(A, "turmas/t1"), { nome: "Turma da facul 2" })));
+// configurações: obra do dia ou épocas escolhidas; só frases prontas
+caso("Ana escolhe épocas para a turma", () => assertSucceeds(updateDoc(doc(A, "turmas/t1"), { tema: "epocas", epocas: ["renascimento", "barroco"], livre: true })));
+caso("época que não existe", () => assertFails(updateDoc(doc(A, "turmas/t1"), { epocas: ["renascimento", "<script>"] })));
+caso("tema épocas sem nenhuma época", () => assertFails(updateDoc(doc(A, "turmas/t1"), { tema: "epocas", epocas: [] })));
+caso("tema inventado", () => assertFails(updateDoc(doc(A, "turmas/t1"), { tema: "tudo" })));
+caso("livre que não é sim ou não", () => assertFails(updateDoc(doc(A, "turmas/t1"), { livre: "não" })));
+caso("Bia não muda as configurações", () => assertFails(updateDoc(doc(B, "turmas/t1"), { tema: "dia", epocas: [] })));
+caso("Ana volta para a obra do dia", () => assertSucceeds(updateDoc(doc(A, "turmas/t1"), { tema: "dia", epocas: [] })));
+caso("criar turma de aula só com frases prontas", () => { const b = writeBatch(A);
+  b.set(doc(A, "turmas/t9"), { nome: "Arte 2B", dono: "ana", convite: COD3, criada: ts(), tema: "epocas", epocas: ["gotico"], livre: false });
+  b.set(doc(A, "turmas/t9/membros/ana"), { nome: "Ana", avatar: null, convite: COD3, desde: ts() });
+  b.set(doc(A, "convites/" + COD3), { turma: "t9", nome: "Arte 2B", dono: "ana", criado: ts() });
+  return assertSucceeds(b.commit()); });
+caso("turma só com frases: nem quem tem 18+ escreve texto", () => assertFails(addDoc(collection(A, "turmas/t9/msgs"), { autor: "ana", obra: null, texto: "oi", criada: ts() })));
+caso("turma só com frases: frase pronta vale", () => assertSucceeds(addDoc(collection(A, "turmas/t9/msgs"), { autor: "ana", obra: null, frase: "kkk", criada: ts() })));
 
 caso("Ana (18+) escreve texto livre", () => assertSucceeds(setDoc(doc(A, "turmas/t1/msgs/m1"), { autor: "ana", obra: "casal-arnolfini", texto: "Esse chapéu é uma panela de pressão 😂", criada: ts() })));
 caso("Bia (sem idade declarada) não escreve texto livre", () => assertFails(addDoc(msgs(B), { autor: "bia", obra: null, texto: "oi", criada: ts() })));

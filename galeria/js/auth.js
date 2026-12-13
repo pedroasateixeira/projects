@@ -85,7 +85,9 @@ function showForm(on){
   $("#auth-t").textContent=on?(mode==="up"?"Criar conta":"Entrar com e-mail"):"Entrar ou criar conta";
   if(on) setTimeout(()=>form.email.focus({preventScroll:true}),30);
 }
+const NOTA=$("#auth-pick .set-note"), NOTA_PADRAO=NOTA.textContent;
 function open(opts={}){
+  NOTA.textContent=opts.nota||NOTA_PADRAO;   // por que pedimos o login agora (convite, criar turma...)
   clearErr(); showForm(!!opts.email); if(opts.email) setMode(opts.mode||"in");
   openSheet(auth);
 }

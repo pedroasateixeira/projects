@@ -1,6 +1,6 @@
 /* Turmas: criar, convidar, conversar (frases e texto livre), veredito, comentários em cima da obra,
    moderação (reagir, denunciar, bloquear, apagar), sair, apagar e excluir a conta. */
-const { test, expect, visitante, pessoa, turma, banco, colecao } = require("./apoio");
+const { test, expect, visitante, tela, pessoa, turma, banco, colecao } = require("./apoio");
 
 const hoje = page => page.evaluate(() => GALERIA.todayWork.id);
 // obra com imagem própria, sem direito autoral e sem véu: dá para comentar em cima
@@ -53,16 +53,13 @@ test("criar a turma, mandar o convite e a amiga entrar pelo link", async ({ page
   const amiga = await context.newPage();
   await pessoa(amiga, "u7", "Marina Souza");
   await amiga.goto(link);
-  await expect(amiga.locator("#tjoin")).toBeVisible();
-  await expect(amiga.locator(".tj-nome")).toHaveText("Família");
+  // já com conta: entra direto, com o primeiro nome, e cai na aba Turma
+  await expect(amiga.locator(".toast")).toContainText("Bem-vindo à turma Família");
+  await expect(amiga.locator("#tjoin")).toBeHidden();
   expect(await amiga.evaluate(() => location.hash)).toBe("#turma");               // o código sai do endereço
-  await expect(amiga.locator('#tj-form [name="eu"]')).toHaveValue("Marina");
-  await amiga.fill('#tj-form [name="eu"]', "Mari");
-  await amiga.click('#tj-form button[type="submit"]');
-  await expect(amiga.locator("#conversa")).toBeVisible();
-  await expect(amiga.locator("#cv-t")).toHaveText("Família");
-  await expect(amiga.locator("#cv-sub")).toContainText("2 pessoas");
-  expect(await banco(amiga, `turmas/${tid}/membros/u7`)).toMatchObject({ nome: "Mari", convite: cod });
+  await expect(amiga.locator("#turma-title")).toHaveText("Família");
+  await expect(amiga.locator("#turma-hoje .vd")).toBeVisible();
+  expect(await banco(amiga, `turmas/${tid}/membros/u7`)).toMatchObject({ nome: "Marina", convite: cod });
   expect((await banco(amiga, "users/u7")).turmas).toEqual([tid]);
 
   // o dono vê a turma crescer na hora
@@ -73,10 +70,8 @@ test("convite que não vale e convite aberto antes de entrar na conta", async ({
   await pessoa(page, null, null, { ...turma(), "users/u1": { turmas: ["t1"] } });
   await page.goto("./#turma=CodigoQueNaoExiste01");
   const sheet = page.locator("#tjoin");
-  await expect(sheet).toBeVisible();
-  await expect(sheet).toContainText("Você recebeu um convite");
-  await sheet.locator('[data-tj="entrar"]').click();
-  await expect(page.locator("#auth")).toBeVisible();
+  await expect(page.locator("#auth")).toBeVisible();                           // sem conta: vai direto para o login
+  await expect(page.locator("#auth")).toContainText("Você recebeu um convite");
   await page.evaluate(() => localStorage.setItem("fake-db:leads/u1", '{"marketingAsked":true}'));
   await page.click('#auth [data-provider="google"]');
   await expect(sheet).toBeVisible();
@@ -370,8 +365,7 @@ test("turma cheia: quem passa de 30 pessoas não entra", async ({ page }) => {
   for (let i = 0; i < 29; i++) membros["x" + i] = "Pessoa " + i;
   await pessoa(page, "u9", "Bia", turma({ membros }));
   await page.goto("./#turma=CodigoDeConvite00001");
-  await page.click('#tj-form button[type="submit"]');
-  await expect(page.locator("#tj-err")).toContainText("Esta turma já está cheia");
+  await expect(page.locator("#tjoin")).toContainText("Esta turma já está cheia");
   expect(await banco(page, "turmas/t1/membros/u9")).toBeNull();
   expect(await banco(page, "users/u9")).toBeNull();
 });
@@ -414,7 +408,7 @@ test("excluir a conta apaga as turmas que a pessoa criou e a participação nas 
   expect(await banco(page, "turmas/dela/vereditos/x")).toEqual({ votos: { u7: "sobrinho" } });
   expect(Object.keys(await colecao(page, "turmas/dela/membros"))).toEqual(["u7"]);
   expect(await banco(page, "turmas/dela")).not.toBeNull();
-  await expect(page.locator("#turma-hoje")).toContainText("Entrar para criar uma turma");
+  await expect(page.locator("#turma-hoje")).toContainText("Para criar, você entra na sua conta");
 });
 
 test("aviso de mensagem nova na aba Turma", async ({ page, context }) => {
@@ -451,4 +445,101 @@ test("aviso de mensagem nova na aba Turma", async ({ page, context }) => {
   await page.click('.tabbar a[href="#hoje"]');
   await page.waitForTimeout(200);
   await expect(ponto).toBeHidden();
+});
+
+test("link de convite sem conta: entra na conta e já cai dentro da turma", async ({ page }) => {
+  await pessoa(page, null, null, turma({ dono: "u7", membros: { u7: "Marina" }, nome: "História da Arte 2B" }));
+  await page.goto("./#turma=CodigoDeConvite00001");
+  const auth = page.locator("#auth");
+  await expect(auth).toBeVisible();
+  await expect(auth).toContainText("já cai dentro da turma");
+  await expect(page.locator("#welcome")).toBeHidden();
+  await page.evaluate(() => localStorage.setItem("fake-db:leads/u1", '{"marketingAsked":true}'));
+  await page.click('#auth [data-provider="google"]');
+  await expect(page.locator(".toast")).toContainText("Bem-vindo à turma História da Arte 2B");
+  await expect.poll(() => tela(page)).toBe("turma");
+  await expect(page.locator("#turma-title")).toHaveText("História da Arte 2B");
+  await expect(page.locator("#turma-hoje .vd")).toContainText("0 de 2 votaram");
+  expect(await banco(page, "turmas/t1/membros/u1")).toMatchObject({ nome: "Pedro", convite: "CodigoDeConvite00001" });
+  expect(await page.evaluate(() => sessionStorage.getItem("gb-convite"))).toBeNull();
+  // o login normal volta a ter o texto de sempre
+  await page.evaluate(() => GBAuth.open());
+  await expect(auth).not.toContainText("convite");
+});
+
+test("visitante toca em Criar turma, entra na conta e segue para a criação", async ({ page }) => {
+  await visitante(page);
+  await page.goto("./#turma");
+  await page.locator('#turma-hoje [data-tt="entrar"]').click();
+  await expect(page.locator("#auth")).toContainText("criar a turma");
+  await page.evaluate(() => localStorage.setItem("fake-db:leads/u1", '{"marketingAsked":true}'));
+  await page.click('#auth [data-provider="google"]');
+  await expect(page.locator("#tsheet")).toBeVisible();
+  await expect(page.locator("#tsheet-t")).toHaveText("Criar uma turma");
+});
+
+test("turma para aula: épocas escolhidas, só frases prontas e configurações que mudam na hora", async ({ page, context }) => {
+  page.on("dialog", d => d.accept());
+  await pessoa(page, "u1", "Pedro Teste", { "users/u1": { maior: true }, "users/u7": { maior: true } });
+  await page.goto("./#turma");
+  await page.locator('#turma-hoje [data-tt="criar"]').click();
+  const sheet = page.locator("#tsheet");
+  await expect(sheet.locator("#ts-eps")).toBeHidden();
+  await page.fill('#ts-criar [name="nome"]', "Arte 2B");
+  await sheet.getByText("Épocas que eu escolher").click();
+  await expect(sheet.locator("#ts-eps")).toBeVisible();
+  await page.click('#ts-criar button[type="submit"]');
+  await expect(page.locator("#ts-err")).toContainText("Escolha pelo menos uma época");
+  await sheet.locator('[name="ep"][value="renascimento"]').check();
+  await sheet.locator('[name="ep"][value="barroco"]').check();
+  await sheet.getByText("Só frases prontas").click();
+  await page.click('#ts-criar button[type="submit"]');
+  await expect(page.locator("#tsheet-t")).toHaveText("Convidar para Arte 2B");
+  await expect(sheet.locator(".ts-resumo")).toContainText("Épocas: Renascimento e Barroco · só frases prontas");
+  const link = await page.inputValue("#ts-link"), cod = link.split("=").pop();
+  const tid = (await banco(page, "convites/" + cod)).turma;
+  expect(await banco(page, "turmas/" + tid)).toMatchObject({ nome: "Arte 2B", tema: "epocas", epocas: ["renascimento", "barroco"], livre: false });
+  await page.click("#tsheet [data-close]");
+
+  // a obra da turma é das épocas escolhidas, e a mesma para todo mundo
+  const obra = await page.evaluate(() => { const t = GBTurmas.atual(), w = GBTurmas.obraDoDia(t); return { id: w.id, p: w.p }; });
+  expect(["renascimento", "barroco"]).toContain(obra.p);
+  await expect(page.locator("#turma-pitch")).toHaveText("Épocas: Renascimento e Barroco · só frases prontas");
+  await expect(page.locator("#turma-hoje .tp-obra .label")).toContainText(obra.p === "barroco" ? "Barroco" : "Renascimento");
+  expect(await page.evaluate(() => GALERIA.W[GBTurmas.obraDoDia(GBTurmas.atual()).id].t)).toBe(await page.locator("#turma-hoje .tp-obra b").textContent());
+
+  // só frases prontas: nem quem tem 18 anos escreve texto livre
+  await page.locator('#turma-hoje [data-tp="conversa"]').click();
+  await expect(page.locator("#cv-row")).toBeHidden();
+  await expect(page.locator("#cv-note")).toContainText("só frases prontas");
+  await page.locator('[data-frase="kkk"]').click();
+  await expect(page.locator(".cm")).toHaveCount(1);
+  const [m] = Object.values(await colecao(page, `turmas/${tid}/msgs`));
+  expect(m).toMatchObject({ frase: "kkk", obra: obra.id });
+  expect(await page.evaluate(id => GBTurmas.enviar(id, { texto: "oi" }), tid)).toEqual({ ok: false, code: "livre" });
+  await page.click('#conversa [data-cv="fechar"]');
+  await expect(page.locator("#conversa")).toBeHidden();
+
+  // a aluna entra pelo link
+  const aluna = await context.newPage();
+  await pessoa(aluna, "u7", "Marina");
+  await aluna.goto(link);
+  await expect(aluna.locator("#turma-pitch")).toHaveText("Épocas: Renascimento e Barroco · só frases prontas");
+  expect(await aluna.evaluate(() => GBTurmas.obraDoDia(GBTurmas.atual()).id)).toBe(obra.id);
+
+  // o professor muda as configurações e a aluna vê na hora
+  await page.goto("./#turma");
+  await page.locator('#turma-hoje [data-tp="gerenciar"]').click();
+  await sheet.locator('[data-ts="config"]').click();
+  await expect(page.locator("#tsheet-t")).toHaveText("Configurações da turma");
+  await expect(sheet.locator('[name="ep"][value="barroco"]')).toBeChecked();
+  await sheet.locator('[name="ep"][value="barroco"]').uncheck();
+  await sheet.getByText("Frases prontas e texto livre").click();
+  await page.fill('#ts-config [name="nome"]', "Arte 2B · Renascimento");
+  await page.click('#ts-config button[type="submit"]');
+  await expect(page.locator(".toast")).toContainText("Configurações salvas");
+  expect(await banco(page, "turmas/" + tid)).toMatchObject({ nome: "Arte 2B · Renascimento", epocas: ["renascimento"], livre: true });
+  expect(await banco(page, "convites/" + cod)).toMatchObject({ nome: "Arte 2B · Renascimento" });
+  await expect(aluna.locator("#turma-pitch")).toHaveText("Épocas: Renascimento");
+  await expect(aluna.locator("#turma-title")).toHaveText("Arte 2B · Renascimento");
 });

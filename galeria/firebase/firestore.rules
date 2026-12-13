@@ -76,6 +76,15 @@ service cloud.firestore {
       let u = /databases/$(database)/documents/users/$(request.auth.uid);
       return exists(u) && get(u).data.get('maior', false) == true;
     }
+    // Configurações: tema "dia" (obra do dia do app) ou "epocas" (lista de épocas do acervo);
+    // livre false deixa a turma só com frases prontas.
+    function configOk(d) {
+      return (!('tema' in d) || d.tema in ['dia', 'epocas'])
+        && (!('epocas' in d) || (d.epocas is list && d.epocas.size() <= 11
+            && d.epocas.hasOnly(['gotico', 'renascimento', 'maneirismo', 'barroco', 'rococo', 'neoclassico', 'romantismo', 'realismo', 'impressionismo', 'posimp', 'modernismo'])))
+        && (!('livre' in d) || d.livre is bool)
+        && (d.get('tema', 'dia') == 'dia' || d.get('epocas', []).size() > 0);
+    }
     function avatarOk(d) {
       return !('avatar' in d) || d.avatar == null || (d.avatar is string && d.avatar.matches('[a-z0-9-]{1,40}'));
     }
@@ -100,15 +109,17 @@ service cloud.firestore {
       allow get: if membro(tid);
       // quem cria já entra como membro no mesmo lote
       allow create: if signedIn()
-        && data().keys().hasOnly(['nome', 'dono', 'convite', 'criada'])
+        && data().keys().hasOnly(['nome', 'dono', 'convite', 'criada', 'tema', 'epocas', 'livre'])
+        && configOk(data())
         && data().dono == request.auth.uid
         && str(data().nome, 40) && data().nome.size() > 0
         && codigo(data().convite)
         && data().criada == request.time
         && existsAfter(/databases/$(database)/documents/turmas/$(tid)/membros/$(request.auth.uid));
       allow update: if signedIn() && resource.data.dono == request.auth.uid
-        && data().diff(resource.data).affectedKeys().hasOnly(['nome', 'convite'])
-        && str(data().nome, 40) && data().nome.size() > 0 && codigo(data().convite);
+        && data().diff(resource.data).affectedKeys().hasOnly(['nome', 'convite', 'tema', 'epocas', 'livre'])
+        && str(data().nome, 40) && data().nome.size() > 0 && codigo(data().convite)
+        && configOk(data());
       allow delete: if signedIn() && resource.data.dono == request.auth.uid;
 
       // Membros: turmas/{tid}/membros/{uid} = { nome, avatar, convite, desde }
@@ -136,7 +147,8 @@ service cloud.firestore {
             && (d.obra == null || str(d.obra, 80))
             && (('texto' in d) != ('frase' in d))
             && (!('texto' in d) || (d.texto is string && d.texto.size() > 0 && d.texto.size() <= 280
-                                    && !d.texto.matches('(?is).*(https?:|www[.]).*') && maior()))
+                                    && !d.texto.matches('(?is).*(https?:|www[.]).*') && maior()
+                                    && get(/databases/$(database)/documents/turmas/$(tid)).data.get('livre', true) == true))
             && (!('frase' in d) || (d.frase is string && d.frase.matches('[a-z0-9-]{1,30}')))
             && (('x' in d) == ('y' in d))
             && (!('x' in d) || (d.obra is string && d.x is number && d.y is number

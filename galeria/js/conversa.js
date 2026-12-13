@@ -18,11 +18,37 @@ const ERROS={
   link:"Links não são permitidos nas mensagens da turma.",idade:"Mensagens livres são só para quem tem 18 anos ou mais.",
   vazio:"Escreva alguma coisa antes de enviar.",limite:"Você chegou ao limite de 20 turmas.",convite:"Este convite não vale mais. Peça um link novo para quem te convidou.",
   "permission-denied":"Você não faz parte desta turma (ou o convite mudou).","no-user":"Entre na sua conta para usar as turmas.",
-  unavailable:"Sem conexão. Tente de novo quando estiver online.",cheia:"Esta turma já está cheia (30 pessoas). Peça para quem te convidou abrir espaço."
+  unavailable:"Sem conexão. Tente de novo quando estiver online.",epocas:"Escolha pelo menos uma época.",livre:"Nesta turma só valem as frases prontas.",cheia:"Esta turma já está cheia (30 pessoas). Peça para quem te convidou abrir espaço."
 };
 const erro=r=>ERROS[r&&r.code]||GBCloud.errorText(r&&r.code);
 const hashCor=s=>{ let h=0; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return CORES[h%CORES.length]; };
 const eu=()=>T.state().uid;
+const turmaDe=tid=>T.state().turmas.find(x=>x.id===tid)||null;
+/* Texto livre: a pessoa declarou 18 anos ou mais e a turma não é "só frases prontas". */
+const turmaLivre=tid=>T.config(turmaDe(tid)).livre;
+const podeEscrever=tid=>T.state().maior===true&&turmaLivre(tid);
+/* Obra que a turma comenta hoje: a do app ou uma das épocas escolhidas. */
+const obraTurma=t=>T.obraDoDia(t)||G.todayWork;
+const nomeEpoca=id=>(PERIODS.find(p=>p.id===id)||{name:id}).name;
+const listaPt=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+function resumo(t){
+  const c=T.config(t);
+  return (c.tema==="epocas"?"Épocas: "+listaPt(c.epocas.map(nomeEpoca)):"A obra do dia")+(c.livre?"":" · só frases prontas");
+}
+/* Campos das configurações (criar a turma e editar depois). */
+function camposConfig(c){
+  const op=(nome,v,on,b,sm)=>`<label class="ts-op"><input type="radio" name="${nome}" value="${v}"${on?" checked":""}><span><b>${b}</b><small>${sm}</small></span></label>`;
+  return `<fieldset class="ts-fs"><legend>Sobre o que a turma vai conversar</legend>
+      ${op("tema","dia",c.tema==="dia","A obra do dia","A mesma obra que aparece em Hoje. Bom para amigos e família.")}
+      ${op("tema","epocas",c.tema==="epocas","Épocas que eu escolher","Para dar aula ou estudar um período: todo dia, uma obra das épocas marcadas.")}
+      <div class="ts-eps" id="ts-eps" role="group" aria-label="Épocas da turma"${c.tema==="epocas"?"":" hidden"}>${PERIODS.map(p=>`<label class="ts-ep"><input type="checkbox" name="ep" value="${p.id}"${c.epocas.includes(p.id)?" checked":""}><span>${esc(p.name)}<small>${esc(p.label)}</small></span></label>`).join("")}</div>
+    </fieldset>
+    <fieldset class="ts-fs"><legend>Como a turma escreve</legend>
+      ${op("livre","1",c.livre,"Frases prontas e texto livre","Texto livre só para quem declarar ter 18 anos ou mais.")}
+      ${op("livre","0",!c.livre,"Só frases prontas","Mais seguro para turmas com crianças e adolescentes.")}
+    </fieldset>`;
+}
+const lerConfig=f=>({tema:f.querySelector('[name="tema"]:checked').value,epocas:[...f.querySelectorAll('[name="ep"]:checked')].map(i=>i.value),livre:f.querySelector('[name="livre"]:checked').value!=="0"});
 
 /* ---------- pessoas ---------- */
 const membro=(tid,uid)=>T.membros(tid)[uid]||null;
@@ -61,7 +87,7 @@ function painel(el,w,{tela=false}={}){
     const o=ownImg(w.id), a=G.ARTISTS[w.a]||{name:""}, img=o&&!w.rights&&!G.veiled(w);
     el.querySelector(".tp-obra-box").innerHTML=`<button class="tp-obra" type="button" data-tp="obra">`
       +(img?`<img src="img/obras/${w.id}-480.webp?v=${o.v}" alt="" decoding="async">`:`<span class="tp-sw" aria-hidden="true" style="background:linear-gradient(${(w.pal||[])[0]||"#6E2438"},${(w.pal||[])[1]||"#14251F"})"></span>`)
-      +`<span><span class="label">Obra do dia</span><b>${esc(w.t)}</b><small>${esc(a.name)} · ${esc(w.y)}</small></span>${SETA}</button>`;
+      +`<span><span class="label">Obra do dia${T.config(t).tema==="epocas"?" · "+esc(nomeEpoca(w.p)):""}</span><b>${esc(w.t)}</b><small>${esc(a.name)} · ${esc(w.y)}</small></span>${SETA}</button>`;
   }
   function drawVd(){
     meu=votos[eu()]||null;
@@ -116,18 +142,26 @@ function renderHoje(){
   const limpar=()=>{ if(pHoje){ pHoje.parar(); pHoje=null; } };
   const at=logado&&st.pronto&&T.atual();
   $("#turma-title").innerHTML=at?`<em>${esc(at.nome)}</em>`:"Comente com <em>seus amigos</em>";
-  $("#turma-pitch").hidden=!!at;
-  if(!logado){ limpar(); hoje.innerHTML=`<div class="tcard"><p>Crie uma turma com seus amigos e comentem juntos a obra do dia: votem no veredito, zoem e deixem comentários em cima da pintura.</p><div class="tm-acts"><button class="btn gold" type="button" data-tt="entrar">Entrar para criar uma turma</button></div></div>`; return; }
+  $("#turma-pitch").textContent=at?resumo(at):"Vote no veredito, zoe a obra e deixe comentários em cima da pintura. Só a sua turma vê.";
+  const convite=`<div class="tcard tcriar"><p>Crie uma turma e mande o link para quem você quiser. Vocês comentam juntos a obra do dia, ou as épocas que você escolher, se for dar aula sobre um período.</p>`;
+  if(!logado){ limpar(); hoje.innerHTML=convite+`<div class="tm-acts"><button class="btn gold" type="button" data-tt="entrar">Criar turma</button></div><p class="set-note">Para criar, você entra na sua conta.</p></div>`; return; }
   if(!st.pronto){ limpar(); hoje.innerHTML=`<p class="set-note">Carregando sua turma...</p>`; return; }
-  if(!st.turmas.length){ limpar(); hoje.innerHTML=`<div class="tcard"><p>Você ainda não está em nenhuma turma. Crie uma e mande o convite para seus amigos.</p><div class="tm-acts"><button class="btn gold" type="button" data-tt="criar">Criar uma turma</button></div><p class="set-note">Recebeu um convite? É só abrir o link que te mandaram.</p></div>`; return; }
-  const t=T.atual(), chave=t.id+"|"+G.todayWork.id;
+  if(!st.turmas.length){ limpar(); hoje.innerHTML=convite+`<div class="tm-acts"><button class="btn gold" type="button" data-tt="criar">Criar turma</button></div><p class="set-note">Você ainda não está em nenhuma turma. Recebeu um convite? É só abrir o link que te mandaram.</p></div>`; return; }
+  const t=T.atual(), w=obraTurma(t), chave=t.id+"|"+w.id;
   if(pHoje&&pHoje.chave===chave){ pHoje.refresh(); return; }
-  limpar(); pHoje=painel(hoje,G.todayWork,{tela:true});
+  limpar(); pHoje=painel(hoje,w,{tela:true});
 }
 document.querySelector("#turma").addEventListener("click",e=>{
   const b=e.target.closest("[data-tt]"); if(!b) return;
-  if(b.dataset.tt==="entrar") GBAuth.open(); else abrirTurmas("criar");
+  if(b.dataset.tt==="entrar"){ querCriar=true; GBAuth.open({nota:"Entre na sua conta para criar a turma. Depois é só escolher as configurações e mandar o link."}); }
+  else abrirTurmas("criar");
 });
+/* Quem tocou em "Criar turma" sem conta segue para a criação logo depois de entrar. */
+let querCriar=false;
+function seguirCriando(){
+  if(!querCriar||!GBCloud.state().signedIn||!T.state().pronto) return;
+  querCriar=false; if(!conv.get()) GBNav.after(()=>abrirTurmas("criar"));
+}
 
 /* Cada obra aberta no visualizador. */
 let pObra=null, obraAtual=null;
@@ -146,10 +180,10 @@ T.subscribe(()=>{
   else if(obraAtual) renderObra();
   if(!$("#conversa").hidden) desenharConversa();
   if(!$("#pins").hidden) desenharPins();
-  if(!$("#tsheet").hidden) desenharTurmas();
-  pendente();
+  if(!$("#tsheet").hidden&&tsVista!=="criar"&&tsVista!=="config") desenharTurmas();
+  pendente(); seguirCriando();
 });
-GBCloud.subscribe(()=>{ renderHoje(); pendente(); });
+GBCloud.subscribe(()=>{ renderHoje(); pendente(); seguirCriando(); });
 
 /* ---------- aviso de mensagens novas na aba Turma ----------
    Um pontinho na aba quando alguém da turma escreveu depois da última visita.
@@ -250,7 +284,7 @@ function desenharConversa(novo){
   if(novo===true||perto) lista.scrollTop=lista.scrollHeight;
 }
 function desenharComposer(){
-  const st=T.state(), ctx=$("#cv-ctx"), fr=$("#cv-frases"), row=$("#cv-row"), note=$("#cv-note"), livre=st.maior===true;
+  const st=T.state(), ctx=$("#cv-ctx"), fr=$("#cv-frases"), row=$("#cv-row"), note=$("#cv-note"), livre=podeEscrever(cv.tid);
   const w=cv.obra&&W[cv.obra], r=cv.resp&&cv.msgs.find(x=>x.id===cv.resp);
   ctx.innerHTML=(w?`<span class="cv-chip">Sobre <i>${esc(w.t)}</i><button type="button" data-cv="sem-obra" aria-label="Não falar desta obra">${X}</button></span>`:"")
     +(r?`<span class="cv-chip">Respondendo a ${esc(nomeDe(cv.tid,r.autor))}<button type="button" data-cv="sem-resp" aria-label="Cancelar a resposta">${X}</button></span>`:"");
@@ -260,6 +294,7 @@ function desenharComposer(){
   fr.hidden=!mostrar; $("#cv-fr").setAttribute("aria-expanded",String(mostrar));
   row.hidden=!livre;
   note.innerHTML=livre?"Só a turma vê. Toque em ⋯ numa mensagem para reagir, responder, denunciar ou bloquear."
+    :!turmaLivre(cv.tid)?"Nesta turma, quem criou escolheu só frases prontas."
     :st.maior===false?"Mensagens livres são só para quem tem 18 anos ou mais. Use as frases prontas."
     :`Use as frases prontas ou <button type="button" class="linkbtn" data-cv="idade">escreva o que quiser</button> (18 anos ou mais).`;
 }
@@ -288,7 +323,7 @@ layer.addEventListener("click",e=>{
     return;
   }
   if(t.closest("#cv-fr")){ cv.frases=!cv.frases; desenharComposer(); return; }
-  const f=t.closest("[data-frase]"); if(f){ enviar({frase:f.dataset.frase}).then(ok=>{ if(ok&&T.state().maior===true){ cv.frases=false; desenharComposer(); } }); return; }
+  const f=t.closest("[data-frase]"); if(f){ enviar({frase:f.dataset.frase}).then(ok=>{ if(ok&&podeEscrever(cv.tid)){ cv.frases=false; desenharComposer(); } }); return; }
   const o=t.closest("[data-cv-obra]"); if(o){ const id=o.dataset.cvObra; fecharConversa(); GBNav.after(()=>G.open(id,"acervo")); return; }
   const art=t.closest(".cm"), m=art&&cv.msgs.find(x=>x.id===art.dataset.mid); if(!m) return;
   const rc=t.closest("[data-cv-reac]"); if(rc){ T.reagir(cv.tid,m.id,m.reac[eu()]===rc.dataset.cvReac?null:rc.dataset.cvReac).then(r=>{ if(!r.ok) toast(erro(r)); }); return; }
@@ -332,7 +367,7 @@ tmsg.addEventListener("click",async e=>{
   const k=b.dataset.tm;
   if(k==="denunciar"){ abrirAcoes(m,"denunciar"); return; }
   GBAuth.closeSheet(tmsg);
-  if(k==="responder"){ cv.resp=m.id; desenharComposer(); GBNav.after(()=>{ const i=T.state().maior===true?entrada:$("#cv-frases button"); if(i) i.focus({preventScroll:true}); }); }
+  if(k==="responder"){ cv.resp=m.id; desenharComposer(); GBNav.after(()=>{ const i=podeEscrever(cv.tid)?entrada:$("#cv-frases button"); if(i) i.focus({preventScroll:true}); }); }
   else if(k==="obra"){ const id=m.obra; GBNav.after(()=>{ fecharConversa(); GBNav.after(()=>G.open(id,"acervo")); }); }
   else if(k==="apagar"){ const r=await T.apagarMsg(cv.tid,m.id); toast(r.ok?"Mensagem apagada":erro(r)); }
   else if(k==="bloquear"){ const on=!bloqueado(m.autor); T.bloquear(m.autor,on); desenharConversa();
@@ -400,8 +435,8 @@ function desenharPe(lista){
   const st=T.state();
   if(pn.novo){
     pfoot.innerHTML=`<p class="pn-h">Comentar neste ponto</p><div class="cv-frases pn-fr">${T.FRASES.map(f=>`<button type="button" class="cv-fr" data-pn-frase="${f.id}">${esc(f.t)}</button>`).join("")}</div>`
-      +(st.maior===true?`<form class="cv-row pn-form" novalidate><label class="sr" for="pn-in">Comentário</label><input id="pn-in" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="Escreva aqui..."><button class="cv-send" type="submit" aria-label="Comentar">${$(".cv-send").innerHTML}</button></form>`
-        :st.maior==null?`<p class="pn-dica">Para escrever o que quiser (18 anos ou mais), <button type="button" class="linkbtn" data-pn="idade">confirme sua idade</button>.</p>`:"")
+      +(podeEscrever(pn.tid)?`<form class="cv-row pn-form" novalidate><label class="sr" for="pn-in">Comentário</label><input id="pn-in" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="Escreva aqui..."><button class="cv-send" type="submit" aria-label="Comentar">${$(".cv-send").innerHTML}</button></form>`
+        :st.maior==null&&turmaLivre(pn.tid)?`<p class="pn-dica">Para escrever o que quiser (18 anos ou mais), <button type="button" class="linkbtn" data-pn="idade">confirme sua idade</button>.</p>`:"")
       +`<button class="btn wide" type="button" data-pn="cancelar">Cancelar</button>`;
     return;
   }
@@ -452,21 +487,24 @@ function abrirTurmas(vista="lista",tid=null){
 }
 function desenharTurmas(){
   const st=T.state(), t=tsTid&&st.turmas.find(x=>x.id===tsTid);
-  if((tsVista==="gerenciar"||tsVista==="convidar")&&!t) tsVista="lista";
+  if((tsVista==="gerenciar"||tsVista==="convidar"||tsVista==="config")&&!t) tsVista="lista";
+  if(tsVista==="config"&&t.dono!==st.uid) tsVista="gerenciar";
   if(tsVista==="lista"&&!st.turmas.length) tsVista="criar";
   if(tsVista==="criar"){
     $("#tsheet-t").textContent="Criar uma turma";
     tsb.innerHTML=`<form class="ts-form" id="ts-criar" novalidate>
       <label class="field"><span>Nome da turma</span><input name="nome" maxlength="40" required placeholder="Ex.: Turma da facul" autocomplete="off"></label>
       <label class="field"><span>Seu nome na turma</span><input name="eu" maxlength="40" required autocomplete="given-name" value="${esc(st.nomeSugerido)}"></label>
+      ${camposConfig({tema:"dia",epocas:[],livre:true})}
       <p class="set-note set-err" id="ts-err" role="alert"></p>
-      <button class="btn gold wide" type="submit">Criar turma</button>
+      <button class="btn gold wide" type="submit">Criar turma e gerar o link</button>
       ${st.turmas.length?`<button class="linkbtn" type="button" data-ts="lista">Voltar para suas turmas</button>`:""}
       <p class="legal">Até ${T.MAX_MEMBROS} pessoas. Só quem recebe o link de convite entra, e só a turma vê o que vocês escrevem.</p></form>`;
   } else if(tsVista==="convidar"){
     $("#tsheet-t").textContent="Convidar para "+t.nome;
     const link=T.linkConvite(t);
-    tsb.innerHTML=`<p class="set-note">Mande este link para seus amigos. Quem abrir o link e entrar na conta participa da turma.</p>
+    tsb.innerHTML=`<p class="ts-resumo"><span class="label">A turma conversa sobre</span>${esc(resumo(t))}</p>
+      <p class="set-note">Mande este link para quem vai participar. Quem abrir o link entra na conta e já cai dentro da turma.</p>
       <label class="field"><span>Link de convite</span><input id="ts-link" readonly value="${esc(link)}"></label>
       <div class="ts-acts"><button class="btn gold wide" type="button" data-ts="compartilhar">Compartilhar o link</button><button class="btn wide" type="button" data-ts="copiar">Copiar o link</button>
       <button class="linkbtn" type="button" data-ts="lista">Voltar para suas turmas</button></div>`;
@@ -474,13 +512,23 @@ function desenharTurmas(){
     const ms=T.membros(t.id), dono=t.dono===st.uid, uids=Object.keys(ms).sort((a,b)=>(a===t.dono?-1:b===t.dono?1:0)||String(ms[a].nome).localeCompare(ms[b].nome));
     $("#tsheet-t").textContent=t.nome;
     tsb.innerHTML=`<p class="set-note">${uids.length} ${uids.length===1?"pessoa":"pessoas"} · ${dono?"você criou esta turma":"criada por "+esc(nomeDe(t.id,t.dono))}</p>
+      <p class="ts-resumo"><span class="label">A turma conversa sobre</span>${esc(resumo(t))}</p>
       <ul class="ts-membros">${uids.map(u=>`<li>${faceHTML(t.id,u)}<span><b>${esc(u===st.uid?ms[u].nome+" (você)":ms[u].nome)}</b>${u===t.dono?"<small>criou a turma</small>":bloqueado(u)?"<small>bloqueada neste aparelho</small>":""}</span>`
         +(dono&&u!==st.uid?`<button class="linkbtn danger" type="button" data-ts-tirar="${esc(u)}" aria-label="Tirar ${esc(ms[u].nome)} da turma">Tirar</button>`:"")+`</li>`).join("")}</ul>
       <form class="ts-form" id="ts-nome" novalidate><label class="field"><span>Seu nome na turma</span><input name="eu" maxlength="40" required value="${esc((ms[st.uid]||{}).nome||"")}"></label><button class="btn wide" type="submit">Salvar nome</button></form>
       <div class="ts-acts"><button class="btn gold wide" type="button" data-ts="convidar">Convidar amigos</button>
-      ${dono?`<button class="btn wide" type="button" data-ts="novo-link">Trocar o link de convite</button><button class="btn wide danger" type="button" data-ts="apagar">Apagar a turma</button>`
+      ${dono?`<button class="btn wide" type="button" data-ts="config">Configurações da turma</button><button class="btn wide" type="button" data-ts="novo-link">Trocar o link de convite</button><button class="btn wide danger" type="button" data-ts="apagar">Apagar a turma</button>`
         :`<button class="btn wide danger" type="button" data-ts="sair">Sair da turma</button>`}
       <button class="linkbtn" type="button" data-ts="lista">Voltar para suas turmas</button></div>`;
+  } else if(tsVista==="config"){
+    $("#tsheet-t").textContent="Configurações da turma";
+    tsb.innerHTML=`<form class="ts-form" id="ts-config" novalidate>
+      <label class="field"><span>Nome da turma</span><input name="nome" maxlength="40" required autocomplete="off" value="${esc(t.nome)}"></label>
+      ${camposConfig(T.config(t))}
+      <p class="set-note set-err" id="ts-err" role="alert"></p>
+      <button class="btn gold wide" type="submit">Salvar</button>
+      <button class="linkbtn" type="button" data-ts="gerenciar">Voltar</button>
+      <p class="legal">Quem já está na turma passa a ver as mudanças na hora. As mensagens antigas continuam.</p></form>`;
   } else {
     $("#tsheet-t").textContent="Suas turmas";
     tsb.innerHTML=`<ul class="ts-lista">${st.turmas.map(x=>{ const n=Object.keys(T.membros(x.id)).length;
@@ -512,7 +560,7 @@ tsheet.addEventListener("click",async e=>{
     const r=await T.remover(cur.id,tir.dataset.tsTirar); toast(r.ok?`${nome} saiu da turma`:erro(r)); return; }
   const b=t.closest("[data-ts]"); if(!b) return;
   const k=b.dataset.ts;
-  if(k==="lista"||k==="criar"||k==="convidar"){ tsVista=k; desenharTurmas(); }
+  if(k==="lista"||k==="criar"||k==="convidar"||k==="config"||k==="gerenciar"){ tsVista=k; desenharTurmas(); }
   else if(k==="compartilhar"&&cur) compartilhar(cur);
   else if(k==="copiar"&&cur) copiar(T.linkConvite(cur));
   else if(k==="novo-link"&&cur){ if(!confirm("Trocar o link de convite? O link antigo para de funcionar.")) return;
@@ -522,13 +570,21 @@ tsheet.addEventListener("click",async e=>{
   else if(k==="sair"&&cur){ if(!confirm(`Sair da turma "${cur.nome}"? Suas mensagens continuam lá, sem o seu nome. Para voltar, você vai precisar de um convite novo.`)) return;
     const r=await T.sair(cur.id); if(r.ok){ tsVista="lista"; tsTid=null; desenharTurmas(); if(!$("#conversa").hidden&&cv.tid===cur.id) fecharConversa(); toast("Você saiu da turma"); } else toast(erro(r)); }
 });
+tsheet.addEventListener("change",e=>{
+  if(e.target.name==="tema"){ const eps=$("#ts-eps"); if(eps) eps.hidden=e.target.value!=="epocas"; }
+  if(e.target.name==="tema"||e.target.name==="ep"){ const err=$("#ts-err"); if(err) err.textContent=""; }
+});
 tsheet.addEventListener("submit",async e=>{
   e.preventDefault();
   const f=e.target, err=$("#ts-err");
   if(f.id==="ts-criar"){
-    const r=await T.criar(f.nome.value,f.eu.value);
+    const r=await T.criar(f.nome.value,f.eu.value,lerConfig(f));
     if(!r.ok){ err.textContent=r.code==="vazio"?"Dê um nome para a turma e diga como ela vai te chamar.":erro(r); return; }
     tsTid=r.turma.id; tsVista="convidar"; desenharTurmas(); toast("Turma criada. Agora é só convidar.");
+  } else if(f.id==="ts-config"&&tsTid){
+    const r=await T.configurar(tsTid,{nome:f.nome.value,...lerConfig(f)});
+    if(!r.ok){ err.textContent=r.code==="vazio"?"Dê um nome para a turma.":erro(r); return; }
+    tsVista="gerenciar"; desenharTurmas(); toast("Configurações salvas");
   } else if(f.id==="ts-nome"&&tsTid){
     const r=await T.meuNomeNa(tsTid,f.eu.value); toast(r.ok?"Nome salvo":erro(r));
   }
@@ -547,46 +603,54 @@ function lerHash(){
   GBViews.show("turma",{push:false,scroll:false});
   pendente();
 }
-let mostrando=false, manter=false;
+/* Quem abre o link sem conta vai direto para o login; ao entrar, já cai dentro da turma
+   (com o primeiro nome da conta, que dá para mudar em "Membros e convite"). */
+let mostrando=false, manter=false, pediuLogin=null;
 new MutationObserver(()=>{ if(!tjoin.hidden) return; mostrando=false; if(!manter) conv.set(null); manter=false; })
   .observe(tjoin,{attributes:true,attributeFilter:["hidden"]});
+const NOTA_CONVITE="Você recebeu um convite para uma turma da Galeria de Bolso. Entre na sua conta e você já cai dentro da turma.";
 async function pendente(){
   const cod=conv.get(); if(!cod||mostrando) return;
   const logado=GBCloud.state().signedIn, st=T.state();
   if(!logado){
     if(GBCloud.cached()&&!GBCloud.state().known) return;        // ainda confirmando a sessão
-    if(!$("#welcome").hidden) return;                          // a tela de entrada cuida do login
-    mostrando=true;
-    tjb.innerHTML=`<p class="set-note">Você recebeu um convite para uma turma da Galeria de Bolso: um grupo de amigos que comenta junto uma obra de arte por dia.</p>
-      <div class="ts-acts"><button class="btn gold wide" type="button" data-tj="entrar">Entrar na conta para participar</button><button class="linkbtn" type="button" data-tj="agora-nao">Agora não</button></div>`;
-    GBAuth.openSheet(tjoin); return;
+    if(pediuLogin===cod||!$("#welcome").hidden) return;
+    pediuLogin=cod; GBAuth.open({nota:NOTA_CONVITE}); return;
   }
   if(!st.pronto) return;
   mostrando=true;
-  tjb.innerHTML=`<p class="set-note">Abrindo o convite...</p>`;
-  if(tjoin.hidden) GBAuth.openSheet(tjoin);
   const c=await T.convite(cod);
-  if(!c.ok){ manter=false; tjb.innerHTML=`<p class="set-note">${esc(erro(c))}</p><div class="ts-acts"><button class="btn wide" type="button" data-close>Fechar</button></div>`; return; }
-  if(c.ja){ GBAuth.closeSheet(tjoin); T.escolher(c.turma); toast(`Você já está na turma ${c.nome}`); return; }
-  $("#tjoin-t").textContent="Entrar na turma";
-  tjb.innerHTML=`<p class="tj-nome">${esc(c.nome)}</p>
-    <form class="ts-form" id="tj-form" novalidate><label class="field"><span>Seu nome na turma</span><input name="eu" maxlength="40" required autocomplete="given-name" value="${esc(st.nomeSugerido)}"></label>
+  if(!c.ok){ mostrarConvite(`<p class="set-note">${esc(erro(c))}</p><div class="ts-acts"><button class="btn wide" type="button" data-close>Fechar</button></div>`); return; }
+  if(c.ja){ conv.set(null); mostrando=false; T.escolher(c.turma); irParaTurma(); toast(`Você já está na turma ${c.nome}`); return; }
+  if(T.state().nomeSugerido){ await entrarNa(cod,T.state().nomeSugerido); return; }
+  mostrarConvite(`<p class="tj-nome">${esc(c.nome)}</p>
+    <form class="ts-form" id="tj-form" novalidate><label class="field"><span>Seu nome na turma</span><input name="eu" maxlength="40" required autocomplete="given-name"></label>
     <p class="set-note set-err" id="tj-err" role="alert"></p>
     <button class="btn gold wide" type="submit">Entrar na turma</button></form>
-    <p class="legal">Só a turma vê o que você escreve. Seja gentil: mensagens ofensivas podem ser denunciadas e removidas.</p>`;
+    <p class="legal">Só a turma vê o que você escreve. Seja gentil: mensagens ofensivas podem ser denunciadas e removidas.</p>`,"Entrar na turma");
   const i=tjb.querySelector("input"); if(i) i.focus({preventScroll:true});
 }
+function mostrarConvite(html,titulo="Convite para uma turma"){
+  $("#tjoin-t").textContent=titulo; tjb.innerHTML=html;
+  if(tjoin.hidden) GBAuth.openSheet(tjoin);
+}
+function irParaTurma(){ if(GBViews.current()!=="turma") GBViews.show("turma"); }
+async function entrarNa(cod,nome){
+  const r=await T.entrar(cod,nome);
+  if(!r.ok){
+    if(!tjoin.hidden&&$("#tj-err")){ $("#tj-err").textContent=r.code==="vazio"?"Diga como a turma vai te chamar.":erro(r); return; }
+    mostrarConvite(`<p class="set-note">${esc(erro(r))}</p><div class="ts-acts"><button class="btn wide" type="button" data-close>Fechar</button></div>`); return;
+  }
+  if(!tjoin.hidden) GBAuth.closeSheet(tjoin); else { conv.set(null); mostrando=false; }
+  irParaTurma();
+  toast(`Bem-vindo à turma ${r.turma.nome}!`);
+}
 tjoin.addEventListener("click",e=>{
-  if(e.target===tjoin||e.target.closest("[data-close]")||e.target.closest('[data-tj="agora-nao"]')){ GBAuth.closeSheet(tjoin); return; }
-  if(e.target.closest('[data-tj="entrar"]')){ manter=true; GBAuth.closeSheet(tjoin); GBNav.after(()=>GBAuth.open()); }
+  if(e.target===tjoin||e.target.closest("[data-close]")){ GBAuth.closeSheet(tjoin); }
 });
 tjoin.addEventListener("submit",async e=>{
   e.preventDefault(); const cod=conv.get(); if(!cod) return;
-  const r=await T.entrar(cod,e.target.eu.value);
-  if(!r.ok){ $("#tj-err").textContent=r.code==="vazio"?"Diga como a turma vai te chamar.":erro(r); return; }
-  GBAuth.closeSheet(tjoin);
-  toast(`Você entrou na turma ${r.turma.nome}`);
-  GBNav.after(()=>abrirConversa(r.turma.id,{obra:G.todayWork.id}));
+  await entrarNa(cod,e.target.eu.value);
 });
 addEventListener("hashchange",lerHash);
 lerHash(); renderHoje();
