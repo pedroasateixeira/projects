@@ -2,13 +2,13 @@
  "aristoteles": {
   "obra": "escola-atenas",
   "recorte": [
-   0.535,
-   0.452,
-   0.044
+   0.5347,
+   0.4476,
+   0.034
   ],
   "fonte": "commons",
-  "lado": 168,
-  "v": "8da09e9b"
+  "lado": 130,
+  "v": "4ec11fbe"
  },
  "arnolfini": {
   "obra": "casal-arnolfini",
@@ -94,9 +94,9 @@
    0.553,
    0.14
   ],
-  "fonte": "local-pequena",
-  "lado": 168,
-  "v": "39fa549c"
+  "fonte": "commons",
+  "lado": 499,
+  "v": "41c305ba"
  },
  "girassol": {
   "obra": "girassois-van-gogh",
@@ -200,13 +200,13 @@
  "platao": {
   "obra": "escola-atenas",
   "recorte": [
-   0.4935,
-   0.456,
-   0.046
+   0.4948,
+   0.4523,
+   0.034
   ],
   "fonte": "commons",
-  "lado": 176,
-  "v": "55dbebf2"
+  "lado": 130,
+  "v": "2d671f12"
  },
  "rembrandt": {
   "obra": "autorretrato-dois-circulos",
