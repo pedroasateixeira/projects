@@ -653,3 +653,13 @@ body.lock{overflow:hidden}
 .marco-card .btn{margin-top:6px}
 @media (prefers-reduced-motion:no-preference){ .sheet:not([hidden]) .marco-fogo{animation:marco .7s cubic-bezier(.2,1.4,.4,1) both} }
 @keyframes marco{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* Computador: o menu sobe para o topo, ao lado do logotipo, e acompanha a rolagem. */
+@media (min-width:1024px) and (hover:hover){
+  body{padding-bottom:0}
+  .top{position:sticky;top:0;box-shadow:0 1px 0 var(--line)}
+  .tabbar{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;width:min(600px,calc(100% - 360px));padding:4px}
+  .tabbar a{flex-direction:row;justify-content:center;gap:9px;min-height:44px;padding:0 10px;font-size:14px}
+  .tab-dot{top:9px;left:auto;right:14px}
+  .toast{bottom:32px}
+}

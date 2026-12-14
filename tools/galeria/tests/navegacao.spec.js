@@ -223,3 +223,19 @@ test.describe("com movimento reduzido", () => {
     expect(await tintaNaAba(page)).toBeLessThan(2);
   });
 });
+
+test("no computador o menu fica no topo e acompanha a rolagem; no celular fica embaixo", async ({ page }) => {
+  await visitante(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("./");
+  const y = async () => (await page.locator(".tabbar").boundingBox()).y;
+  expect(await y()).toBeLessThan(40);
+  await page.mouse.wheel(0, 900);
+  await page.waitForTimeout(400);
+  expect(await y()).toBeLessThan(40);                         // continua no topo ao rolar
+  await page.click('.tabbar a[href="#acervo"]');
+  expect(await tela(page)).toBe("acervo");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(300);
+  expect(await y()).toBeGreaterThan(700);                     // no celular, embaixo
+});

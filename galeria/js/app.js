@@ -389,7 +389,7 @@ function renderRooms(){
 }
 function magnify(){
   const box=$("#rooms"); if(!motionOK) return; const c=box.getBoundingClientRect(); const mid=c.left+Math.min(c.width,900)*.32;
-  box.querySelectorAll(".room-card").forEach(el=>{ const r=el.getBoundingClientRect(); const d=Math.abs(r.left+r.width/2-mid)/Math.max(300,c.width*.6); const s=1.04-Math.min(d,1)*.12; el.style.setProperty("--s",s.toFixed(3)); el.style.setProperty("--o",(1-Math.min(d,1)*.12).toFixed(3)); });
+  box.querySelectorAll(".room-card").forEach(el=>{ const r=el.getBoundingClientRect(); const d=Math.abs(r.left+r.width/2-mid)/Math.max(300,c.width*.6); const s=1.04-Math.min(d,1)*.12; el.style.setProperty("--s",s.toFixed(3)); el.style.setProperty("--o","1");   /* sem esmaecer as salas vizinhas: o texto branco perdia contraste (WCAG AA) */ });
 }
 function renderRoom(scroll){
   const p=PER[ROOM]; const box=$("#room"); const ws=WORKS.filter(w=>w.p===p.id).sort((a,b)=>a.yr-b.yr);
