@@ -181,3 +181,16 @@ O workflow "Galeria · imagens" baixa do Wikimedia Commons as imagens em domíni
 licença livre, gera versões leves e grava os créditos. Roda sozinho quando o acervo muda.
 Opcional: crie a variável `WIKI_UA` com um nome e um contato (ex.: `GaleriaDeBolso/1.0 (seu e-mail)`),
 como pede a política de uso do Wikimedia.
+
+## Domínio próprio (galeriadebolso.com.br)
+
+1. Firebase → **Hosting → Adicionar domínio personalizado** → `galeriadebolso.com.br`. O Firebase mostra
+   os registros de DNS (um TXT de verificação e os A do site). Coloque-os no Registro.br
+   (**Meus domínios → DNS → Editar zona**, mantendo os servidores DNS do Registro.br).
+2. Adicione também `www.galeriadebolso.com.br` como **redirecionamento** para o principal.
+3. Firebase → **Authentication → Configurações → Domínios autorizados**: adicione `galeriadebolso.com.br`
+   e `www.galeriadebolso.com.br`.
+4. Google Cloud → **APIs e serviços → Credenciais**: no cliente OAuth da web, em **URIs de redirecionamento**,
+   acrescente `https://galeriadebolso.com.br/__/auth/handler`; na chave de API, se houver restrição por site,
+   acrescente `https://galeriadebolso.com.br/*` e `https://www.galeriadebolso.com.br/*`.
+5. O endereço também está em `js/firebase-config.js` (`GB_HOSTING`), `js/story.js`, `index.html` e `tools/galeria/site.json`.

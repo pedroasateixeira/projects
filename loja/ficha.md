@@ -9,9 +9,9 @@ Tudo aqui é para colar no Play Console. Imagens em `loja/imagens/` (gere de nov
 - **Idioma padrão:** Português (Brasil)
 - **Tipo:** Aplicativo · **Grátis**
 - **Categoria:** Educação (secundária: Estilo de vida)
-- **Contato:** e-mail do app + site `https://galeriadebolso.com` (depois de comprar o domínio)
-- **Política de privacidade:** `https://galeriadebolso.com/privacidade.html`
-- **Exclusão de conta (obrigatória, o app tem conta):** `https://galeriadebolso.com/excluir-conta.html`
+- **Contato:** e-mail do app + site `https://galeriadebolso.com.br` 
+- **Política de privacidade:** `https://galeriadebolso.com.br/privacidade.html`
+- **Exclusão de conta (obrigatória, o app tem conta):** `https://galeriadebolso.com.br/excluir-conta.html`
 
 ## Descrição curta (máx. 80)
 Uma obra de arte por dia, com a história por trás dela. Grátis.

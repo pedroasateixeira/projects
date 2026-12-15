@@ -653,3 +653,21 @@ body.lock{overflow:hidden}
 .marco-card .btn{margin-top:6px}
 @media (prefers-reduced-motion:no-preference){ .sheet:not([hidden]) .marco-fogo{animation:marco .7s cubic-bezier(.2,1.4,.4,1) both} }
 @keyframes marco{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* Computador: o menu sobe para o topo, ao lado do logotipo, e acompanha a rolagem. */
+@media (min-width:1024px) and (hover:hover){
+  body{padding-bottom:0}
+  .top{position:sticky;top:0;box-shadow:0 1px 0 var(--line)}
+  .tabbar{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;width:min(600px,calc(100% - 360px));padding:4px}
+  .tabbar a{flex-direction:row;justify-content:center;gap:9px;min-height:44px;padding:0 10px;font-size:14px}
+  .tab-dot{top:9px;left:auto;right:14px}
+  .toast{bottom:32px}
+}
+
+/* Computador: a tela de boas-vindas vira um painel centralizado sobre a pintura, em vez de esticar a tela do celular. */
+@media (min-width:1024px) and (hover:hover){
+  .welcome{align-items:center;padding:32px}
+  .wel-card{min-height:0;width:min(460px,100%);padding:40px 36px 28px;gap:26px;border-radius:22px;background:rgba(14,24,20,.66);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);border:1px solid rgba(244,239,228,.16);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+  .wel-card .wel-logo{width:132px}
+  .wel-credit{margin-top:6px}
+}
