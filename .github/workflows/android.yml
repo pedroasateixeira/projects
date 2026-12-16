@@ -45,19 +45,19 @@ jobs:
           git commit -m "Android: chave de envio cifrada"
           git push
 
-      - name: Preparar o Android SDK
+      - name: Instalar partes do Android SDK (já vem no executor do GitHub)
         if: inputs.acao == 'construir'
-        uses: android-actions/setup-android@v3
-      - name: Instalar partes do SDK
-        if: inputs.acao == 'construir'
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Instalar o Bubblewrap
         if: inputs.acao == 'construir'
         run: |
           npm i -g @bubblewrap/cli
           mkdir -p ~/.bubblewrap
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_SDK_ROOT" > ~/.bubblewrap/config.json
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
 
       - name: Construir o app
