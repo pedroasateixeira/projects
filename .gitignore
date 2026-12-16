@@ -1,0 +1,6 @@
+android/upload.jks
+android/*.aab
+android/*.apk
+android/app/
+android/build/
+android/.gradle/

@@ -1,0 +1,85 @@
+# App Android (TWA) da Galeria de Bolso para a Google Play.
+# Dois usos, escolhidos ao rodar à mão na aba Actions:
+#  1) "gerar-chave": cria a chave de envio (uma vez só), cifrada com o segredo ANDROID_SENHA.
+#  2) "construir": gera o arquivo .aab assinado e o publica em um Release do GitHub para baixar.
+# Segredo necessário (Settings → Secrets and variables → Actions): ANDROID_SENHA (uma senha forte que você inventa).
+name: Android · app da Play Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: "O que fazer"
+        type: choice
+        options: [construir, gerar-chave]
+        default: construir
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SENHA: ${{ secrets.ANDROID_SENHA }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir o segredo
+        run: |
+          if [ -z "$SENHA" ] || [ ${#SENHA} -lt 12 ]; then echo "::error::Crie o segredo ANDROID_SENHA (pelo menos 12 caracteres) em Settings → Secrets and variables → Actions."; exit 1; fi
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+
+      - name: Gerar a chave de envio
+        if: inputs.acao == 'gerar-chave'
+        run: |
+          if [ -f android/upload.jks.enc ]; then echo "::error::A chave já existe (android/upload.jks.enc). Não gere outra."; exit 1; fi
+          keytool -genkeypair -v -keystore upload.jks -alias galeria -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$SENHA" -keypass "$SENHA" -dname "CN=Galeria de Bolso, O=Galeria de Bolso, C=BR"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:SENHA -in upload.jks -out android/upload.jks.enc
+          rm upload.jks
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add android/upload.jks.enc
+          git commit -m "Android: chave de envio cifrada"
+          git push
+
+      - name: Preparar o Android SDK
+        if: inputs.acao == 'construir'
+        uses: android-actions/setup-android@v3
+      - name: Instalar partes do SDK
+        if: inputs.acao == 'construir'
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Instalar o Bubblewrap
+        if: inputs.acao == 'construir'
+        run: |
+          npm i -g @bubblewrap/cli
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_SDK_ROOT" > ~/.bubblewrap/config.json
+          cat ~/.bubblewrap/config.json
+
+      - name: Construir o app
+        if: inputs.acao == 'construir'
+        working-directory: android
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_SENHA }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_SENHA }}
+        run: |
+          [ -f upload.jks.enc ] || { echo "::error::Gere a chave primeiro (acao = gerar-chave)."; exit 1; }
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA -in upload.jks.enc -out upload.jks
+          jq --argjson v "${{ github.run_number }}" '.appVersionCode=$v' twa-manifest.json > t.json && mv t.json twa-manifest.json
+          bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
+          ls -la *.aab *.apk
+          echo "### Impressão digital SHA-256 da chave de envio" >> "$GITHUB_STEP_SUMMARY"
+          keytool -list -v -keystore upload.jks -alias galeria -storepass "$SENHA" | grep "SHA256" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar o arquivo para baixar
+        if: inputs.acao == 'construir'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-${{ github.run_number }}"
+          gh release create "$TAG" android/app-release-bundle.aab android/app-release-signed.apk \
+            --title "App Android #${{ github.run_number }}" --notes "Arquivo .aab para a Google Play e .apk para teste. Versão ${{ github.run_number }}." --prerelease --target "${{ github.sha }}"
