@@ -27,6 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Conferir o segredo
         run: |
+          echo "Tamanho da senha recebida: ${#SENHA} caracteres"
           if [ -z "$SENHA" ] || [ ${#SENHA} -lt 12 ]; then echo "::error::Crie o segredo ANDROID_SENHA (pelo menos 12 caracteres) em Settings → Secrets and variables → Actions."; exit 1; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
