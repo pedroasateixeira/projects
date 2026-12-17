@@ -200,6 +200,7 @@ test.describe("celular com 'Site para computador' ligado", () => {
     });
     await visitante(page);
     await page.goto("./");
+    await page.waitForLoadState("networkidle");
     const html = page.locator("html");
     await expect(html).toHaveClass(/\bcelular\b/);
     const z = await page.evaluate(() => parseFloat(document.documentElement.style.zoom));
@@ -217,6 +218,7 @@ test.describe("computador de verdade", () => {
   test("não aplica o modo celular", async ({ page }) => {
     await visitante(page);
     await page.goto("./");
+    await page.waitForLoadState("networkidle");
     await expect(page.locator("html")).not.toHaveClass(/\bcelular\b/);
   });
 });
