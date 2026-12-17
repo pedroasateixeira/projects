@@ -222,3 +222,32 @@ test.describe("computador de verdade", () => {
     await expect(page.locator("html")).not.toHaveClass(/\bcelular\b/);
   });
 });
+
+test.describe("aberto como app (Play Store)", () => {
+  test("sem selecionar texto, sem menu do navegador e cada aba lembra a rolagem", async ({ page }) => {
+    await visitante(page);
+    await page.goto("./?origem=app");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("html")).toHaveClass(/\bapp-instalado\b/);
+    expect(await page.evaluate(() => getComputedStyle(document.body).userSelect)).toBe("none");
+    // toque longo numa obra: o app cancela o menu do navegador
+    const cancelado = await page.evaluate(() => { const e = new MouseEvent("contextmenu", { bubbles: true, cancelable: true }); document.querySelector(".placard").dispatchEvent(e); return e.defaultPrevented; });
+    expect(cancelado).toBe(true);
+    // rola o Hoje, vai para Acervo e volta: o Hoje continua onde estava
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await page.locator('.tabbar a[href="#acervo"]').click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await page.locator('.tabbar a[href="#hoje"]').click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
+    // tocar de novo na aba atual volta ao topo
+    await page.locator('.tabbar a[href="#hoje"]').click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  });
+
+  test("no navegador comum, texto continua selecionável", async ({ page }) => {
+    await visitante(page);
+    await page.goto("./");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("html")).not.toHaveClass(/\bapp-instalado\b/);
+  });
+});

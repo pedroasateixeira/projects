@@ -702,3 +702,14 @@ html.celular .grid{gap:22px 16px}
 html.celular .artist-hero{padding-block:26px}
 html.celular .artist-hero h2{font:italic 500 44px/1 var(--f-disp)}
 html.celular .tbox-v{margin:22px 0 0}
+
+/* Sensação de app (html.app-instalado, marcado por js/celular.js quando aberto pela Play Store ou instalado):
+   sem selecionar texto sem querer, sem o menu do navegador no toque longo, sem puxar para recarregar,
+   e um retorno visual ao tocar, como nos apps do Android. */
+html,body{overscroll-behavior-y:none}
+a,button,[role="button"],label{touch-action:manipulation}
+html.app-instalado body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.app-instalado :is(input,textarea,select,[contenteditable="true"],.doc-body,.cm-t){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+html.app-instalado img{-webkit-user-drag:none}
+:is(.iconbtn,.pm-item,.tabbar a,.mini,.linkbtn,.room-card,.card,.set-row){transition:opacity .12s ease}
+:is(.iconbtn,.pm-item,.tabbar a,.mini,.linkbtn,.room-card,.card):active{opacity:.62}
