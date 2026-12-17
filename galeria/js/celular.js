@@ -21,6 +21,22 @@
   ajustar();
   window.addEventListener("orientationchange",function(){ setTimeout(ajustar,300); });
   window.addEventListener("resize",function(){ clearTimeout(ajustar.t); ajustar.t=setTimeout(ajustar,150); });
+  /* Aberto como app (Play Store ou instalado): marca <html class="app-instalado"> antes de desenhar,
+     para o CSS tirar comportamentos de página (selecionar texto, menu de toque longo, puxar para recarregar).
+     O ?origem=app só vem na primeira tela, então fica guardado na sessão. */
+  try{
+    var app=matchMedia("(display-mode: standalone)").matches||/[?&]origem=app\b/.test(location.search)||
+      document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("gb-app")==="1";
+    if(app){
+      d.classList.add("app-instalado"); sessionStorage.setItem("gb-app","1");
+      /* toque longo num link ou imagem não abre o menu do navegador ("abrir em nova guia", "baixar imagem");
+         campos de texto continuam com copiar e colar, e a conversa da turma tem o próprio menu */
+      document.addEventListener("contextmenu",function(e){
+        var t=e.target; if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable=true],.doc-body")) return;
+        e.preventDefault();
+      });
+    }
+  }catch(e){}
   /* Fator de zoom em uso: quem posiciona algo com coordenadas da tela divide por ele. */
   window.GBZoom=function(){ return parseFloat(d.style.zoom)||1; };
 })();

@@ -58,10 +58,11 @@ const GBViews=(()=>{
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>pousar(bar&&bar.querySelector('a[aria-current="true"]')));
 
   let current=null;
+  const rolagem={};   /* como nos apps: cada aba lembra onde a pessoa parou; tocar na aba de novo volta ao topo */
   function show(name,{push=true,scroll=true}={}){
     const v=resolve(name); if(!v) return false;
     if(v!=="hoje"&&window.GALERIA&&GALERIA.ensure) GALERIA.ensure();   // monta as outras telas, se ainda não montou
-    const antes=current; current=v; document.body.dataset.view=v; document.documentElement.dataset.view=v;
+    const antes=current; if(antes) rolagem[antes]=window.scrollY; current=v; document.body.dataset.view=v; document.documentElement.dataset.view=v;
     ALL.forEach(id=>{ const el=document.getElementById(id); if(el) el.hidden=!SCREENS[v].includes(id); });
     const foot=document.querySelector("footer"); if(foot) foot.hidden=v!=="ajustes";
     const de=bar&&bar.querySelector('a[aria-current="true"]');
@@ -70,7 +71,11 @@ const GBViews=(()=>{
     if(para){ if(v!==antes) escorrer(antes?de:null,para); }   // a mesma tela de novo (ex.: o "voltar" para Hoje) não corta a tinta
     else if(tinta) bar.classList.remove("tinta");   // Ajustes: nenhuma aba
     if(push) GBNav.after(()=>{ if(location.hash!=="#"+ENTRY[v]) history_(v); });
-    if(scroll) window.scrollTo({top:0,behavior:"auto"});
+    if(scroll) window.scrollTo({top:v===antes?0:(rolagem[v]||0),behavior:"auto"});
+    if(antes&&v!==antes&&!calmo()){   // a tela nova entra com um leve deslizar, em vez de "trocar de página"
+      SCREENS[v].forEach(id=>{ const el=document.getElementById(id); if(el&&el.animate) el.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:220,easing:"cubic-bezier(.2,.7,.25,1)"}); });
+    }
+    if(antes&&v!==antes&&navigator.vibrate&&document.documentElement.classList.contains("app-instalado")) try{ navigator.vibrate(8); }catch(e){}
     document.dispatchEvent(new CustomEvent("gb:tela",{detail:{tela:v,antes,pedido:name}}));
     return true;
   }
