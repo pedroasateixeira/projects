@@ -5,7 +5,7 @@ Tudo aqui é para colar no Play Console. Imagens em `loja/imagens/` (gere de nov
 
 ## Dados básicos
 - **Nome do app (máx. 30):** Galeria de Bolso: Arte
-- **Pacote (applicationId):** `com.galeriadebolso.app` (não muda nunca depois de publicar)
+- **Pacote (applicationId):** `phastgroup.galeriadebolso` (o do app criado no Play Console; não muda nunca)
 - **Idioma padrão:** Português (Brasil)
 - **Tipo:** Aplicativo · **Grátis**
 - **Categoria:** Educação (secundária: Estilo de vida)

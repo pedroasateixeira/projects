@@ -55,7 +55,8 @@ function render(){
 function openMenu(){
   render();
   const r=btn.getBoundingClientRect();
-  menu.style.top=(r.bottom+8)+"px"; menu.style.right=Math.max(12,innerWidth-r.right)+"px";
+  const z=window.GBZoom?GBZoom():1;   /* celular com "Site para computador": coordenadas da tela ÷ zoom */
+  menu.style.top=((r.bottom+8)/z)+"px"; menu.style.right=Math.max(12,(innerWidth-r.right)/z)+"px";
   menu.hidden=false; back.hidden=false; btn.setAttribute("aria-expanded","true");
   GBNav.open("menu",o=>closeMenu(false,o));
   menu.querySelector(".pm-item").focus({preventScroll:true});

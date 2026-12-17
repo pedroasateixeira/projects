@@ -27,6 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Conferir o segredo
         run: |
+          echo "Tamanho da senha recebida: ${#SENHA} caracteres"
           if [ -z "$SENHA" ] || [ ${#SENHA} -lt 12 ]; then echo "::error::Crie o segredo ANDROID_SENHA (pelo menos 12 caracteres) em Settings → Secrets and variables → Actions."; exit 1; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
@@ -44,20 +45,24 @@ jobs:
           git commit -m "Android: chave de envio cifrada"
           git push
 
-      - name: Preparar o Android SDK
+      - name: Instalar partes do Android SDK (já vem no executor do GitHub)
         if: inputs.acao == 'construir'
-        uses: android-actions/setup-android@v3
-      - name: Instalar partes do SDK
-        if: inputs.acao == 'construir'
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          sudo ln -sfn "$ANDROID_HOME/cmdline-tools/latest" "$ANDROID_HOME/tools"
+          ls "$ANDROID_HOME"
 
       - name: Instalar o Bubblewrap
         if: inputs.acao == 'construir'
         run: |
           npm i -g @bubblewrap/cli
           mkdir -p ~/.bubblewrap
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_SDK_ROOT" > ~/.bubblewrap/config.json
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
+          mkdir -p ~/.gradle
+          printf 'org.gradle.warning.mode=none\norg.gradle.logging.level=quiet\norg.gradle.console=plain\n' > ~/.gradle/gradle.properties
 
       - name: Construir o app
         if: inputs.acao == 'construir'
@@ -70,6 +75,8 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA -in upload.jks.enc -out upload.jks
           jq --argjson v "${{ github.run_number }}" '.appVersionCode=$v' twa-manifest.json > t.json && mv t.json twa-manifest.json
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          chmod +x gradlew
+          ./gradlew --console=plain -q assembleRelease bundleRelease > /tmp/gradle.log 2>&1 || { tail -60 /tmp/gradle.log; true; }
           bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
           ls -la *.aab *.apk
           echo "### Impressão digital SHA-256 da chave de envio" >> "$GITHUB_STEP_SUMMARY"

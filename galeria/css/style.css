@@ -656,18 +656,49 @@ body.lock{overflow:hidden}
 
 /* Computador: o menu sobe para o topo, ao lado do logotipo, e acompanha a rolagem. */
 @media (min-width:1024px) and (hover:hover){
-  body{padding-bottom:0}
-  .top{position:sticky;top:0;box-shadow:0 1px 0 var(--line)}
-  .tabbar{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;width:min(600px,calc(100% - 360px));padding:4px}
-  .tabbar a{flex-direction:row;justify-content:center;gap:9px;min-height:44px;padding:0 10px;font-size:14px}
-  .tab-dot{top:9px;left:auto;right:14px}
-  .toast{bottom:32px}
+  :where(html:not(.celular)) body{padding-bottom:0}
+  :where(html:not(.celular)) .top{position:sticky;top:0;box-shadow:0 1px 0 var(--line)}
+  :where(html:not(.celular)) .tabbar{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;width:min(600px,calc(100% - 360px));padding:4px}
+  :where(html:not(.celular)) .tabbar a{flex-direction:row;justify-content:center;gap:9px;min-height:44px;padding:0 10px;font-size:14px}
+  :where(html:not(.celular)) .tab-dot{top:9px;left:auto;right:14px}
+  :where(html:not(.celular)) .toast{bottom:32px}
 }
 
 /* Computador: a tela de boas-vindas vira um painel centralizado sobre a pintura, em vez de esticar a tela do celular. */
 @media (min-width:1024px) and (hover:hover){
-  .welcome{align-items:center;padding:32px}
-  .wel-card{min-height:0;width:min(460px,100%);padding:40px 36px 28px;gap:26px;border-radius:22px;background:rgba(14,24,20,.66);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);border:1px solid rgba(244,239,228,.16);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
-  .wel-card .wel-logo{width:132px}
-  .wel-credit{margin-top:6px}
+  :where(html:not(.celular)) .welcome{align-items:center;padding:32px}
+  :where(html:not(.celular)) .wel-card{min-height:0;width:min(460px,100%);padding:40px 36px 28px;gap:26px;border-radius:22px;background:rgba(14,24,20,.66);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);border:1px solid rgba(244,239,228,.16);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+  :where(html:not(.celular)) .wel-card .wel-logo{width:132px}
+  :where(html:not(.celular)) .wel-credit{margin-top:6px}
 }
+
+/* Celular com "Site para computador" ligado no Chrome (js/celular.js marca <html class="celular">):
+   a página continua com ~980px para as media queries, então as regras de tela estreita valem aqui também. */
+html.celular .stage,html.celular .reading,html.celular .quiz,html.celular .room-head,html.celular .traits,html.celular footer .wrap{grid-template-columns:minmax(0,1fr)}
+html.celular .card .frame{--maxh:190px} html.celular .card .cap b{font-size:18px} html.celular .card .cap small{font-size:13px}
+html.celular .sheet{align-items:flex-end} html.celular .sheet-card{border-radius:20px 20px 0 0}
+html.celular .cv-list,html.celular .cv-form{padding-inline:14px}
+/* …e os tamanhos que dependem da largura (vw) ficam no mínimo, como num celular. */
+html.celular{--gut:16px}
+html.celular .hero{padding-block:22px 30px}
+html.celular .hero-head{margin-bottom:18px}
+html.celular .hero-head .date{font:italic 500 22px/1.1 var(--f-disp)}
+html.celular .stage{gap:28px}
+html.celular .frame.f-black .mat{padding:12px}
+html.celular .frame .mat{padding:8px}
+html.celular .placard{padding:20px}
+html.celular .p-title{font:italic 500 34px/1.02 var(--f-disp)}
+html.celular .reading{gap:28px;padding-block:36px}
+html.celular .reading h2{font-size:26px}
+html.celular .lead{font-size:19px}
+html.celular section.block{padding-block:44px}
+html.celular .sec-head{margin-bottom:22px}
+html.celular .sec-head h2{font-size:34px}
+html.celular .room-card{flex:0 0 190px}
+html.celular .room .wall{padding:24px 18px}
+html.celular .room-head h3{font:italic 500 42px/1 var(--f-disp)}
+html.celular .room-body{padding:20px}
+html.celular .grid{gap:22px 16px}
+html.celular .artist-hero{padding-block:26px}
+html.celular .artist-hero h2{font:italic 500 44px/1 var(--f-disp)}
+html.celular .tbox-v{margin:22px 0 0}
