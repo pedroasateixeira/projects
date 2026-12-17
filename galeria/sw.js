@@ -1,10 +1,10 @@
 /* Service worker da Galeria de Bolso: modo offline e aviso diário. */
 importScripts("js/data.js","js/daily.js","js/avisos.js");
 
-const V="galeria-v31", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
+const V="galeria-v32", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
 const SHELL=["./","index.html","manifest.webmanifest","privacidade.html","termos.html","excluir-conta.html",
   "css/style.css","css/fonts.css","css/doc.css","fonts/manrope.woff2","fonts/cormorant-garamond.woff2","fonts/cormorant-garamond-italic.woff2",
-  "js/boot.js","js/erros.js","js/data.js","js/imagens.js","js/avatares.js","js/daily.js","js/storage.js","js/share.js","js/story.js","js/firebase-config.js","js/pwa.js","js/nav.js","js/notify.js",
+  "js/celular.js","js/boot.js","js/erros.js","js/data.js","js/imagens.js","js/avatares.js","js/daily.js","js/storage.js","js/share.js","js/story.js","js/firebase-config.js","js/pwa.js","js/nav.js","js/notify.js",
   "js/cloud.js","js/avatar.js","js/turmas.js","js/app.js","js/settings.js","js/views.js","js/auth.js","js/profile.js","js/conversa.js","js/marcos.js","js/avisos.js",
   "img/logo.png","img/logo-verde.png","icon-192.png","icon-512.png"];
 

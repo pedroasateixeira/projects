@@ -24,3 +24,9 @@ body.doc{padding-bottom:48px}
   .doc-table td:first-child{font-weight:600}
 }
 .doc-back{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+
+/* Celular com "Site para computador" ligado (js/celular.js): mesma tabela empilhada da tela estreita. */
+html.celular .doc-table thead{display:none}
+html.celular .doc-table tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+html.celular .doc-table td{display:block;border:0;padding:4px 12px}
+html.celular .doc-table td:first-child{font-weight:600}

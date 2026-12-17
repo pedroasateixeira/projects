@@ -186,3 +186,37 @@ test.describe("cabeçalhos de segurança do Firebase Hosting", () => {
     await expect.poll(() => page.evaluate(() => window.__csp.join())).toContain("connect-src");
   });
 });
+
+/* Celular com "Site para computador" ligado no Chrome: a página vem com ~980px, mas a tela tem ~412px.
+   O app nunca pode aparecer com o layout de computador num celular (js/celular.js). */
+test.describe("celular com 'Site para computador' ligado", () => {
+  test.use({ viewport: { width: 980, height: 2122 }, hasTouch: true, isMobile: false });
+
+  test("volta ao layout de celular", async ({ page }) => {
+    // a opção "screen" do Playwright não chega à página aqui: a tela física do celular é simulada à mão
+    await page.addInitScript(() => {
+      Object.defineProperty(screen, "width", { get: () => 412 });
+      Object.defineProperty(screen, "height", { get: () => 892 });
+    });
+    await visitante(page);
+    await page.goto("./");
+    const html = page.locator("html");
+    await expect(html).toHaveClass(/\bcelular\b/);
+    const z = await page.evaluate(() => parseFloat(document.documentElement.style.zoom));
+    expect(z).toBeCloseTo(980 / 412, 2);
+    // obra e plaqueta empilhadas (uma coluna), como no celular
+    const cols = await page.locator(".stage").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+    expect(cols).toBe(1);
+    // nada passa da largura da tela
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+});
+
+test.describe("computador de verdade", () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  test("não aplica o modo celular", async ({ page }) => {
+    await visitante(page);
+    await page.goto("./");
+    await expect(page.locator("html")).not.toHaveClass(/\bcelular\b/);
+  });
+});
