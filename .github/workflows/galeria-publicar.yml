@@ -131,7 +131,9 @@ jobs:
             sed -i 's/^  ativo:false,/  ativo:true,/' galeria/js/firebase-config.js
             grep -q "^  ativo:true," galeria/js/firebase-config.js
           else
-            jq 'del(.hosting.rewrites)' firebase.json > firebase.tmp && mv firebase.tmp firebase.json
+            # tira só as rotas das funções; a do assetlinks.json (app Android) continua
+            jq 'del(.hosting.rewrites[] | select(has("function")))' firebase.json > firebase.tmp && mv firebase.tmp firebase.json
+            jq -e '.hosting.rewrites[] | select(.source=="/.well-known/assetlinks.json")' firebase.json > /dev/null
           fi
           echo "Site publicado $([ "$COM" = "true" ] && echo "com" || echo "sem") o servidor."
 
