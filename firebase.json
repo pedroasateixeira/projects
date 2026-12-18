@@ -2,11 +2,10 @@
   "firestore": { "rules": "galeria/firebase/firestore.rules" },
   "hosting": {
     "public": "galeria",
-    "ignore": ["firebase/**", "README.md", "**/.*", "**/node_modules/**"],
+    "ignore": ["firebase/**", "README.md", "**/.DS_Store", "**/.git/**", "**/.gitignore", "**/.env*", "**/node_modules/**"],
     "cleanUrls": false,
     "trailingSlash": false,
     "rewrites": [
-      { "source": "/.well-known/assetlinks.json", "destination": "/assetlinks.json" },
       { "source": "/api/registrarAviso", "function": { "functionId": "registrarAviso", "region": "southamerica-east1" } },
       { "source": "/api/registrarErro", "function": { "functionId": "registrarErro", "region": "southamerica-east1" } }
     ],
