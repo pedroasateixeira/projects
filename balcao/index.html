@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balcão · Marca, site e atendimento com IA</title>
+<meta name="claude:search" content="Site da Balcão, empresa que cuida da marca, do perfil no Google, do site e de um atendente com IA no WhatsApp para pequenos negócios de bairro. Tem uma conversa de demonstração num celular para cinco tipos de negócio, planos com preços e um diagnóstico grátis de presença digital. Parecido com a página de uma agência de marketing para pequenas empresas.">
+<meta name="description" content="Marca, Google, site e um atendente com IA no WhatsApp que responde na hora, oferece horários livres e agenda sozinho. Para oficinas, salões, pizzarias, padarias e prestadores de serviço.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Balcão · Seu negócio respondendo na hora">
+<meta property="og:description" content="Marca, Google, site e um atendente com IA no WhatsApp para pequenos negócios de bairro.">
+<meta property="og:image" content="https://pedroasateixeira.github.io/projects/balcao/og.png">
+<meta name="theme-color" content="#2342e5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#0e1433;--soft:#4b5480;--azul:#2342e5;--azt:#2342e5;--tom:#ff5a36;--ceu:#eef1ff;--linha:#d8def6;--card:#fff;--chat:#f3f5fc;--eu:#dfe5ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1030;--ink:#eef1ff;--soft:#aab3dd;--azt:#8a9dff;--ceu:#121a46;--linha:#2a347a;--card:#151d4d;--chat:#0d1338;--eu:#2a3690}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1030;--ink:#eef1ff;--soft:#aab3dd;--azt:#8a9dff;--ceu:#121a46;--linha:#2a347a;--card:#151d4d;--chat:#0d1338;--eu:#2a3690}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(30px,4.2vw,46px)}
+h3{font-size:21px;line-height:1.15}
+p{margin:0}
+a{color:var(--azt)}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:62ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font:700 16px/1.2 Archivo,system-ui,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;text-align:center}
+.btn.tom{background:var(--tom);color:#0e1433}
+.btn.tom:hover{background:#ff7656}
+.btn.claro{background:#fff;color:#2342e5}
+.btn.linha{border-color:currentColor;color:inherit;background:transparent}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.mini{font-size:14px;opacity:.85}
+
+/* topo e herói */
+.hero{background:#2342e5;color:#fff;padding-top:18px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,5vw,64px)}
+.marca{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 27px/1 Archivo,sans-serif;font-stretch:118%;letter-spacing:-.02em}
+.marca svg{width:40px;height:40px}
+.marca b{color:#ffb4a2}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;opacity:.92}
+.links a:hover{text-decoration:underline}
+@media (max-width:760px){.links{display:none}.top .btn{margin-left:auto;min-height:44px;padding:10px 16px;font-size:15px}}
+.heroin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media (max-width:860px){.heroin{grid-template-columns:minmax(0,1fr)}}
+.hero p.sub{font-size:clamp(17px,1.7vw,20px);margin-top:18px;max-width:56ch;color:#e4e9ff}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+.hero .btn.linha{color:#fff}
+.palco{position:relative}
+.aviso{position:absolute;left:50%;bottom:-18px;transform:translate(-50%,12px);width:min(300px,92%);background:#fff;color:#0e1433;border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px -14px rgba(5,10,45,.6);opacity:0;transition:opacity .4s,transform .4s;font-size:14.5px;line-height:1.35;pointer-events:none}
+.aviso.on{opacity:1;transform:translate(-50%,0)}
+.aviso b{display:block;color:#2342e5;font-size:13px;margin-bottom:2px}
+
+/* celular */
+.fone{width:min(340px,100%);margin-inline:auto;background:#0e1433;border-radius:40px;padding:10px;box-shadow:0 30px 60px -22px rgba(4,8,40,.7)}
+.tela{background:var(--chat);border-radius:31px;overflow:hidden;display:flex;flex-direction:column;height:520px;color:var(--ink)}
+.cab{display:flex;gap:10px;align-items:center;padding:16px 16px 12px;background:#18278f;color:#fff}
+.av{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;color:#2342e5;font-weight:800;font-size:17px}
+.cab b{display:block;font-size:15.5px;line-height:1.2}
+.cab small{font-size:13px;opacity:.85}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.b{max-width:84%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.4;background:var(--card);color:var(--ink);box-shadow:0 1px 1px rgba(10,20,70,.08);animation:entra .25s ease-out;overflow-wrap:anywhere}
+.b.ela{align-self:flex-start;border-top-left-radius:5px}
+.b.eu{align-self:flex-end;background:var(--eu);border-top-right-radius:5px}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}}
+.dig{display:flex;gap:4px;padding:12px 14px}
+.dig i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:pula 1s infinite}
+.dig i:nth-child(2){animation-delay:.15s}.dig i:nth-child(3){animation-delay:.3s}
+@keyframes pula{50%{transform:translateY(-4px);opacity:.5}}
+.ops{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 14px;min-height:68px;border-top:1px solid var(--linha);align-content:flex-start}
+.ops button{font:700 14.5px/1.1 Archivo,sans-serif;padding:10px 14px;min-height:44px;border-radius:999px;border:1.5px solid var(--azt);background:transparent;color:var(--azt);cursor:pointer}
+.ops button:hover{background:var(--azt);color:var(--bg)}
+.ops .fim{border-color:var(--tom);color:var(--ink);background:var(--tom)}
+
+/* faixa de números */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
+@media (max-width:700px){.nums{grid-template-columns:minmax(0,1fr)}}
+.num strong{display:block;font-size:clamp(54px,7vw,84px);font-weight:800;font-stretch:118%;line-height:1;color:var(--azt)}
+.num p{margin-top:8px;font-size:17px}
+.num small{display:block;margin-top:6px;color:var(--soft);font-size:13.5px}
+.frase{margin-top:44px;font-size:clamp(20px,2.4vw,28px);font-weight:700;font-stretch:108%;line-height:1.25;max-width:34ch}
+.frase em{font-style:normal;color:var(--tom)}
+
+/* pilares */
+.ceu{background:var(--ceu)}
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+@media (max-width:980px){.pil{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pil{grid-template-columns:minmax(0,1fr)}}
+.pil article{background:var(--card);border-radius:22px;padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px}
+.pil svg{width:84px;height:68px;margin-bottom:6px}
+.pil p{color:var(--soft);font-size:16px}
+
+/* demonstração */
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:36px}
+@media (max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chips button{font:700 15px Archivo,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--linha);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lado h3{margin-bottom:14px}
+.notas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.notas li{background:var(--card);border-radius:16px;padding:12px 16px 12px 44px;position:relative;font-size:16px;animation:entra .3s ease-out}
+.notas li::before{content:"";position:absolute;left:16px;top:17px;width:14px;height:14px;border-radius:50%;background:var(--tom)}
+.dono{margin-top:22px;background:#0e1433;color:#fff;border-radius:22px;padding:20px 22px;display:none}
+.dono.on{display:block;animation:entra .35s ease-out}
+.dono small{color:#ffb4a2;font-weight:700;font-size:14px}
+.dono b{display:block;font-size:22px;font-stretch:110%;margin:4px 0 8px}
+.dono p{color:#d5dcff;font-size:16px}
+.dica{color:var(--soft);font-size:15px;margin-top:14px}
+
+/* planos */
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;align-items:stretch}
+@media (max-width:980px){.planos{grid-template-columns:minmax(0,1fr)}}
+.plano{border:1.5px solid var(--linha);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.plano.dest{background:#2342e5;color:#fff;border-color:#2342e5}
+.plano.dest .para,.plano.dest .imp{color:#d9e0ff}
+.plano .tag{align-self:flex-start;background:var(--tom);color:#0e1433;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
+.para{color:var(--soft);font-size:16px}
+.preco{font-size:44px;font-weight:800;font-stretch:115%;line-height:1}
+.preco small{font-size:17px;font-weight:600}
+.imp{font-size:15px;color:var(--soft)}
+.plano ul{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:16px}
+.plano .btn{margin-top:auto}
+.plano.dest .btn.tom{align-self:stretch}
+.plano:not(.dest) .btn{border-color:var(--ink);color:var(--ink);background:transparent}
+.extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+@media (max-width:900px){.extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.extras div{background:var(--card);border-radius:16px;padding:14px 16px;font-size:15.5px}
+.extras b{display:block;font-size:18px}
+.fund{margin-top:22px;background:var(--tom);color:#0e1433;border-radius:22px;padding:20px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.fund p{flex:1 1 320px;font-size:17px}
+.fund .btn{background:#0e1433;color:#fff}
+.regras{margin-top:14px;color:var(--soft);font-size:14.5px}
+
+/* diagnóstico */
+.azul{background:#2342e5;color:#fff}
+.azul .lead{color:#dfe5ff}
+.diag{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);margin-top:36px;align-items:start}
+@media (max-width:900px){.diag{grid-template-columns:minmax(0,1fr)}}
+.perg{display:flex;flex-direction:column;gap:10px}
+fieldset{border:0;margin:0;padding:14px 16px;background:rgba(255,255,255,.1);border-radius:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+legend{float:left;width:100%;font-size:16.5px;line-height:1.35;margin-bottom:8px;padding:0}
+.sn{display:flex;gap:8px}
+.sn input{position:absolute;opacity:0;width:1px;height:1px}
+.sn label{min-height:44px;min-width:72px;display:grid;place-items:center;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);cursor:pointer;font-weight:700}
+.sn input:checked+label{background:#fff;color:#2342e5;border-color:#fff}
+.sn input:focus-visible+label{outline:3px solid var(--tom);outline-offset:2px}
+.res{background:#fff;color:#0e1433;border-radius:24px;padding:24px;position:sticky;top:16px}
+@media (max-width:900px){.res{position:static}}
+.res .pts{font-size:64px;font-weight:800;font-stretch:118%;line-height:1;color:#2342e5}
+.res .pts small{font-size:22px;color:#4b5480}
+.barra{height:12px;border-radius:999px;background:#e4e8fb;margin:12px 0 14px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--tom);border-radius:999px;transition:width .5s}
+.res h3{margin-bottom:6px}
+.res p{color:#4b5480;font-size:16px}
+.res ul{margin:10px 0 0;padding-left:20px;font-size:15.5px;color:#0e1433}
+.res .btn{margin-top:18px;width:100%}
+
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px;counter-reset:p}
+@media (max-width:900px){.passos{grid-template-columns:minmax(0,1fr)}}
+.passos div{border-top:4px solid var(--azul);padding-top:16px}
+.passos b{display:block;font-size:20px;font-stretch:108%;margin-bottom:6px}
+.passos span{display:block;color:var(--tom);font-weight:800;font-size:14px;margin-bottom:4px}
+.passos p{color:var(--soft);font-size:16px}
+
+/* perguntas */
+.faq{margin-top:28px;display:flex;flex-direction:column;gap:10px;max-width:900px}
+details{background:var(--card);border-radius:16px;padding:4px 20px;border:1.5px solid var(--linha)}
+summary{cursor:pointer;font-weight:700;font-size:17.5px;padding:14px 0;list-style-position:outside}
+details p{padding:0 0 16px;color:var(--soft)}
+
+.final{background:var(--tom);color:#0e1433;text-align:left}
+.final .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.final h2{max-width:22ch}
+.final .btn{background:#0e1433;color:#fff}
+footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14.5px}
+footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <nav class="wrap top" aria-label="Principal">
+    <a class="marca" href="#" aria-label="Balcão, início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="5" width="56" height="47" rx="13" fill="#fff"/><path d="M13 49 9 61 26 51z" fill="#fff"/><path d="M10 12h11v13a5.5 5.5 0 0 1-11 0z" fill="#ff5a36"/><path d="M21 12h11v13a5.5 5.5 0 0 1-11 0z" fill="#2342e5"/><path d="M32 12h11v13a5.5 5.5 0 0 1-11 0z" fill="#ff5a36"/><path d="M43 12h11v13a5.5 5.5 0 0 1-11 0z" fill="#2342e5"/><circle cx="22" cy="40" r="3.4" fill="#2342e5"/><circle cx="32" cy="40" r="3.4" fill="#2342e5"/><circle cx="42" cy="40" r="3.4" fill="#2342e5"/></svg>
+      <span>balc<b>ã</b>o</span>
+    </a>
+    <div class="links"><a href="#demo">Demonstração</a><a href="#planos">Planos</a><a href="#diagnostico">Diagnóstico grátis</a><a href="#perguntas">Dúvidas</a></div>
+    <a class="btn tom js-zap" data-msg="Oi! Vim pelo site da Balcão e quero saber mais." href="#">Falar no WhatsApp</a>
+  </nav>
+  <div class="wrap heroin">
+    <div>
+      <h1>Seu cliente chamou no WhatsApp. Seu negócio responde na hora e já marca o horário.</h1>
+      <p class="sub">A Balcão cuida da sua marca, do seu perfil no Google, do seu site e coloca no seu WhatsApp um atendente com IA que fala do jeito da sua loja. Você cuida do que faz de melhor.</p>
+      <div class="ctas">
+        <a class="btn tom" href="#diagnostico">Fazer o diagnóstico grátis</a>
+        <a class="btn linha" href="#demo">Ver o atendente funcionando</a>
+      </div>
+      <p class="mini">Para oficinas, salões, pizzarias, padarias, clínicas e prestadores de serviço.</p>
+    </div>
+    <div class="palco">
+      <div class="fone" id="foneHero"></div>
+      <div class="aviso" id="avisoHero" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="t-num">
+  <div class="wrap">
+    <h2 id="t-num">O cliente já está no WhatsApp. A questão é quem responde primeiro.</h2>
+    <div class="nums">
+      <div class="num"><strong>82%</strong><p>dos pequenos negócios usam o WhatsApp para vender.</p><small>Sebrae, Pulso dos Pequenos Negócios, 2026</small></div>
+      <div class="num"><strong>73%</strong><p>vendem usando alguma ferramenta on-line.</p><small>Sebrae, Pulso dos Pequenos Negócios, 2026</small></div>
+      <div class="num"><strong>10%</strong><p>têm uma loja virtual própria.</p><small>Sebrae, Pulso dos Pequenos Negócios, 2026</small></div>
+    </div>
+    <p class="frase">Quando ninguém responde, ou responde “qual horário você quer?”, o cliente chama o concorrente. <em>A Balcão responde em segundos, com horários livres na mão.</em></p>
+  </div>
+</section>
+
+<section class="band ceu" aria-labelledby="t-pil">
+  <div class="wrap">
+    <h2 id="t-pil">Tudo o que o seu negócio precisa no digital, num lugar só</h2>
+    <p class="lead">Você não precisa contratar quatro pessoas nem aprender quatro ferramentas. A gente faz, cuida e ajusta todo mês.</p>
+    <div class="pil">
+      <article>
+        <svg viewBox="0 0 84 68" aria-hidden="true"><rect x="4" y="18" width="76" height="44" rx="6" fill="var(--azul)"/><path d="M4 6h19v12a9.5 9.5 0 0 1-19 0z" fill="var(--tom)"/><path d="M23 6h19v12a9.5 9.5 0 0 1-19 0z" fill="#fff" stroke="var(--linha)"/><path d="M42 6h19v12a9.5 9.5 0 0 1-19 0z" fill="var(--tom)"/><path d="M61 6h19v12a9.5 9.5 0 0 1-19 0z" fill="#fff" stroke="var(--linha)"/><rect x="18" y="38" width="48" height="10" rx="5" fill="#fff"/></svg>
+        <h3>Marca que se lê de longe</h3>
+        <p>Logo, cores e letreiro pensados para a fachada, o avatar do WhatsApp e o Instagram. Criados por designers, com a sua história.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 84 68" aria-hidden="true"><ellipse cx="42" cy="62" rx="22" ry="4" fill="var(--linha)"/><path d="M42 4c-13 0-23 10-23 22 0 16 23 36 23 36s23-20 23-36C65 14 55 4 42 4z" fill="var(--azul)"/><path d="m42 14 3.5 7.4 8 1-5.9 5.5 1.5 8L42 32l-7.1 3.9 1.5-8-5.9-5.5 8-1z" fill="var(--tom)"/></svg>
+        <h3>Achado por quem está perto</h3>
+        <p>Perfil da Empresa no Google completo: fotos, horários, serviços, botão de agendar e resposta a cada avaliação.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 84 68" aria-hidden="true"><rect x="4" y="6" width="76" height="56" rx="8" fill="var(--card)" stroke="var(--azul)" stroke-width="3"/><path d="M4 14a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v4H4z" fill="var(--azul)"/><rect x="14" y="27" width="34" height="7" rx="3.5" fill="var(--ink)"/><rect x="14" y="39" width="26" height="5" rx="2.5" fill="var(--linha)"/><rect x="14" y="48" width="20" height="7" rx="3.5" fill="var(--tom)"/><rect x="54" y="27" width="16" height="28" rx="4" fill="var(--ceu)"/></svg>
+        <h3>Um endereço que é seu</h3>
+        <p>Site rápido com seus serviços, preços de referência, mapa e botão para chamar no WhatsApp. Com o seu .com.br.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 84 68" aria-hidden="true"><path d="M8 6h68a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H30L14 64l3-12H8a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="var(--azul)"/><rect x="11" y="17" width="18" height="11" rx="5.5" fill="#fff"/><rect x="33" y="17" width="18" height="11" rx="5.5" fill="var(--tom)"/><rect x="55" y="17" width="18" height="11" rx="5.5" fill="#fff"/><rect x="11" y="33" width="44" height="6" rx="3" fill="#fff" opacity=".6"/></svg>
+        <h3>Atendente que responde em segundos</h3>
+        <p>Conhece seus serviços e preços, oferece horários livres, agenda, lembra o cliente e chama você quando precisa. Dia e noite.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demo" aria-labelledby="t-demo">
+  <div class="wrap">
+    <h2 id="t-demo">Converse com o atendente</h2>
+    <p class="lead">Escolha um tipo de negócio e toque nas respostas, como se você fosse o cliente. Ao lado, veja o que está acontecendo e o que chega para o dono.</p>
+    <div class="chips" role="group" aria-label="Tipo de negócio" id="chips"></div>
+    <div class="demo">
+      <div class="fone" id="foneDemo"></div>
+      <div class="lado">
+        <h3>O que o atendente está fazendo</h3>
+        <ul class="notas" id="notas"></ul>
+        <div class="dono" id="dono" aria-live="polite"></div>
+        <p class="dica">Negócios, endereços e preços desta demonstração são exemplos. No seu atendente, entram os seus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ceu" id="planos" aria-labelledby="t-planos">
+  <div class="wrap">
+    <h2 id="t-planos">Planos com preço claro</h2>
+    <p class="lead">Uma implantação para deixar tudo pronto e uma mensalidade fixa para cuidar de tudo. Sem surpresas na fatura.</p>
+    <div class="planos">
+      <article class="plano">
+        <h3>Vitrine</h3>
+        <p class="para">Para ser encontrado e passar confiança.</p>
+        <p class="preco">R$ 149<small>/mês</small></p>
+        <p class="imp">+ R$ 490 de implantação</p>
+        <ul>
+          <li>Perfil no Google revisado e cuidado todo mês</li>
+          <li>Página do seu negócio com endereço próprio</li>
+          <li>WhatsApp Business organizado: catálogo, saudação e mensagens rápidas</li>
+          <li>Botão de agendar ou pedir no Google e no Instagram</li>
+          <li>Placa com QR code para avaliações no balcão</li>
+        </ul>
+        <a class="btn js-zap" data-msg="Oi! Quero saber mais sobre o plano Vitrine." href="#">Quero o Vitrine</a>
+      </article>
+      <article class="plano dest">
+        <span class="tag">Recomendado</span>
+        <h3>Atendente</h3>
+        <p class="para">Para não perder mais nenhum cliente.</p>
+        <p class="preco">R$ 349<small>/mês</small></p>
+        <p class="imp">+ R$ 990 de implantação</p>
+        <ul>
+          <li>Tudo do Vitrine</li>
+          <li>Atendente com IA no seu WhatsApp, 24 horas, com o jeito do seu negócio</li>
+          <li>Oferece horários livres e agenda sozinho</li>
+          <li>Lembrete automático antes do horário</li>
+          <li>Chama você quando o assunto pede</li>
+          <li>Relatório mensal de conversas e agendamentos</li>
+        </ul>
+        <a class="btn tom js-zap" data-msg="Oi! Quero colocar o Atendente da Balcão no meu WhatsApp." href="#">Quero o Atendente</a>
+      </article>
+      <article class="plano">
+        <h3>Completo</h3>
+        <p class="para">Para crescer com marca forte.</p>
+        <p class="preco">R$ 690<small>/mês</small></p>
+        <p class="imp">+ R$ 1.990 de implantação</p>
+        <ul>
+          <li>Tudo do Atendente</li>
+          <li>Identidade visual completa: logo, cores, fachada, cardápio ou tabela</li>
+          <li>8 posts por mês para Instagram e Google</li>
+          <li>Campanha para conseguir mais avaliações</li>
+          <li>Mensagens para trazer de volta clientes que sumiram</li>
+          <li>Conversa mensal de resultados</li>
+        </ul>
+        <a class="btn js-zap" data-msg="Oi! Quero saber mais sobre o plano Completo." href="#">Quero o Completo</a>
+      </article>
+    </div>
+    <div class="extras">
+      <div><b>R$ 1.490</b>Identidade visual avulsa</div>
+      <div><b>R$ 1.290</b>Site de até 5 páginas</div>
+      <div><b>R$ 290</b>Cardápio ou tabela de serviços digital</div>
+      <div><b>R$ 400/mês</b>Gestão de anúncios, mais a verba</div>
+    </div>
+    <div class="fund">
+      <p><b>10 vagas de cliente fundador.</b> Implantação pela metade e mensalidade congelada por 12 meses, em troca de um depoimento sincero sobre o resultado.</p>
+      <a class="btn js-zap" data-msg="Oi! Quero uma vaga de cliente fundador da Balcão." href="#">Quero uma vaga</a>
+    </div>
+    <p class="regras">Vitrine sem fidelidade. Atendente e Completo com 3 meses mínimos. As mensagens do WhatsApp já estão incluídas até 3.000 respostas do atendente por mês. Implantação em até 3 vezes.</p>
+  </div>
+</section>
+
+<section class="band azul" id="diagnostico" aria-labelledby="t-diag">
+  <div class="wrap">
+    <h2 id="t-diag">Diagnóstico grátis em 1 minuto</h2>
+    <p class="lead">Responda com sinceridade. A nota aparece na hora e diz por onde começar.</p>
+    <div class="diag">
+      <form class="perg" id="perg"></form>
+      <aside class="res" aria-live="polite">
+        <p class="pts" id="pts">0<small>/100</small></p>
+        <div class="barra"><i id="barra"></i></div>
+        <h3 id="nivel">Responda as perguntas</h3>
+        <p id="texto">Cada resposta “sim” soma pontos. O resultado mostra o que mais faz você perder clientes hoje.</p>
+        <ul id="faltas"></ul>
+        <a class="btn tom" id="enviar" href="#" hidden>Receber meu plano no WhatsApp</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-passos">
+  <div class="wrap">
+    <h2 id="t-passos">Como funciona</h2>
+    <div class="passos">
+      <div><span>Dia 1</span><b>Diagnóstico</b><p>Uma conversa de 30 minutos no seu negócio ou por vídeo. Medimos como você aparece e quanto demora para responder.</p></div>
+      <div><span>Dia 2</span><b>Ficha do negócio</b><p>Anotamos serviços, preços, horários, regras e o seu jeito de falar. É disso que o atendente aprende.</p></div>
+      <div><span>Até o dia 10</span><b>Montagem e testes</b><p>Fazemos tudo e testamos o atendente com dezenas de perguntas antes de ligar. Você aprova.</p></div>
+      <div><span>Todo mês</span><b>Cuidado contínuo</b><p>Você acompanha pelo celular, pede ajustes pelo WhatsApp e recebe o relatório do mês.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ceu" id="perguntas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <h2 id="t-faq">Dúvidas comuns</h2>
+    <div class="faq">
+      <details><summary>Vou ter que trocar de número?</summary><p>Não. O atendente funciona no número que seus clientes já conhecem. Na maioria dos casos, você continua usando o WhatsApp Business no seu celular ao mesmo tempo.</p></details>
+      <details><summary>O cliente vai saber que é uma inteligência artificial?</summary><p>Sim. Na primeira mensagem, o atendente avisa que é o atendimento automático da loja, e sempre fala a verdade se perguntarem. Humanizado é falar do seu jeito, não fingir ser gente. Quando o assunto pede, ele chama você.</p></details>
+      <details><summary>E se a IA inventar preço ou falar besteira?</summary><p>Ela só usa as informações que você aprovou: serviços, preços, horários e regras. Quando não sabe, diz que vai confirmar com você. Antes de ligar, testamos com dezenas de perguntas reais do seu ramo.</p></details>
+      <details><summary>Preciso entender de tecnologia?</summary><p>Não. A gente monta e cuida de tudo. Você aprova pelo WhatsApp e continua usando o celular como já usa.</p></details>
+      <details><summary>Tem fidelidade?</summary><p>O plano Vitrine não tem. Atendente e Completo pedem 3 meses mínimos, o tempo de ajustar o atendente e medir o resultado. Depois, você cancela quando quiser, com 30 dias de aviso.</p></details>
+      <details><summary>E os dados dos meus clientes?</summary><p>São usados só para atender, agendar e lembrar, conforme a LGPD. Os dados são seus, e o contrato tem cláusula de proteção de dados.</p></details>
+      <details><summary>Em quanto tempo fica pronto?</summary><p>Vitrine em até 7 dias. Atendente em até 10 dias depois da conversa inicial. Completo em até 21 dias, por causa da criação da marca.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band final" aria-labelledby="t-final">
+  <div class="wrap">
+    <h2 id="t-final">Vamos ver como o seu negócio aparece hoje?</h2>
+    <a class="btn js-zap" data-msg="Oi! Quero um diagnóstico grátis do meu negócio." href="#">Pedir diagnóstico no WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Balcão</b> · Marca, site e atendimento com IA para negócios de bairro</span>
+    <span>Os negócios das demonstrações são exemplos.</span>
+  </div>
+</footer>
+
+<script>
+{
+/* Número de WhatsApp da Balcão: só dígitos, com 55 e DDD. Ex.: 5511912345678 */
+const WHATS = "";
+const zap = t => (WHATS ? "https://wa.me/" + WHATS : "https://wa.me/") + "?text=" + encodeURIComponent(t);
+for (const a of document.querySelectorAll(".js-zap")) { a.href = zap(a.dataset.msg); a.target = "_blank"; a.rel = "noopener"; }
+
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const espera = ms => new Promise(r => setTimeout(r, reduz ? Math.min(ms, 120) : ms));
+
+/* Conversas de demonstração. Cada passo: c = cliente escreve; b = atendente; op = respostas; k = onde guardar; nota = explicação; fim = cartão do dono */
+const FLUXOS = {
+  oficina: { rotulo: "Oficina", nome: "Auto Center Bom Motor", ini: "B", passos: [
+    { c: "Boa noite! Meu carro tá fazendo barulho na roda quando eu freio" },
+    { b: ["Boa noite! Aqui é a Bia, assistente virtual da Bom Motor.", "Barulho ao frear costuma ser pastilha ou disco gasto. A avaliação aqui é grátis e leva uns 20 minutos. Qual é o carro?"], op: ["Onix 2019", "HB20 2021", "Outro modelo"], k: "carro", nota: "Respondeu às 22h, em segundos, com o nome e o jeito da oficina." },
+    { b: ["Anotado! O Zé tem estes horários livres para avaliar:"], op: ["Amanhã 08:30", "Amanhã 14:00", "Sábado 09:00"], k: "slot", nota: "Ofereceu horários livres da agenda. Nada de “qual horário você quer?”." },
+    { b: ["Perfeito. Me diz seu nome para eu reservar?"], op: ["Carlos"], k: "nome", nota: "Não inventou preço: o valor sai na avaliação, como o dono definiu." },
+    { b: ["Prontinho, {nome}! Avaliação de freios marcada: {slot}.", "Endereço: Rua das Oficinas, 120. Te mando um lembrete antes. Se precisar remarcar, é só me chamar aqui."], nota: "Marcou na agenda e vai lembrar o cliente na véspera.",
+      fim: { t: "Novo agendamento", l: ["Avaliação de freios", "{slot}", "{nome} · {carro}"] } }
+  ]},
+  pizzaria: { rotulo: "Pizzaria", nome: "Pizzaria Forno da Vila", ini: "F", passos: [
+    { c: "Boa noite, tá aberto? Queria uma pizza grande" },
+    { b: ["Boa noite! Aberto sim, até 23h30. Aqui é a Lia, assistente virtual do Forno da Vila.", "Qual sabor vai ser?"], op: [{ t: "Calabresa", n: 54 }, { t: "Frango com catupiry", n: 58 }, { t: "Margherita", n: 52 }], k: "sabor", nota: "Atendeu no pico da noite sem deixar ninguém esperando." },
+    { b: ["Ótima escolha! A grande de {sabor} sai R$ {total}. Quer borda recheada por mais R$ 8?"], op: [{ t: "Quero a borda", v: "com borda recheada", n: 8 }, { t: "Sem borda", v: "sem borda" }], k: "borda", nota: "Usou o cardápio e os preços aprovados e ofereceu um adicional." },
+    { b: ["É para entrega ou retirada?"], op: [{ t: "Entrega", v: "entrega", n: 6 }, { t: "Vou retirar", v: "retirada" }], k: "modo" },
+    { b: ["Fechou: 1 grande de {sabor}, {borda}, para {modo}. Total: R$ {total}.", "Pix ou cartão na entrega?"], op: ["Pix", "Cartão na entrega"], k: "pag", nota: "Somou o pedido sozinho e confirmou tudo antes de fechar." },
+    { b: ["Pedido confirmado! Fica pronto em 40 a 50 minutos. Bom apetite!"], nota: "O pedido chegou pronto para a cozinha, sem comissão de aplicativo.",
+      fim: { t: "Novo pedido", l: ["1 pizza grande de {sabor}, {borda}", "{modo} · {pag}", "Total R$ {total}"] } }
+  ]},
+  salao: { rotulo: "Salão", nome: "Studio Bela", ini: "S", passos: [
+    { c: "Oi! Tem horário pra escova no sábado?" },
+    { b: ["Oi! Aqui é a Nina, assistente virtual do Studio Bela.", "A escova é R$ 60 e leva uns 45 minutos. No sábado, a Paula tem estes horários:"], op: [{ t: "Sáb 10:00", v: "10:00" }, { t: "Sáb 13:00", v: "13:00" }, { t: "Sáb 16:30", v: "16:30" }], k: "hora", nota: "Mostrou preço, duração e horários livres numa resposta só." },
+    { b: ["Quer aproveitar e fazer as unhas com a Carol no mesmo dia? A manicure é R$ 35."], op: [{ t: "Quero, sim", v: "Escova e manicure" }, { t: "Só a escova", v: "Escova" }], k: "serv", nota: "Ofereceu um serviço a mais na hora certa." },
+    { b: ["Combinado! Qual é o seu nome?"], op: ["Renata"], k: "nome" },
+    { b: ["Prontinho, {nome}! {serv} no sábado às {hora}.", "Te lembro na sexta. Se precisar cancelar, avisa com 24 horas de antecedência, tá?"], nota: "Agendou, avisou a regra de cancelamento e vai lembrar a cliente.",
+      fim: { t: "Novo agendamento", l: ["{serv}", "Sábado, {hora}", "{nome}"] } }
+  ]},
+  padaria: { rotulo: "Padaria", nome: "Padaria Pão da Esquina", ini: "P", passos: [
+    { c: "Bom dia! Vocês fazem salgados pra festa?" },
+    { b: ["Bom dia! Fazemos sim. Aqui é a Tati, assistente virtual da Pão da Esquina.", "O cento de salgados sai R$ 95. Para quantas pessoas é a festa?"], op: [{ t: "Umas 30", v: "200 salgados", n: 190 }, { t: "Umas 50", v: "300 salgados", n: 285 }, { t: "Umas 80", v: "500 salgados", n: 475 }], k: "qtd", nota: "Calculou a quantidade pelo número de convidados." },
+    { b: ["Para a festa, {qtd} ficam R$ {total}. Quer incluir um bolo? O quilo sai R$ 75."], op: [{ t: "Bolo de 2 kg", v: " e bolo de 2 kg", n: 150 }, { t: "Só os salgados", v: "" }], k: "bolo", nota: "Ofereceu o bolo e somou o valor na hora." },
+    { b: ["Para quando? Encomendas são feitas com 48 horas de antecedência."], op: ["Sábado 10h", "Sábado 15h", "Domingo 9h"], k: "dia" },
+    { b: ["Fechado: {qtd}{bolo}, retirada {dia}. Total R$ {total}.", "Para confirmar, é só mandar 50% de sinal no Pix. Te envio a chave?"], op: ["Pode mandar"], k: "ok", nota: "Pediu o sinal antes de produzir, como manda a regra da casa." },
+    { b: ["A chave Pix é pao@exemplo.com. Assim que cair, confirmo aqui. Obrigada!"],
+      fim: { t: "Nova encomenda", l: ["{qtd}{bolo}", "Retirada {dia}", "Total R$ {total} · aguardando sinal"] } }
+  ]},
+  obras: { rotulo: "Obras e reparos", nome: "Reforma Fácil", ini: "R", passos: [
+    { c: "Boa tarde, quanto fica pra trocar o piso do banheiro?" },
+    { b: ["Boa tarde! Aqui é o Leo, assistente virtual da Reforma Fácil.", "A mão de obra de piso começa em R$ 55 o metro quadrado. Qual o tamanho do banheiro, mais ou menos?"], op: [{ t: "Uns 4 m²", v: "4 m²" }, { t: "Uns 6 m²", v: "6 m²" }, { t: "Não sei", v: "a medir" }], k: "m2", nota: "Deu um preço de referência aprovado, sem prometer valor fechado." },
+    { b: ["O valor certinho o Jorge passa na visita, que é grátis aqui na região. Tenho estes horários:"], op: ["Seg 08:00", "Ter 14:00", "Qua 16:00"], k: "slot", nota: "Marcou a visita técnica direto na agenda do dono." },
+    { b: ["Pode me mandar uma foto do banheiro? Ajuda a levar o material certo."], op: [{ t: "Enviar foto", v: "Foto do banheiro enviada" }], k: "foto" },
+    { b: ["Recebi, obrigado! Qual é o endereço?"], op: ["Rua das Flores, 45"], k: "end", nota: "Juntou foto, medida e endereço para o orçamento sair certo." },
+    { b: ["Anotado! O Jorge vai {slot} na {end}. Até lá!"],
+      fim: { t: "Nova visita técnica", l: ["Piso do banheiro ({m2})", "{slot}", "{end} · foto recebida"] } }
+  ]}
+};
+
+const preenche = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+
+function montaFone(el, f) {
+  el.innerHTML = '<div class="tela"><div class="cab"><span class="av"></span><div><b></b><small>online</small></div></div><div class="msgs" role="log" aria-live="polite"></div><div class="ops"></div></div>';
+  const t = { msgs: el.querySelector(".msgs"), ops: el.querySelector(".ops"), st: el.querySelector(".cab small") };
+  el.querySelector(".av").textContent = f.ini;
+  el.querySelector(".cab b").textContent = f.nome;
+  return t;
+}
+function bolha(t, txt, eu) {
+  const d = document.createElement("div");
+  d.className = "b " + (eu ? "eu" : "ela");
+  d.textContent = txt;
+  t.msgs.append(d);
+  t.msgs.scrollTop = t.msgs.scrollHeight;
+}
+async function digita(t, txt, run) {
+  t.st.textContent = "digitando…";
+  const d = document.createElement("div");
+  d.className = "b ela dig";
+  d.innerHTML = "<i></i><i></i><i></i>";
+  t.msgs.append(d);
+  t.msgs.scrollTop = t.msgs.scrollHeight;
+  await espera(550 + Math.min(1500, txt.length * 16));
+  d.remove();
+  t.st.textContent = "online";
+  if (!run.parado) bolha(t, txt, false);
+}
+function escolhe(t, ops, run) {
+  return new Promise(res => {
+    t.ops.innerHTML = "";
+    for (const o of ops) {
+      const op = typeof o === "string" ? { t: o } : o;
+      const bt = document.createElement("button");
+      bt.type = "button";
+      bt.textContent = op.t;
+      bt.onclick = () => { t.ops.innerHTML = ""; res(op); };
+      t.ops.append(bt);
+    }
+    run.cancela = () => res(null);
+  });
+}
+
+async function roda(el, chave, run, cfg) {
+  const f = FLUXOS[chave];
+  const t = montaFone(el, f);
+  const v = { total: 0 };
+  for (const p of f.passos) {
+    if (run.parado) return;
+    if (p.c) { await espera(500); if (run.parado) return; bolha(t, p.c, true); continue; }
+    for (const m of p.b) { await digita(t, preenche(m, v), run); if (run.parado) return; }
+    if (p.nota && cfg.nota) cfg.nota(p.nota);
+    if (p.fim && cfg.fim) cfg.fim({ t: p.fim.t, l: p.fim.l.map(x => preenche(x, v)) });
+    if (!p.op) continue;
+    let op;
+    if (cfg.auto) {
+      await espera(1300);
+      const o = p.op[0];
+      op = typeof o === "string" ? { t: o } : o;
+    } else {
+      op = await escolhe(t, p.op, run);
+    }
+    if (run.parado || !op) return;
+    v[p.k] = op.v !== undefined ? op.v : op.t;
+    v.total += op.n || 0;
+    bolha(t, op.t, true);
+  }
+  if (cfg.depois) cfg.depois(t);
+}
+
+/* Herói: conversa automática da oficina, em loop, só quando visível */
+const foneHero = document.getElementById("foneHero");
+const avisoHero = document.getElementById("avisoHero");
+let heroVisivel = true;
+const obsHero = new IntersectionObserver(es => { heroVisivel = es[0].isIntersecting; }, { threshold: 0.2 });
+obsHero.observe(foneHero);
+async function loopHero() {
+  for (;;) {
+    while (!heroVisivel) await espera(600);
+    avisoHero.classList.remove("on");
+    const run = { parado: false };
+    await roda(foneHero, "oficina", run, { auto: true, fim: c => {
+      avisoHero.innerHTML = "";
+      const b = document.createElement("b"); b.textContent = "Chegou para o dono · " + c.t;
+      avisoHero.append(b, document.createTextNode(c.l.join(" · ")));
+      avisoHero.classList.add("on");
+    }});
+    await espera(reduz ? 60000 : 6000);
+  }
+}
+loopHero();
+
+/* Demonstração interativa */
+const chips = document.getElementById("chips");
+const foneDemo = document.getElementById("foneDemo");
+const notas = document.getElementById("notas");
+const dono = document.getElementById("dono");
+let runAtual = null;
+function abre(chave) {
+  if (runAtual) { runAtual.parado = true; runAtual.cancela && runAtual.cancela(); }
+  const run = { parado: false };
+  runAtual = run;
+  for (const b of chips.children) b.setAttribute("aria-pressed", String(b.dataset.k === chave));
+  notas.innerHTML = "";
+  dono.className = "dono";
+  dono.innerHTML = "";
+  roda(foneDemo, chave, run, {
+    nota: n => { if (run.parado) return; const li = document.createElement("li"); li.textContent = n; notas.append(li); },
+    fim: c => {
+      if (run.parado) return;
+      dono.innerHTML = "";
+      const s = document.createElement("small"); s.textContent = "Chegou no WhatsApp do dono";
+      const b = document.createElement("b"); b.textContent = c.t;
+      const p = document.createElement("p"); p.textContent = c.l.join(" · ");
+      dono.append(s, b, p);
+      dono.className = "dono on";
+    },
+    depois: t => {
+      if (run.parado) return;
+      const bt = document.createElement("button");
+      bt.type = "button"; bt.className = "fim"; bt.textContent = "Recomeçar";
+      bt.onclick = () => abre(chave);
+      t.ops.innerHTML = ""; t.ops.append(bt);
+    }
+  });
+}
+for (const [k, f] of Object.entries(FLUXOS)) {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.k = k; b.textContent = f.rotulo;
+  b.onclick = () => abre(k);
+  chips.append(b);
+}
+abre("oficina");
+
+/* Diagnóstico */
+const PERG = [
+  { id: "q1", t: "Seu negócio aparece no Google Maps com fotos atuais e horário certo?", p: 15, falta: "Perfil no Google incompleto ou desatualizado" },
+  { id: "q2", t: "Tem mais de 50 avaliações no Google, com nota 4,5 ou mais?", p: 10, falta: "Poucas avaliações para passar confiança" },
+  { id: "q3", t: "Você responde as avaliações, as boas e as ruins?", p: 5, falta: "Avaliações sem resposta" },
+  { id: "q4", t: "Tem site ou página própria com serviços e preços?", p: 10, falta: "Sem página própria com serviços e preços" },
+  { id: "q5", t: "Seu WhatsApp responde em até 5 minutos, inclusive à noite e no fim de semana?", p: 20, falta: "Cliente esperando resposta no WhatsApp" },
+  { id: "q6", t: "O cliente consegue marcar horário ou fazer pedido sem esperar alguém responder?", p: 20, falta: "Agendamento e pedidos dependem de você estar livre" },
+  { id: "q7", t: "Seu logo fica legível no avatar do WhatsApp, na fachada e no Instagram?", p: 10, falta: "Marca que não se lê no celular nem de longe" },
+  { id: "q8", t: "Você lembra o cliente do horário e chama de volta quem sumiu?", p: 10, falta: "Sem lembretes nem retorno de clientes" }
+];
+const form = document.getElementById("perg");
+form.innerHTML = PERG.map((q, i) =>
+  `<fieldset><legend>${i + 1}. ${q.t}</legend><div class="sn">` +
+  `<input type="radio" name="${q.id}" id="${q.id}s" value="s"><label for="${q.id}s">Sim</label>` +
+  `<input type="radio" name="${q.id}" id="${q.id}n" value="n"><label for="${q.id}n">Não</label></div></fieldset>`).join("");
+const $ = id => document.getElementById(id);
+function calcula() {
+  let pts = 0, resp = 0;
+  const faltas = [];
+  const r = {};
+  for (const q of PERG) {
+    const s = $(q.id + "s").checked, n = $(q.id + "n").checked;
+    if (s || n) resp++;
+    r[q.id] = s;
+    if (s) pts += q.p; else if (n) faltas.push(q.falta);
+  }
+  $("pts").firstChild.nodeValue = String(pts);
+  $("barra").style.width = pts + "%";
+  if (resp < 6) {
+    $("nivel").textContent = resp ? "Continue respondendo" : "Responda as perguntas";
+    $("texto").textContent = "Faltam " + (PERG.length - resp) + " respostas para o resultado.";
+    $("faltas").innerHTML = ""; $("enviar").hidden = true;
+    return;
+  }
+  const atende = !(r.q5 && r.q6), google = !(r.q1 && r.q2), marca = !r.q7;
+  let plano;
+  if (atende && google && marca) plano = "Completo";
+  else if (atende) plano = "Atendente" + (marca ? " com identidade visual" : "");
+  else if (google || !r.q4) plano = "Vitrine";
+  else plano = "uma conversa para achar o próximo passo";
+  $("nivel").textContent = pts < 40 ? "Seu cliente quase não te encontra" : pts < 75 ? "Te encontram, mas você perde cliente no caminho" : "Bem posicionado";
+  $("texto").textContent = "Por onde começar: " + plano + ". O que mais pesa hoje:";
+  $("faltas").innerHTML = "";
+  for (const f of faltas.slice(0, 4)) { const li = document.createElement("li"); li.textContent = f; $("faltas").append(li); }
+  const msg = "Oi! Fiz o diagnóstico no site da Balcão e deu " + pts + "/100. " +
+    (faltas.length ? "Pontos fracos: " + faltas.join("; ") + ". " : "") + "Sugestão: " + plano + ". Quero conversar.";
+  $("enviar").href = zap(msg); $("enviar").target = "_blank"; $("enviar").rel = "noopener";
+  $("enviar").hidden = false;
+}
+form.addEventListener("change", calcula);
+form.addEventListener("submit", e => e.preventDefault());
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
