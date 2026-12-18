@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "phastgroup.galeriadebolso",
+      "sha256_cert_fingerprints": [
+        "7C:CD:B4:39:7C:06:FF:1F:F8:37:8B:B1:A0:DB:73:C2:BB:23:CD:E6:CC:15:9E:4E:69:4B:41:99:C5:87:32:AB"
+      ]
+    }
+  }
+]
