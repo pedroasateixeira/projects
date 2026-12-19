@@ -3,7 +3,7 @@
 const GBShare={
   /* Página própria da obra (o/<id>.html): mostra a prévia da obra no WhatsApp e nas redes. */
   link(id){ return location.origin+location.pathname.replace(/[^/]*$/,"")+"o/"+id+".html"; },
-  text(w,artist){ return `${w.t} (${w.y}), de ${artist.name}. Vi na Galeria de Bolso:`; },
+  text(w,artist){ return `${w.t} (${w.y}), ${deAutor(artist)}. Vi na Galeria de Bolso:`; },
   /* Resultado: "shared" | "cancel" | "copied" | "fail" */
   async share(w,artist){
     const url=this.link(w.id), text=this.text(w,artist);

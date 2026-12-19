@@ -402,7 +402,7 @@ function abrirPins(tid,w){
   if(pn.parar) pn.parar();
   Object.assign(pn,{tid,w,msgs:[],modo:"coment",novo:null,sel:null,volta:document.activeElement});
   const o=ownImg(w.id);
-  pimg.src=`img/obras/${w.id}-1200.webp?v=${o.v}`; pimg.alt=`${w.t}, de ${(G.ARTISTS[w.a]||{}).name||""}`;
+  pimg.src=`img/obras/${w.id}-1200.webp?v=${o.v}`; pimg.alt=`${w.t}, ${deAutor(G.ARTISTS[w.a]||{name:""})}`;
   $("#pn-art").style.setProperty("--ar",o.w&&o.h?(o.w/o.h).toFixed(4):String(w.ar||1));   // a caixa tem a proporção da pintura: os pinos caem no ponto certo
   abrirLayer(pins,"pins",fecharPins);
   pn.parar=T.ouvir(tid,{obra:w.id},m=>{ if(m){ pn.msgs=m; desenharPins(); } });

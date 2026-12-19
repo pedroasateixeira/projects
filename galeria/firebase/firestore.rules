@@ -80,8 +80,8 @@ service cloud.firestore {
     // livre false deixa a turma só com frases prontas.
     function configOk(d) {
       return (!('tema' in d) || d.tema in ['dia', 'epocas'])
-        && (!('epocas' in d) || (d.epocas is list && d.epocas.size() <= 11
-            && d.epocas.hasOnly(['gotico', 'renascimento', 'maneirismo', 'barroco', 'rococo', 'neoclassico', 'romantismo', 'realismo', 'impressionismo', 'posimp', 'modernismo'])))
+        && (!('epocas' in d) || (d.epocas is list && d.epocas.size() <= 13
+            && d.epocas.hasOnly(['grecia-roma', 'bizantino', 'gotico', 'renascimento', 'maneirismo', 'barroco', 'rococo', 'neoclassico', 'romantismo', 'realismo', 'impressionismo', 'posimp', 'modernismo'])))
         && (!('livre' in d) || d.livre is bool)
         && (d.get('tema', 'dia') == 'dia' || d.get('epocas', []).size() > 0);
     }

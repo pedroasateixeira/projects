@@ -20,27 +20,27 @@ const MODELOS=[
   // ---- principal: curiosidade (vale para todos) ----
   {id:"p-fato",tipo:"principal",cat:"curiosidade",q:c=>c.w.facts&&c.w.facts.length,t:c=>`Você sabia? ${c.w.t}`,b:c=>corta(c.w.facts[0],170)},
   {id:"p-olhe",tipo:"principal",cat:"curiosidade",q:c=>c.w.look&&c.w.look.length,t:()=>"Tem um detalhe que quase ninguém percebe 👀",b:c=>corta(`Em ${c.w.t}: ${c.w.look[0]}`,170)},
-  {id:"p-escondeu",tipo:"principal",cat:"curiosidade",t:c=>`${c.a.name} escondeu algo nesta pintura`,b:c=>`Descubra o que tem em ${c.w.t}. Leva 1 minuto.`},
+  {id:"p-escondeu",tipo:"principal",cat:"curiosidade",q:c=>!c.a.anon,t:c=>`${c.a.name} escondeu algo nesta pintura`,b:c=>`Descubra o que tem em ${c.w.t}. Leva 1 minuto.`},
   {id:"p-perto",tipo:"principal",cat:"curiosidade",t:c=>`Já viu ${c.w.t} de perto?`,b:()=>"Hoje ela está no seu bolso. Toque para ampliar cada detalhe."},
   {id:"p-porque",tipo:"principal",cat:"curiosidade",t:c=>`Por que ${c.w.t} é tão famosa?`,b:c=>`${c.a.name}, ${c.w.y}. A resposta está na obra de hoje.`},
   // ---- principal: gosto da pessoa ----
-  {id:"p-epoca",tipo:"principal",cat:"gosto",q:c=>c.epoca&&c.epoca===c.w.p,t:c=>`Você curte ${c.p.name}. Essa é para você`,b:c=>`${c.w.t}, de ${c.a.name}. A obra de hoje tem a sua cara.`},
-  {id:"p-gostar",tipo:"principal",cat:"gosto",t:()=>"Você vai gostar desta 🎨",b:c=>`${c.w.t}, de ${c.a.name} (${c.w.y}).`},
+  {id:"p-epoca",tipo:"principal",cat:"gosto",q:c=>c.epoca&&c.epoca===c.w.p,t:c=>`Você curte ${c.p.name}. Essa é para você`,b:c=>`${c.w.t}, ${deAutor(c.a)}. A obra de hoje tem a sua cara.`},
+  {id:"p-gostar",tipo:"principal",cat:"gosto",t:()=>"Você vai gostar desta 🎨",b:c=>`${c.w.t}, ${deAutor(c.a)} (${c.w.y}).`},
   {id:"p-combina",tipo:"principal",cat:"gosto",t:()=>"A obra de hoje combina com você",b:c=>`${c.w.t}. Toque e veja se a gente acertou.`},
   // ---- principal: desafio e urgência leve ----
   {id:"p-quiz",tipo:"principal",cat:"desafio",t:()=>"Quiz do dia: você acerta as 3?",b:c=>`Hoje é ${c.w.t}. Teste o seu olhar em 30 segundos.`,url:()=>"./#hoje"},
-  {id:"p-perca",tipo:"principal",cat:"desafio",t:()=>"Não perca a obra de hoje ⏳",b:c=>`À meia-noite ela troca. ${c.w.t}, de ${c.a.name}.`},
+  {id:"p-perca",tipo:"principal",cat:"desafio",t:()=>"Não perca a obra de hoje ⏳",b:c=>`À meia-noite ela troca. ${c.w.t}, ${deAutor(c.a)}.`},
   {id:"p-minuto",tipo:"principal",cat:"desafio",t:()=>"1 minuto de arte antes de tudo",b:c=>`${c.w.t} está te esperando.`},
   // ---- principal: sequência (não vai para menores) ----
   {id:"p-fogo",tipo:"principal",cat:"sequencia",q:c=>c.s>=3,t:c=>`${c.s} dias seguidos 🔥`,b:c=>`Mantenha o ritmo. Hoje é ${c.w.t}.`},
   {id:"p-marco",tipo:"principal",cat:"sequencia",q:c=>MARCOS.includes(c.s+1),t:c=>`Hoje você chega a ${c.s+1} dias seguidos!`,b:c=>`Só falta abrir ${c.w.t}. 🏆`},
   // ---- principal: leves (sempre podem sair) ----
-  {id:"p-bomdia",tipo:"principal",cat:"leve",q:c=>c.h<12,t:()=>"Bom dia com arte ☀️",b:c=>`${c.w.t}, de ${c.a.name}. Toque para ver.`},
-  {id:"p-pausa",tipo:"principal",cat:"leve",t:()=>"Sua pausa de arte de hoje",b:c=>`${c.w.t}, de ${c.a.name}. Toque para ver.`},
+  {id:"p-bomdia",tipo:"principal",cat:"leve",q:c=>c.h<12,t:()=>"Bom dia com arte ☀️",b:c=>`${c.w.t}, ${deAutor(c.a)}. Toque para ver.`},
+  {id:"p-pausa",tipo:"principal",cat:"leve",t:()=>"Sua pausa de arte de hoje",b:c=>`${c.w.t}, ${deAutor(c.a)}. Toque para ver.`},
   {id:"p-classico",tipo:"principal",cat:"leve",t:c=>"Obra do dia: "+c.w.t,b:c=>`${c.a.name}, ${c.w.y}. Toque para conhecer a história desta obra.`},
   // ---- volta ----
   {id:"v-falta",tipo:"volta",cat:"leve",t:()=>"Sentimos sua falta 🖼️",b:c=>`Desde a sua última visita, ${c.k} obras passaram por aqui. A de hoje é ${c.w.t}.`},
-  {id:"v-minuto",tipo:"volta",cat:"leve",t:()=>"Volta para 1 minuto de arte?",b:c=>`${c.w.t}, de ${c.a.name}. Sem compromisso.`},
+  {id:"v-minuto",tipo:"volta",cat:"leve",t:()=>"Volta para 1 minuto de arte?",b:c=>`${c.w.t}, ${deAutor(c.a)}. Sem compromisso.`},
   {id:"v-fato",tipo:"volta",cat:"curiosidade",q:c=>c.w.facts&&c.w.facts.length,t:c=>`Você sabia? ${c.w.t}`,b:c=>corta(c.w.facts[0],170)},
   // ---- resgate (não vai para menores) ----
   {id:"r-termina",tipo:"resgate",cat:"sequencia",t:c=>`Sua sequência de ${c.s} dias acaba hoje 😬`,b:c=>`Ainda dá tempo: 1 minuto com ${c.w.t}.`},
