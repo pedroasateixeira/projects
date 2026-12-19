@@ -41,7 +41,7 @@ function limparConfig(o={}){
 /* Obra da turma no dia: a do app, ou uma das épocas escolhidas (a mesma para todos da turma). */
 function obraDoDia(t,d=new Date()){
   const c=config(t); if(c.tema!=="epocas") return null;
-  let pool=DAILY_POOL.filter(w=>c.epocas.includes(w.p));
+  let pool=poolDoDia(dayNum(d)).filter(w=>c.epocas.includes(w.p));
   if(!pool.length) pool=WORKS.filter(w=>c.epocas.includes(w.p));
   if(!pool.length) return null;
   return pool[(dayNum(d)+hash(t.id))%pool.length];

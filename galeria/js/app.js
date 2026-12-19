@@ -135,7 +135,7 @@ async function imageFor(w){
       }
       if(!res){
         try{
-          const q=encodeURIComponent(w.cq||`${w.o||w.t} ${artistOf(w).name}`);
+          const q=encodeURIComponent(w.cq||(artistOf(w).anon?(w.o||w.t):`${w.o||w.t} ${artistOf(w).name}`));
           const r=await fetch(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrsearch=${q}&gsrlimit=1&prop=imageinfo&iiprop=url|size&iiurlwidth=960`);
           const j=await r.json(); const pg=j.query&&Object.values(j.query.pages)[0]; const ii=pg&&pg.imageinfo&&pg.imageinfo[0];
           if(ii&&ii.thumburl) res={thumb:ii.thumburl,orig:ii.url,ow:ii.width};
@@ -227,8 +227,8 @@ function scheduleStudy(cv,w){
 /* ============ moldura ============ */
 let lazyIO=null;
 function lazyImg(el,fn){ if(!lazyIO) lazyIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ lazyIO.unobserve(e.target); e.target._load(); } }),{rootMargin:"500px"}); el._load=fn; lazyIO.observe(el); }
-function altText(w){ return `${w.t}, de ${artistOf(w).name} (${w.y}). ${w.about.split(". ")[0].replace(/\.$/,"")}.`; }
-function wikiLink(w){ return "https://pt.wikipedia.org/w/index.php?search="+encodeURIComponent(`${w.o||w.t} ${artistOf(w).name}`); }
+function altText(w){ return `${w.t}, ${deAutor(artistOf(w))} (${w.y}). ${w.about.split(". ")[0].replace(/\.$/,"")}.`; }
+function wikiLink(w){ const a=artistOf(w); return "https://pt.wikipedia.org/w/index.php?search="+encodeURIComponent(a.anon?w.t:`${w.o||w.t} ${a.name}`); }
 /* Filtro opcional (Ajustes): obras com nudez artística aparecem desfocadas até a pessoa tocar. */
 const UNVEILED=new Set();
 const veilOn=()=>store.get("gb-veil",false);
@@ -280,7 +280,7 @@ function placardHTML(w){
     ${w.o&&norm(w.o)!==norm(w.t)?`<p class="p-orig">${esc(w.o)}</p>`:`<p class="p-orig"></p>`}
     <dl class="p-meta"><dt>Data</dt><dd>${esc(w.y)}</dd><dt>Técnica</dt><dd>${esc(w.tech)}</dd><dt>Onde está</dt><dd>${esc(w.mus)}, ${esc(w.city)}</dd></dl>
     ${ownImg(w)?`<p class="p-credit">Imagem: ${creditoHtml(ownImg(w).cr)} · <a href="${esc(ownImg(w).src)}" target="_blank" rel="noopener">ver fonte</a></p>`:""}
-    <div class="p-tags"><button class="tag" data-room="${p.id}" style="--c:${p.wall}"><i></i>${esc(p.name)}</button><button class="tag" data-theme-go="${esc(w.th)}">${esc(w.th[0].toUpperCase()+w.th.slice(1))}</button><button class="tag" data-artist="${w.a}">Mais de ${esc(a.name.split(",")[0])}</button></div>
+    <div class="p-tags"><button class="tag" data-room="${p.id}" style="--c:${p.wall}"><i></i>${esc(p.name)}</button><button class="tag" data-theme-go="${esc(w.th)}">${esc(w.th[0].toUpperCase()+w.th.slice(1))}</button><button class="tag" data-artist="${w.a}">Mais ${esc(a.de||"de "+a.name.split(",")[0])}</button></div>
     <div class="p-actions">
       <button class="btn seal" data-fav="${w.id}" aria-pressed="${FAV.has(w.id)}"><span class="wax">${ICON.seal}</span><span class="fav-t">${FAV.has(w.id)?"Obra guardada":"Guardar obra"}</span></button>
       <button class="btn" data-share="${w.id}">${ICON.share}Compartilhar</button>
@@ -294,7 +294,7 @@ function placardHTML(w){
 function readingHTML(w){
   const p=PER[w.p];
   return `<div class="col rv"><div><span class="label">Sobre a obra</span><h2 class="sr">Sobre a obra</h2><p class="lead">${esc(w.about)}</p></div>
-      <div class="ctx"><span class="label">No contexto</span><p><b style="color:var(--ink);font-weight:600">${esc(p.name)}, ${esc(p.label)}.</b> ${esc(p.intro)}</p><button class="btn" data-room="${p.id}">Entrar na sala do ${esc(p.name)}</button></div></div>
+      <div class="ctx"><span class="label">No contexto</span><p><b style="color:var(--ink);font-weight:600">${esc(p.name)}, ${esc(p.label)}.</b> ${esc(p.intro)}</p><button class="btn" data-room="${p.id}">Entrar na sala ${esc(salaDe(p))}</button></div></div>
     <div class="col">
       <div class="rv" style="--d:80ms"><h2>Como olhar</h2><ol class="look">${w.look.map(l=>`<li>${esc(l)}</li>`).join("")}</ol></div>
       <div class="rv" style="--d:160ms"><h2>Curiosidades</h2><ul class="facts">${w.facts.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>
@@ -327,12 +327,14 @@ function renderQuiz(){
   const r=rng(TODAY*7+3), w=todayWork, key="gb-quiz-"+dayKey(now), saved=store.get(key,{});
   const others=shuffle(POOL.filter(x=>x!==w),r);
   const per=shuffle([w.p,...shuffle(PERIODS.map(p=>p.id).filter(id=>id!==w.p),r).slice(0,3)],r);
-  const w2=others[0]; const arts=shuffle([w2.a,...shuffle([...new Set(WORKS.map(x=>x.a))].filter(a=>a!==w2.a),r).slice(0,3)],r);
-  const w3=others[1]; const opts3=shuffle([w3.id,others[2].id,others[3].id],r);
+  // "Quem pintou?" só com artistas de nome conhecido (obras anônimas não entram, nem como alternativa)
+  const w2=others.find(x=>!ARTISTS[x.a].anon), resto=others.filter(x=>x!==w2);
+  const arts=shuffle([w2.a,...shuffle([...new Set(WORKS.map(x=>x.a))].filter(a=>a!==w2.a&&!ARTISTS[a].anon),r).slice(0,3)],r);
+  const w3=resto[0]; const opts3=shuffle([w3.id,resto[1].id,resto[2].id],r);
   const Q=[
     {q:`“${w.t}”, a obra de hoje, pertence a qual período?`, opts:per.map(id=>({v:id,t:PER[id].name})), ans:w.p, ex:`${PER[w.p].name} (${PER[w.p].label}).`},
     {q:`Quem pintou “${w2.t}”?`, opts:arts.map(a=>({v:a,t:ARTISTS[a].name})), ans:w2.a, ex:`${ARTISTS[w2.a].name}, em ${w2.y}.`},
-    {q:"Detalhe misterioso: de qual obra é isto?", opts:opts3.map(id=>({v:id,t:W[id].t})), ans:w3.id, ex:`É “${w3.t}”, de ${artistOf(w3).name}.`, mystery:w3},
+    {q:"Detalhe misterioso: de qual obra é isto?", opts:opts3.map(id=>({v:id,t:W[id].t})), ans:w3.id, ex:`É “${w3.t}”, ${deAutor(artistOf(w3))}.`, mystery:w3},
   ];
   const box=$("#quiz"); box.innerHTML="";
   let answered=0, right=0;
@@ -369,15 +371,25 @@ function renderStrip(){
 }
 
 /* ============ linha do tempo ============ */
-const T0=1250,T1=1950;
+/* A régua tem dois trechos: da Antiguidade até 1250, mais comprimida (cada século ocupa
+   menos espaço), e de 1250 a 1950 na escala de sempre. Posições em pixels. */
+const REGUA=[{de:-800,ate:1250,px:1560},{de:1250,ate:1950,px:2400}];
+const REGUA_M=30;   /* margem nas pontas: os anos 800 a.C. e 1950 aparecem inteiros */
+const REGUA_W=REGUA.reduce((s,t)=>s+t.px,0)+2*REGUA_M;
+function xRegua(y){ let x=REGUA_M; for(const t of REGUA){ if(y<=t.ate) return x+Math.max(0,y-t.de)/(t.ate-t.de)*t.px; x+=t.px; } return x; }
+const anoRegua=y=>y<0?`${-y} a.C.`:y===0?"1 d.C.":String(y);
 let ROOM=todayWork.p;
 function renderRuler(){
-  const r=$("#ruler"); const x=y=>((y-T0)/(T1-T0)*100).toFixed(3)+"%";
+  const r=$("#ruler"); const x=y=>xRegua(y).toFixed(1)+"px";
+  r.style.width=REGUA_W+"px";
   const lanes=[]; let html="";
   PERIODS.slice().sort((a,b)=>a.from-b.from).forEach(p=>{ let l=lanes.findIndex(e=>e<=p.from); if(l<0){ l=lanes.length; lanes.push(0); } lanes[l]=p.to;
-    html+=`<button class="band" title="${esc(p.name)}, ${esc(p.label)}" data-room="${p.id}" aria-pressed="${p.id===ROOM}" style="left:${x(Math.max(p.from,T0))};width:calc(${((p.to-Math.max(p.from,T0))/(T1-T0)*100).toFixed(3)}% - 3px);top:${l*40}px;--bc:${p.wall};--bi:${p.ink}">${esc(p.name)}</button>`; });
+    html+=`<button class="band" title="${esc(p.name)}, ${esc(p.label)}" data-room="${p.id}" aria-pressed="${p.id===ROOM}" style="left:${x(p.from)};width:${(xRegua(p.to)-xRegua(p.from)-3).toFixed(1)}px;top:${l*40}px;--bc:${p.wall};--bi:${p.ink}">${esc(p.name)}</button>`; });
   html+=`<div class="axis"></div>`;
-  for(let y=1250;y<=1950;y+=50) html+=`<div class="tick${y%100===0?" big":""}" style="left:${x(y)}">${y%100===0?`<span>${y}</span>`:""}</div>`;
+  // Antiguidade: um tracinho por século, ano escrito a cada dois; depois de 1250, a cada 50 anos
+  for(let y=-800;y<1250;y+=100) html+=`<div class="tick${y%200===0?" big":""}" style="left:${x(y)}">${y%200===0?`<span>${anoRegua(y)}</span>`:""}</div>`;
+  html+=`<div class="quebra" style="left:${x(1250)}" title="Daqui em diante a régua fica mais espaçada"></div>`;
+  for(let y=1300;y<=1950;y+=50) html+=`<div class="tick${y%100===0?" big":""}" style="left:${x(y)}">${y%100===0?`<span>${y}</span>`:""}</div>`;
   BY_YEAR.forEach(w=>{ html+=`<button class="dot" data-open="${w.id}" data-list="tempo" style="left:${x(w.yr)};--dc:${PER[w.p].wall}" aria-label="${esc(w.t)}, ${esc(w.y)}" title="${esc(w.t)} · ${esc(w.y)}"></button>`; });
   r.innerHTML=html;
 }
@@ -501,7 +513,7 @@ const LIST_NAME={acervo:"Acervo",favoritas:"Favoritas",sala:"Sala",arquivo:"Dias
 function openViewer(id,list){
   V.list=listFor(list,id); V.i=Math.max(0,V.list.indexOf(id)); if(V.list.indexOf(id)<0){ V.list=[id]; V.i=0; }
   V.name=list&&list.startsWith("artista:")?ARTISTS[list.slice(8)].name:(LIST_NAME[list]||"Acervo");
-  if(list==="sala") V.name="Sala do "+PER[ROOM].name;
+  if(list==="sala") V.name="Sala "+salaDe(PER[ROOM]);
   V.last=document.activeElement; showViewer();
 }
 function showViewer(){
@@ -572,7 +584,7 @@ document.addEventListener("click",e=>{
   const vb=t.closest("[data-v]"); if(vb){ const a=vb.dataset.v; if(a==="close") closeViewer(); else { V.i=(V.i+(a==="next"?1:-1)+V.list.length)%V.list.length; showViewer(); } return; }
 });
 function copyFicha(w){
-  const a=artistOf(w); const text=`${w.t} (${w.y}), de ${a.name}. ${w.tech}. ${w.mus}, ${w.city}.\n\n${w.about}\n\nVi na Galeria de Bolso.`;
+  const a=artistOf(w); const text=`${w.t} (${w.y}), ${deAutor(a)}. ${w.tech}. ${w.mus}, ${w.city}.\n\n${w.about}\n\nVi na Galeria de Bolso.`;
   const fallback=()=>{ const ta=document.createElement("textarea"); ta.value=text; ta.style.cssText="position:fixed;top:0;left:0;opacity:0"; document.body.append(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} ta.remove(); toast(ok?"Ficha copiada":"Não foi possível copiar aqui"); };
   try{ navigator.clipboard.writeText(text).then(()=>toast("Ficha copiada"),fallback); }catch(e){ fallback(); }
 }

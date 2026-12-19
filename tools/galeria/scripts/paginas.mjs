@@ -22,8 +22,8 @@ const BASE = String(args.base || process.env.SITE_URL || site.url).replace(/\/?$
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const corta = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)).replace(/[,;:.]$/, "") + "…"; };
 
-function pagina(w, a, temImg) {
-  const titulo = `${w.t}, de ${a.name}`;
+function pagina(w, a, temImg, deAutor) {
+  const titulo = `${w.t}, ${deAutor(a)}`;
   const desc = corta(w.about || `${w.t} (${w.y}), ${a.name}. ${w.mus}, ${w.city}.`, 180);
   const img = temImg ? `${BASE}img/obras/og/${w.id}.jpg` : `${BASE}img/og.png`;
   const destino = `../#obra-${w.id}`;
@@ -64,12 +64,12 @@ function pagina(w, a, temImg) {
 }
 
 function principal() {
-  const { WORKS, ARTISTS } = carregarAcervo();
+  const { WORKS, ARTISTS, deAutor } = carregarAcervo();
   const dir = path.join(APP, "o");
   const arquivos = new Map();
   for (const w of WORKS) {
     const temImg = fs.existsSync(path.join(APP, `img/obras/og/${w.id}.jpg`));
-    arquivos.set(path.join(dir, `${w.id}.html`), pagina(w, ARTISTS[w.a] || { name: "" }, temImg));
+    arquivos.set(path.join(dir, `${w.id}.html`), pagina(w, ARTISTS[w.a] || { name: "" }, temImg, deAutor));
   }
   arquivos.set(path.join(APP, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

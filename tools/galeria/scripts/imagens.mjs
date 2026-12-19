@@ -11,6 +11,10 @@
  * Roda no GitHub Actions (workflow "Galeria · imagens"); o Wikimedia não é acessível
  * em todo lugar. Obras já processadas são puladas: rodar de novo só busca as novas.
  *
+ * Campos opcionais da obra: cf (arquivo do Commons escolhido à mão, sem busca), recorte
+ * ([esquerda, topo, largura, altura] em frações, para enquadrar a pintura na foto) e fotografo
+ * (autor da foto, para o crédito, quando o Commons lista só o artista da obra, como em fotos de vasos).
+ *
  * Uso: node scripts/imagens.mjs [--forcar] [--so=id1,id2] [--limite=N] [--minutos=N]
  * --minutos: para de começar obras novas depois desse tempo e grava o que já fez
  * (o Wikimedia limita os downloads; a próxima rodada continua de onde parou).
@@ -35,7 +39,7 @@ const BEGE = "#E9E0CF";
 /* ---------- acervo ---------- */
 export function carregarAcervo() {
   const ctx = vm.createContext({});
-  vm.runInContext(fs.readFileSync(path.join(APP, "js/data.js"), "utf8") + ";this.__d={WORKS,ARTISTS,PERIODS};", ctx);
+  vm.runInContext(fs.readFileSync(path.join(APP, "js/data.js"), "utf8") + ";this.__d={WORKS,ARTISTS,PERIODS,deAutor};", ctx);
   return ctx.__d;
 }
 
@@ -79,9 +83,13 @@ export function arquivoDaUrl(src) {
   return m ? "File:" + decodeURIComponent(m[1]).replace(/_/g, " ") : null;
 }
 
-/* Candidatos a arquivo do Commons para a obra, na ordem de preferência:
-   a imagem principal do verbete da Wikipédia e, depois, a busca no Commons. */
+/* Arquivo escolhido à mão para a obra (campo "cf" no data.js), com o prefixo "File:". */
+export const arquivoEscolhido = w => (w.cf ? (/^File:/.test(w.cf) ? w.cf : "File:" + w.cf) : null);
+
+/* Candidatos a arquivo do Commons para a obra, na ordem de preferência: o arquivo escolhido
+   à mão (cf), sozinho; senão a imagem principal do verbete da Wikipédia e a busca no Commons. */
 export async function candidatos(w, artista) {
+  if (w.cf) return { lista: [arquivoEscolhido(w)], notas: [] };
   const lista = [], notas = [];
   if (w.wiki) {
     const j = await pedir(`https://${w.wl || "en"}.wikipedia.org/api/rest_v1/page/summary/` + encodeURIComponent(w.wiki.replace(/ /g, "_")));
@@ -90,7 +98,7 @@ export async function candidatos(w, artista) {
     // arquivos guardados na própria Wikipédia (fora do Commons) costumam ser de uso restrito
     if (t) lista.push(t); else if (src) notas.push("imagem do verbete fora do Commons");
   }
-  const q = encodeURIComponent(w.cq || `${w.o || w.t} ${artista}`);
+  const q = encodeURIComponent(w.cq || `${w.o || w.t} ${artista}`);   // (para obras anônimas, use cq ou cf)
   const j = await pedir(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrsearch=${q}&gsrlimit=2`);
   const achados = j && j.query ? Object.values(j.query.pages).sort((a, b) => (a.index || 0) - (b.index || 0)).map(p => p.title) : [];
   for (const t of achados) if (!lista.includes(t)) lista.push(t);
@@ -104,13 +112,29 @@ export async function infoArquivo(titulo, largura = 1920) {
 }
 
 /* ---------- imagens ---------- */
-export async function gerar(buf, id, logo) {
-  const base = sharp(buf, { limitInputPixels: 2e8 }).rotate().flatten({ background: BEGE }).toColourspace("srgb");
-  const meta = await base.clone().metadata();
+/* Recorte [esquerda, topo, largura, altura] em frações da imagem -> área em pixels.
+   Serve para enquadrar a pintura de um vaso ou tirar a sala do museu da foto. */
+export function areaRecorte(recorte, W, H) {
+  const [l, t, w, h] = recorte.map(Number);
+  if (![l, t, w, h].every(n => n >= 0 && n <= 1) || !w || !h) throw new Error("recorte inválido: " + JSON.stringify(recorte));
+  const left = Math.round(l * W), top = Math.round(t * H);
+  return { left, top, width: Math.max(1, Math.min(Math.round(w * W), W - left)), height: Math.max(1, Math.min(Math.round(h * H), H - top)) };
+}
+
+export async function gerar(buf, id, logo, recorte) {
+  let base = sharp(buf, { limitInputPixels: 2e8 }).rotate().flatten({ background: BEGE }).toColourspace("srgb");
+  let meta = await base.clone().metadata();
+  if (recorte) {
+    const { data, info } = await base.raw().toBuffer({ resolveWithObject: true });
+    const a = areaRecorte(recorte, info.width, info.height);
+    base = sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } }).extract(a);
+    meta = { width: a.width, height: a.height };
+  }
   const w480 = await base.clone().resize({ width: 480, withoutEnlargement: true }).webp({ quality: 74, effort: 5 }).toBuffer();
   const w1200 = await base.clone().resize({ width: 1200, height: 1500, fit: "inside", withoutEnlargement: true }).webp({ quality: 76, effort: 5 }).toBuffer();
   // prévia de link: obra inteira (sem cortar a pintura) sobre o Bege, com a marca à direita
-  const obra = await base.clone().resize({ width: 900, height: 550, fit: "inside" }).toBuffer({ resolveWithObject: true });
+  // png explícito: com recorte, a base vem de pixels crus, e o composite não lê esse formato
+  const obra = await base.clone().resize({ width: 900, height: 550, fit: "inside" }).png().toBuffer({ resolveWithObject: true });
   const camadas = [{ input: obra.data, left: 40 + Math.round((900 - obra.info.width) / 2), top: Math.round((630 - obra.info.height) / 2) }];
   if (logo) camadas.push({ input: logo.data, left: 940 + Math.round((260 - logo.info.width) / 2), top: Math.round((630 - logo.info.height) / 2) });
   const og = await sharp({ create: { width: 1200, height: 630, channels: 3, background: BEGE } }).composite(camadas).jpeg({ quality: 80, mozjpeg: true }).toBuffer();
@@ -149,7 +173,9 @@ async function principal() {
   const logo = fs.existsSync(logoArq) ? await sharp(logoArq).resize({ width: 200, height: 220, fit: "inside" }).png().toBuffer({ resolveWithObject: true }) : null;
 
   const so = args.so ? new Set(String(args.so).split(",")) : null;
-  let fila = WORKS.filter(w => !w.rights && (!so || so.has(w.id)) && (args.forcar || so || !ind.obras[w.id]));
+  // refaz também as obras cujo arquivo escolhido (cf) ou recorte mudou desde a última rodada
+  const mudou = w => { const o = ind.obras[w.id]; return !o || (w.cf && o.arquivo !== arquivoEscolhido(w)) || JSON.stringify(w.recorte || null) !== JSON.stringify(o.recorte || null) || (w.fotografo || null) !== (o.fotografo || null); };
+  let fila = WORKS.filter(w => !w.rights && (!so || so.has(w.id)) && (args.forcar || so || mudou(w)));
   if (args.limite) fila = fila.slice(0, Number(args.limite));
   const rel = { novas: [], puladas: [], erros: [] };
   // obras que saíram do acervo ou ganharam direito autoral: some do índice e dos arquivos
@@ -173,6 +199,7 @@ async function principal() {
         if (!/^image\/(jpeg|png|tiff|webp)/.test(i.mime || "image/jpeg")) { motivos.push(`formato ${i.mime}: ${t}`); continue; }
         const l = licenca(i.extmetadata);
         if (!l.ok) { motivos.push(`${l.motivo}: ${t}`); continue; }
+        if (w.fotografo) Object.assign(l, { autor: w.fotografo, atribuicao: true });   // o crédito vai para quem fotografou
         titulo = t; info = i; lic = l; break;
       }
       if (!info) {
@@ -182,8 +209,8 @@ async function principal() {
       const url = info.thumburl && info.width > 1920 ? info.thumburl : info.url;
       const buf = await pedir(url, "bin");
       if (!buf) throw new Error("download falhou");
-      const img = await gerar(buf, w.id, logo);
-      ind.obras[w.id] = { ...img, arquivo: titulo, pagina: info.descriptionurl, licenca: lic.nome, autor: lic.autor, url_licenca: lic.url_lic, credito: credito(lic) };
+      const img = await gerar(buf, w.id, logo, w.recorte);
+      ind.obras[w.id] = { ...img, arquivo: titulo, pagina: info.descriptionurl, licenca: lic.nome, autor: lic.autor, url_licenca: lic.url_lic, credito: credito(lic), ...(w.recorte ? { recorte: w.recorte } : {}), ...(w.fotografo ? { fotografo: w.fotografo } : {}) };
       delete ind.puladas[w.id];
       rel.novas.push(w.id);
       console.log(`✓ ${w.id} (${lic.nome})`);

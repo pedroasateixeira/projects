@@ -17,6 +17,8 @@ const test = base.extend({
     await context.route("https://www.gstatic.com/firebasejs/**", r => { const n = r.request().url().split("/").pop(); r.fulfill({ status: 200, contentType: "text/javascript", headers: { "access-control-allow-origin": "*" }, body: FB[n] || "" }); });
     if (comApple) await context.route("**/js/firebase-config.js", async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("apple:false", "apple:true") }); });
     await use(page);
+    // um pedido ainda a caminho quando o teste acaba (ex.: route.fetch) não vira erro solto no fechamento
+    await context.unrouteAll({ behavior: "ignoreErrors" });
     expect(erros, "erros de JavaScript na página").toEqual([]);
   },
 });

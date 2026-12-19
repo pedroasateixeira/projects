@@ -22,8 +22,8 @@ Toda manhã, uma obra-prima nova no seu bolso, com a história que quase ningué
 A Galeria de Bolso mostra uma obra de arte por dia e explica o que olhar nela: o detalhe escondido, o motivo da fama, a curiosidade do artista. Em um minuto você aprende algo e passa o resto do dia olhando o mundo de outro jeito.
 
 O QUE VOCÊ ENCONTRA
-• Obra do dia: uma pintura por dia, com o contexto e curiosidades.
-• 187 obras e dezenas de artistas, do Gótico ao Modernismo, organizadas em onze salas por época.
+• Obra do dia: uma obra de arte por dia, com o contexto e curiosidades.
+• 211 obras e dezenas de artistas, da Grécia antiga ao Modernismo, organizadas em treze salas por época.
 • Quiz do dia: teste o que você aprendeu.
 • Favoritas: guarde as obras de que você mais gosta.
 • Turmas: crie um grupo com amigos, família ou alunos, converse em cima das obras, comente apontando um detalhe da pintura e vote no veredito.

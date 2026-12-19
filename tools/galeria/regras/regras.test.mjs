@@ -62,6 +62,11 @@ caso("Bia não muda o nome da turma", () => assertFails(updateDoc(doc(B, "turmas
 caso("Ana renomeia a turma", () => assertSucceeds(updateDoc(doc(A, "turmas/t1"), { nome: "Turma da facul 2" })));
 // configurações: obra do dia ou épocas escolhidas; só frases prontas
 caso("Ana escolhe épocas para a turma", () => assertSucceeds(updateDoc(doc(A, "turmas/t1"), { tema: "epocas", epocas: ["renascimento", "barroco"], livre: true })));
+caso("salas da Antiguidade e todas as 13 épocas", async () => {
+  await assertSucceeds(updateDoc(doc(A, "turmas/t1"), { tema: "epocas", epocas: ["grecia-roma", "bizantino"], livre: true }));
+  await assertSucceeds(updateDoc(doc(A, "turmas/t1"), { epocas: ["grecia-roma", "bizantino", "gotico", "renascimento", "maneirismo", "barroco", "rococo", "neoclassico", "romantismo", "realismo", "impressionismo", "posimp", "modernismo"] }));
+  await assertSucceeds(updateDoc(doc(A, "turmas/t1"), { epocas: ["renascimento", "barroco"] }));
+});
 caso("época que não existe", () => assertFails(updateDoc(doc(A, "turmas/t1"), { epocas: ["renascimento", "<script>"] })));
 caso("tema épocas sem nenhuma época", () => assertFails(updateDoc(doc(A, "turmas/t1"), { tema: "epocas", epocas: [] })));
 caso("tema inventado", () => assertFails(updateDoc(doc(A, "turmas/t1"), { tema: "tudo" })));

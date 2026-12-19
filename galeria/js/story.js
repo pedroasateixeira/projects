@@ -109,14 +109,14 @@ const GBStory=(()=>{
       if(s.hidden||s.dataset.work!==w.id) return;
       file=new File([blob],`galeria-de-bolso-${w.id}.jpg`,{type:"image/jpeg"});
       if(url) URL.revokeObjectURL(url);
-      url=URL.createObjectURL(blob); img.src=url; img.alt=`Story com a obra ${w.t}, de ${dep.artist.name}`; img.hidden=false;
+      url=URL.createObjectURL(blob); img.src=url; img.alt=`Story com a obra ${w.t}, ${deAutor(dep.artist)}`; img.hidden=false;
       bs.disabled=bd.disabled=false; st.textContent="Toque em Compartilhar e escolha Stories no Instagram.";
       bs.dataset.id=w.id;
     }catch(e){ st.textContent="Não foi possível montar a imagem agora. Tente de novo."; }
   }
   async function share(w,dep){
     if(!file) return;
-    const text=`${w.t}, de ${dep.artist.name}. Uma obra por dia na Galeria de Bolso.\n${location.origin+location.pathname}#obra-${w.id}`;
+    const text=`${w.t}, ${deAutor(dep.artist)}. Uma obra por dia na Galeria de Bolso.\n${location.origin+location.pathname}#obra-${w.id}`;
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       try{ await navigator.share({files:[file],title:w.t,text}); return; }
       catch(e){ if(e&&e.name==="AbortError") return; }

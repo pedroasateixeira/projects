@@ -204,14 +204,16 @@ section.block{padding-block:clamp(44px,7vw,92px);border-top:1px solid var(--line
 /* Linha do tempo */
 .ruler-scroll{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;cursor:grab}
 .ruler-scroll.dragging{cursor:grabbing}
-.ruler{position:relative;width:2400px;height:154px;margin-bottom:10px;user-select:none}
+.ruler{position:relative;width:4020px;height:154px;margin-bottom:10px;user-select:none}
 .band{position:absolute;height:34px;border:0;border-radius:2px;padding:0 10px;font:500 12px/34px var(--f-label);letter-spacing:.06em;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--bc);color:var(--bi);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .3s var(--ease),box-shadow .3s var(--ease),filter .3s}
 .band:hover{transform:translateY(-2px);box-shadow:0 8px 16px -8px rgba(0,0,0,.5)}
 .band[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
 .axis{position:absolute;left:0;right:0;top:92px;height:1px;background:var(--ink);opacity:.55}
 .tick{position:absolute;top:92px;width:1px;height:7px;background:rgba(20,37,31,.5)}
 .tick.big{height:12px;background:rgba(20,37,31,.8)}
-.tick span{position:absolute;top:16px;left:50%;transform:translateX(-50%);font:500 11.5px/1 var(--f-label);letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+.tick span{position:absolute;top:16px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11.5px/1 var(--f-label);letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+/* onde a régua muda de escala (Antiguidade comprimida antes de 1250) */
+.quebra{position:absolute;top:85px;width:9px;height:15px;margin-left:-4.5px;background:var(--paper);border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);opacity:.7;transform:skewX(-22deg)}
 .dot{position:absolute;top:84px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid var(--paper);background:var(--dc);padding:0;box-shadow:0 0 0 1px rgba(0,0,0,.28);transition:transform .25s var(--ease)}
 .dot:hover,.dot:focus-visible{transform:scale(1.5);z-index:2}
 .rooms{display:flex;gap:14px;overflow-x:auto;padding:22px 30% 26px 2px;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;perspective:900px}
