@@ -27,6 +27,11 @@ const turmaDe=tid=>T.state().turmas.find(x=>x.id===tid)||null;
 /* Texto livre: a pessoa declarou 18 anos ou mais e a turma não é "só frases prontas". */
 const turmaLivre=tid=>T.config(turmaDe(tid)).livre;
 const podeEscrever=tid=>T.state().maior===true&&turmaLivre(tid);
+/* A caixa de texto aparece para todos numa turma livre; a idade é perguntada uma vez, no primeiro envio. */
+const podeDigitar=tid=>turmaLivre(tid)&&T.state().maior!==false;
+const souDono=tid=>{ const t=turmaDe(tid); return !!t&&t.dono===T.state().uid; };
+let depoisDaIdade=null;   // o que enviar quando a pessoa confirmar 18 anos ou mais
+function pedirIdade(acao){ depoisDaIdade=acao; abrirIdade(); }
 /* Obra que a turma comenta hoje: a do app ou uma das épocas escolhidas. */
 const obraTurma=t=>T.obraDoDia(t)||G.todayWork;
 const nomeEpoca=id=>(PERIODS.find(p=>p.id===id)||{name:id}).name;
@@ -284,7 +289,7 @@ function desenharConversa(novo){
   if(novo===true||perto) lista.scrollTop=lista.scrollHeight;
 }
 function desenharComposer(){
-  const st=T.state(), ctx=$("#cv-ctx"), fr=$("#cv-frases"), row=$("#cv-row"), note=$("#cv-note"), livre=podeEscrever(cv.tid);
+  const st=T.state(), ctx=$("#cv-ctx"), fr=$("#cv-frases"), row=$("#cv-row"), note=$("#cv-note"), livre=podeDigitar(cv.tid);
   const w=cv.obra&&W[cv.obra], r=cv.resp&&cv.msgs.find(x=>x.id===cv.resp);
   ctx.innerHTML=(w?`<span class="cv-chip">Sobre <i>${esc(w.t)}</i><button type="button" data-cv="sem-obra" aria-label="Não falar desta obra">${X}</button></span>`:"")
     +(r?`<span class="cv-chip">Respondendo a ${esc(nomeDe(cv.tid,r.autor))}<button type="button" data-cv="sem-resp" aria-label="Cancelar a resposta">${X}</button></span>`:"");
@@ -293,10 +298,10 @@ function desenharComposer(){
   const mostrar=!livre||cv.frases;
   fr.hidden=!mostrar; $("#cv-fr").setAttribute("aria-expanded",String(mostrar));
   row.hidden=!livre;
-  note.innerHTML=livre?"Só a turma vê. Toque em ⋯ numa mensagem para reagir, responder, denunciar ou bloquear."
-    :!turmaLivre(cv.tid)?"Nesta turma, quem criou escolheu só frases prontas."
-    :st.maior===false?"Mensagens livres são só para quem tem 18 anos ou mais. Use as frases prontas."
-    :`Use as frases prontas ou <button type="button" class="linkbtn" data-cv="idade">escreva o que quiser</button> (18 anos ou mais).`;
+  note.innerHTML=st.maior===true&&livre?"Só a turma vê. Toque em ⋯ numa mensagem para reagir, responder, denunciar ou bloquear."
+    :livre?"Só a turma vê. Na primeira mensagem, confirmamos que você tem 18 anos ou mais."
+    :!turmaLivre(cv.tid)?(souDono(cv.tid)?`Nesta turma valem só frases prontas. <button type="button" class="linkbtn" data-cv="config">Liberar mensagens livres</button>`:"Nesta turma, quem criou escolheu só frases prontas.")
+    :`Mensagens livres são só para quem tem 18 anos ou mais. <button type="button" class="linkbtn" data-cv="idade">Corrigir minha idade</button>`;
 }
 async function enviar(dados){
   const r=await T.enviar(cv.tid,{obra:cv.obra,resp:cv.resp,...dados});
@@ -307,6 +312,7 @@ form.addEventListener("submit",async e=>{
   e.preventDefault();
   const v=entrada.value.trim(); if(!v) return;
   if(T.temLink(v)){ toast(ERROS.link); return; }
+  if(T.state().maior!==true){ pedirIdade(async()=>{ if(await enviar({texto:v})&&entrada.value.trim()===v) entrada.value=""; }); return; }
   entrada.disabled=true;
   if(await enviar({texto:v})) entrada.value="";
   entrada.disabled=false; entrada.focus({preventScroll:true});
@@ -320,10 +326,11 @@ layer.addEventListener("click",e=>{
     else if(k==="sem-obra"){ cv.obra=null; desenharComposer(); desenharConversa(); }
     else if(k==="sem-resp"){ cv.resp=null; desenharComposer(); }
     else if(k==="idade") abrirIdade();
+    else if(k==="config") abrirTurmas("config",cv.tid);
     return;
   }
   if(t.closest("#cv-fr")){ cv.frases=!cv.frases; desenharComposer(); return; }
-  const f=t.closest("[data-frase]"); if(f){ enviar({frase:f.dataset.frase}).then(ok=>{ if(ok&&podeEscrever(cv.tid)){ cv.frases=false; desenharComposer(); } }); return; }
+  const f=t.closest("[data-frase]"); if(f){ enviar({frase:f.dataset.frase}).then(ok=>{ if(ok&&podeDigitar(cv.tid)){ cv.frases=false; desenharComposer(); } }); return; }
   const o=t.closest("[data-cv-obra]"); if(o){ const id=o.dataset.cvObra; fecharConversa(); GBNav.after(()=>G.open(id,"acervo")); return; }
   const art=t.closest(".cm"), m=art&&cv.msgs.find(x=>x.id===art.dataset.mid); if(!m) return;
   const rc=t.closest("[data-cv-reac]"); if(rc){ T.reagir(cv.tid,m.id,m.reac[eu()]===rc.dataset.cvReac?null:rc.dataset.cvReac).then(r=>{ if(!r.ok) toast(erro(r)); }); return; }
@@ -379,10 +386,9 @@ const tidade=$("#tidade"), mes=$("#ti-mes"), ano=$("#ti-ano");
 ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"].forEach((n,i)=>mes.add(new Option(n,String(i+1))));
 for(let a=new Date().getFullYear()-5;a>=new Date().getFullYear()-100;a--) ano.add(new Option(String(a),String(a)));
 function abrirIdade(){
-  if(T.state().maior===false){ toast(ERROS.idade); return; }
   $("#ti-err").textContent=""; GBAuth.openSheet(tidade);
 }
-tidade.addEventListener("click",e=>{ if(e.target===tidade||e.target.closest("[data-close]")) GBAuth.closeSheet(tidade); });
+tidade.addEventListener("click",e=>{ if(e.target===tidade||e.target.closest("[data-close]")){ depoisDaIdade=null; GBAuth.closeSheet(tidade); } });
 $("#ti-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const m=+mes.value, a=+ano.value;
@@ -391,8 +397,10 @@ $("#ti-form").addEventListener("submit",async e=>{
   const r=await T.declararIdade(idade>=18);
   if(!r.ok){ $("#ti-err").textContent=erro(r); return; }
   GBAuth.closeSheet(tidade);
+  const acao=depoisDaIdade; depoisDaIdade=null;
   desenharComposer(); if(!$("#pins").hidden) desenharPins();
-  toast(idade>=18?"Pronto. Agora você pode escrever o que quiser.":"Tudo bem. Você continua com as frases prontas.");
+  if(idade>=18&&acao) await acao();
+  else toast(idade>=18?"Pronto. Agora você pode escrever o que quiser.":"Tudo bem. Você continua com as frases prontas.");
 });
 
 /* ---------- comentários em cima da obra ---------- */
@@ -435,8 +443,8 @@ function desenharPe(lista){
   const st=T.state();
   if(pn.novo){
     pfoot.innerHTML=`<p class="pn-h">Comentar neste ponto</p><div class="cv-frases pn-fr">${T.FRASES.map(f=>`<button type="button" class="cv-fr" data-pn-frase="${f.id}">${esc(f.t)}</button>`).join("")}</div>`
-      +(podeEscrever(pn.tid)?`<form class="cv-row pn-form" novalidate><label class="sr" for="pn-in">Comentário</label><input id="pn-in" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="Escreva aqui..."><button class="cv-send" type="submit" aria-label="Comentar">${$(".cv-send").innerHTML}</button></form>`
-        :st.maior==null&&turmaLivre(pn.tid)?`<p class="pn-dica">Para escrever o que quiser (18 anos ou mais), <button type="button" class="linkbtn" data-pn="idade">confirme sua idade</button>.</p>`:"")
+      +(podeDigitar(pn.tid)?`<form class="cv-row pn-form" novalidate><label class="sr" for="pn-in">Comentário</label><input id="pn-in" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="Escreva aqui..."><button class="cv-send" type="submit" aria-label="Comentar">${$(".cv-send").innerHTML}</button></form>`
+        :st.maior===false&&turmaLivre(pn.tid)?`<p class="pn-dica">Mensagens livres são só para quem tem 18 anos ou mais. <button type="button" class="linkbtn" data-pn="idade">Corrigir minha idade</button></p>`:"")
       +`<button class="btn wide" type="button" data-pn="cancelar">Cancelar</button>`;
     return;
   }
@@ -467,6 +475,7 @@ pins.addEventListener("click",e=>{
 pins.addEventListener("submit",e=>{
   e.preventDefault(); const i=$("#pn-in"), v=i&&i.value.trim(); if(!v) return;
   if(T.temLink(v)){ toast(ERROS.link); return; }
+  if(T.state().maior!==true){ const novo=pn.novo; pedirIdade(()=>{ if(!pn.novo) pn.novo=novo; return comentar({texto:v}); }); return; }
   comentar({texto:v});
 });
 art.addEventListener("keydown",e=>{
