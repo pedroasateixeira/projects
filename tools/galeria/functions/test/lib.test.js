@@ -82,7 +82,12 @@ test("aviso da hora escolhida: varia, só textos, e não repete no dia", () => {
   assert.match(a.dados.url, /^\.\/\?av=p-/);
   assert.deepEqual(a.mudanca.enviados, { dia: diaSP(t), tipos: ["principal"] });
   assert.equal(L.avisoAgora({ ...d, ...a.mudanca }, t), null, "já avisou nesta hora");
-  assert.equal(L.avisoAgora({ ...d, ultimaVisita: diaSP(t) }, t), null, "já abriu hoje");
+  // quem já abriu hoje também recebe a obra do dia, mas sem "não perca"
+  for (let i = 0; i < 40; i++) {
+    const j = L.avisoAgora({ ...d, ultimaVisita: diaSP(t) }, t);
+    assert.equal(j.tipo, "principal");
+    assert.ok(["curiosidade", "gosto", "leve"].includes(L.acervo().AVISOS.MODELOS.find(m => m.id === j.modelo).cat), j.modelo);
+  }
   assert.equal(L.avisoAgora({ ...d, hora: 9 }, t), null, "não é a hora dela");
   // o modelo anterior não se repete
   const b = L.avisoAgora({ ...d, ultimo: a.modelo }, t, {}, () => 0);
@@ -101,26 +106,50 @@ test("resgate às 21h só para quem tem sequência e não abriu hoje", () => {
   assert.equal(L.avisoAgora({ ...d, s: 1 }, t), null, "sem sequência para salvar");
 });
 
-test("quem sumiu: volta, dia sim dia não, e despedida", () => {
+test("quem sumiu: recebe a volta todo dia, sem parar", () => {
   const t = em("2026-12-11T11:00:00Z"), hoje = diaSP(t);
   assert.equal(L.avisoAgora({ fuso: SP, hora: 8, ultimaVisita: hoje - 4 }, t).tipo, "volta");
-  const impar = hoje % 2 ? t : em("2026-12-12T11:00:00Z"), hi = diaSP(impar);
-  assert.equal(L.avisoAgora({ fuso: SP, hora: 8, ultimaVisita: hi - 8 }, impar), null);
-  const a = L.avisoAgora({ fuso: SP, hora: 8, ultimaVisita: hoje - 20 }, t);
-  assert.equal(a.tipo, "despedida");
-  assert.equal(a.mudanca.despedida, hoje);
-  assert.equal(L.avisoAgora({ fuso: SP, hora: 8, ultimaVisita: hoje - 20, despedida: hoje - 3 }, t), null, "depois da despedida, silêncio");
+  assert.equal(L.avisoAgora({ fuso: SP, hora: 8, ultimaVisita: hoje - 8 }, t).tipo, "volta");
+  assert.equal(L.avisoAgora({ fuso: SP, hora: 8, ultimaVisita: hoje - 9 }, em("2026-12-12T11:00:00Z")).tipo, "volta");
+  assert.equal(L.avisoAgora({ fuso: SP, hora: 8, ultimaVisita: hoje - 60 }, t).tipo, "volta");
 });
 
-test("aviso da turma respeita o limite do dia", () => {
-  const t = em("2026-12-11T15:00:00Z"), hoje = diaSP(t);
-  const d = { fuso: SP, hora: 8, ultimaVisita: hoje - 1 };
-  const a = L.avisoTurma(d, t, { quem: "Ana", turma: "Arte 3B", obra: L.acervo().WORKS[0].id });
+test("aviso da turma: toda interação avisa, com o texto e um aviso por turma", () => {
+  const t = em("2026-12-11T15:00:00Z"), hoje = diaSP(t), obra = L.acervo().WORKS[0].id;
+  const d = { fuso: SP, hora: 8, ultimaVisita: hoje, enviados: { dia: hoje, tipos: ["principal", "resgate"] } };
+  const a = L.avisoTurma(d, t, { quem: "Ana", turma: "Arte 3B", tid: "t1", obra, txt: "Repara no sorriso" });
   assert.equal(a.tipo, "turma");
-  assert.match(a.dados.title + a.dados.body, /Ana/);
-  assert.match(a.dados.url, /^\.\/\?av=t-.*#turma$/);
-  assert.equal(L.avisoTurma({ ...d, ...a.mudanca }, t, { quem: "Ana", turma: "x" }), null, "um da turma por dia");
-  assert.equal(L.avisoTurma({ ...d, enviados: { dia: hoje, tipos: ["principal", "resgate"] } }, t, { quem: "Ana" }), null);
-  assert.equal(L.avisoTurma({ ...d, ultimaVisita: hoje }, t, { quem: "Ana" }), null, "já está no app hoje");
-  assert.equal(L.avisoTurma({ ...d, turma: false }, t, { quem: "Ana" }), null, "desligou");
+  assert.equal(a.dados.title, "Ana · turma Arte 3B 💬");
+  assert.equal(a.dados.body, "Repara no sorriso");
+  assert.equal(a.dados.tag, "gb-turma-t1", "um aviso por turma na bandeja");
+  assert.equal(a.dados.image, undefined);
+  assert.match(a.dados.url, /^\.\/\?av=t-msg#turma$/);
+  assert.ok(L.avisoTurma({ ...d, ...a.mudanca }, t, { quem: "Ana", turma: "x", obra }), "sem limite por dia, mesmo depois de abrir o app");
+  assert.equal(L.avisoTurma({ ...d, turma: false }, t, { quem: "Ana", obra }), null, "desligou");
+  const ev = (e, extra = {}) => L.avisoTurma(d, t, { quem: "Ana", turma: "Arte 3B", tid: "t1", obra, ev: e, ...extra }).dados;
+  assert.match(ev("resp", { txt: "Também acho" }).title, /Ana respondeu você/);
+  assert.match(ev("pin", { txt: "Olha o nariz" }).title, /Ana comentou em cima de/);
+  assert.equal(ev("reacao", { emoji: "😂", txt: "kkk" }).title, "Ana reagiu à sua mensagem 😂");
+  assert.match(ev("voto", { emoji: "🖼️" }).title, /Ana deu o veredito sobre .* 🖼️$/);
+  assert.equal(ev("entrou").title, "Ana entrou na turma Arte 3B 🎉");
+});
+
+test("texto das mensagens da turma e o que mudou nas reações e nos votos", () => {
+  assert.equal(L.textoMsg({ frase: "que-cara" }), "Que cara é essa? 😂");
+  assert.equal(L.textoMsg({ texto: "  oi\n  gente " }), "oi gente");
+  assert.ok(L.textoMsg({ texto: "palavra ".repeat(40) }).length <= 100);
+  assert.equal(L.textoMsg({ frase: "nao-existe" }), "");
+  assert.equal(L.emojiReacao("amor"), "❤️");
+  assert.equal(L.emojiVeredito("prima"), "🖼️");
+  assert.deepEqual(L.novosValores({ a: "riso" }, { a: "riso", b: "uau" }), [["b", "uau"]]);
+  assert.deepEqual(L.novosValores({ a: "riso" }, { a: "amor" }), [["a", "amor"]], "trocou a reação");
+  assert.deepEqual(L.novosValores({ a: "riso", b: "uau" }, { a: "riso" }), [], "tirar não avisa");
+  assert.deepEqual(L.novosValores(undefined, { a: "prima" }), [["a", "prima"]]);
+});
+
+test("aviso do dia leva a imagem da obra, menos as com nudez", () => {
+  const { SENSITIVE, OWN_IMG, WORKS } = L.acervo();
+  const livre = WORKS.find(w => OWN_IMG[w.id] && !SENSITIVE.has(w.id)), sens = WORKS.find(w => OWN_IMG[w.id] && SENSITIVE.has(w.id));
+  assert.equal(L.paraFcm({ tipo: "principal", obra: livre.id, title: "x", body: "y", url: "./", tag: "gb-daily", id: "p-pausa" }).image, `img/obras/og/${livre.id}.jpg`);
+  assert.equal(L.paraFcm({ tipo: "principal", obra: sens.id, title: "x", body: "y", url: "./", tag: "gb-daily", id: "p-pausa" }).image, undefined);
 });

@@ -1,7 +1,7 @@
 /* Service worker da Galeria de Bolso: modo offline e aviso diário. */
-importScripts("js/data.js","js/daily.js","js/avisos.js");
+importScripts("js/data.js","js/daily.js","js/avisos.js","js/imagens.js");
 
-const V="galeria-v35", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
+const V="galeria-v36", RT="galeria-imagens-v1", RT_MAX=180, STATE="gb-state", TAG="gb-daily";
 const SHELL=["./","index.html","manifest.webmanifest","privacidade.html","termos.html","excluir-conta.html",
   "css/style.css","css/fonts.css","css/doc.css","fonts/manrope.woff2","fonts/cormorant-garamond.woff2","fonts/cormorant-garamond-italic.woff2",
   "js/celular.js","js/boot.js","js/erros.js","js/data.js","js/imagens.js","js/avatares.js","js/daily.js","js/storage.js","js/share.js","js/story.js","js/firebase-config.js","js/pwa.js","js/nav.js","js/notify.js",
@@ -66,12 +66,13 @@ async function dailyNotice(){
   const now=new Date(), hoje=dayNum(now), vis=await readState("visita",{}), reg=await readState("enviados",{});
   const ultimaVisita=typeof vis.dia==="number"?vis.dia:null, env=reg.dia===hoje?(reg.tipos||[]):[];
   const tipo=AVISOS.plano({hoje,hora:now.getHours(),horaEscolhida:s.hour??8,ultimaVisita,enviados:env,
-    despedida:reg.despedida!=null&&reg.despedida>(ultimaVisita??-1),s:vis.s,menor:vis.menor,resgate:s.resgate,exata:false});
+    s:vis.s,menor:vis.menor,resgate:s.resgate,exata:false});
   if(!tipo) return;
   const m=AVISOS.escolher(tipo,{n:hoje,s:vis.s,k:ultimaVisita==null?1:hoje-ultimaVisita,h:now.getHours(),epoca:vis.epoca,menor:vis.menor},{ultimo:reg.ultimo});
   if(!m) return;
-  await self.registration.showNotification(m.title,{body:m.body,icon:"icon-192.png",badge:"icon-192.png",tag:m.tag,data:{url:m.url}});
-  await writeState("enviados",{dia:hoje,tipos:[...env,tipo],ultimo:m.id,despedida:tipo==="despedida"?hoje:reg.despedida});
+  const image=typeof OWN_IMG!=="undefined"&&OWN_IMG[m.obra]&&!SENSITIVE.has(m.obra)?`img/obras/og/${m.obra}.jpg`:undefined;   // a obra do dia na notificação
+  await self.registration.showNotification(m.title,{body:m.body,icon:"icon-192.png",badge:"icon-192.png",tag:m.tag,image,data:{url:m.url}});
+  await writeState("enviados",{dia:hoje,tipos:[...env,tipo],ultimo:m.id});
 }
 self.addEventListener("periodicsync",e=>{ if(e.tag===TAG) e.waitUntil(dailyNotice()); });
 
@@ -81,6 +82,7 @@ self.addEventListener("push",e=>{
   const d=p.data||p.notification||p;
   e.waitUntil(self.registration.showNotification(d.title||"Galeria de Bolso",{
     body:d.body||"", icon:"icon-192.png", badge:"icon-192.png", tag:d.tag||TAG,
+    renotify:String(d.tag||"").startsWith("gb-turma"),   // cada interação da turma toca de novo, mesmo trocando a anterior
     image:d.image||undefined, data:{url:d.url||"./"}
   }));
 });

@@ -3,9 +3,12 @@
  *   registrarAviso   o app liga, muda ou desliga o aviso diário deste aparelho
  *   visita           o app conta que foi aberto (dia, sequência, época preferida, opções)
  *   abriuAviso       alguém abriu o app tocando num aviso: conta para aprender qual mensagem funciona
- *   enviarAvisos     a cada hora: o aviso do dia (mensagens variadas), o resgate da sequência
- *                    às 21h, a volta para quem sumiu e a despedida (js/avisos.js decide)
- *   avisoTurma       alguém comentou na turma: avisa os outros membros (no máximo 2 avisos por dia)
+ *   enviarAvisos     a cada hora: o aviso do dia com a obra (todo dia, mensagens variadas), o
+ *                    resgate da sequência às 21h e a volta para quem sumiu (js/avisos.js decide)
+ *   avisoTurma       mensagem nova na turma (texto, frase ou comentário em cima da obra) e resposta
+ *   reacaoTurma      alguém reagiu a uma mensagem: avisa quem escreveu
+ *   votoTurma        alguém deu o veredito sobre a obra: avisa os outros membros
+ *   entrouTurma      gente nova na turma: avisa os outros membros
  *   cadastroBrevo    leva para a lista de e-mail só quem aceitou receber novidades
  *                    e confirmou o e-mail; tira quem desistiu ou excluiu a conta
  *   limparConta      quando uma conta é excluída, apaga tudo o que era dela
@@ -16,7 +19,7 @@
 const { setGlobalOptions } = require("firebase-functions/v2");
 const { onRequest } = require("firebase-functions/v2/https");
 const { onSchedule } = require("firebase-functions/v2/scheduler");
-const { onDocumentWritten, onDocumentCreated } = require("firebase-functions/v2/firestore");
+const { onDocumentWritten, onDocumentCreated, onDocumentUpdated } = require("firebase-functions/v2/firestore");
 const { defineSecret } = require("firebase-functions/params");
 const functionsV1 = require("firebase-functions/v1");
 const logger = require("firebase-functions/logger");
@@ -157,26 +160,69 @@ exports.enviarAvisos = onSchedule({ schedule: "0 * * * *", timeZone: "Etc/UTC", 
   logger.info("avisos enviados", { enviados, removidos, fusos: fusos.length });
 });
 
-/* Alguém comentou na turma: avisa os outros membros que têm o aviso ligado. */
-exports.avisoTurma = onDocumentCreated({ document: "turmas/{tid}/msgs/{mid}", region: REGIAO_FIRESTORE, retry: false }, async ev => {
-  const msg = ev.data && ev.data.data(); if (!msg) return;
-  const tid = ev.params.tid, agora = new Date();
-  const [turma, membros] = await Promise.all([db().collection("turmas").doc(tid).get(), db().collection("turmas").doc(tid).collection("membros").get()]);
+/* ---------- avisos da turma: cada interação ---------- */
+/* Manda o aviso para os aparelhos dos membros escolhidos. ator: quem fez (nunca recebe).
+   para(uid) devolve o contexto do aviso para aquele membro, ou null para não avisar. */
+async function avisarTurma(tid, ator, para, base = {}) {
+  const ref = db().collection("turmas").doc(tid);
+  const [turma, membros] = await Promise.all([ref.get(), ref.collection("membros").get()]);
   if (!turma.exists) return;
-  const autor = membros.docs.find(d => d.id === msg.autor);
-  const outros = membros.docs.map(d => d.id).filter(uid => uid !== msg.autor);
-  if (!outros.length) return;
-  const pesos = await pesosAtuais(), itens = [];
-  for (let i = 0; i < outros.length; i += 30) {
-    const snap = await db().collection("avisos").where("uid", "in", outros.slice(i, i + 30)).get();
+  const nomeDe = uid => { const m = membros.docs.find(d => d.id === uid); return m ? m.get("nome") : ""; };
+  const alvos = membros.docs.map(d => d.id).filter(uid => uid !== ator).map(uid => [uid, para(uid)]).filter(([, c]) => c);
+  if (!alvos.length) return;
+  const ctxDe = Object.fromEntries(alvos), agora = new Date(), itens = [];
+  const uids = alvos.map(([uid]) => uid);
+  for (let i = 0; i < uids.length; i += 30) {
+    const snap = await db().collection("avisos").where("uid", "in", uids.slice(i, i + 30)).get();
     for (const d of snap.docs) {
-      const a = L.avisoTurma(d.data(), agora, { quem: autor ? autor.get("nome") : "", turma: turma.get("nome"), obra: msg.obra }, pesos);
+      const a = L.avisoTurma(d.data(), agora, { quem: base.quem != null ? base.quem : nomeDe(ator), turma: turma.get("nome"), tid, ...base, ...ctxDe[d.get("uid")] });
       if (a) itens.push([d, a]);
     }
   }
   if (!itens.length) return;
   const r = await enviar(itens);
-  logger.info("aviso da turma", { enviados: r.ok, removidos: r.mortos });
+  logger.info("aviso da turma", { ev: base.ev, enviados: r.ok, removidos: r.mortos });
+}
+const opcoesTurma = doc => ({ document: doc, region: REGIAO_FIRESTORE, retry: false });
+
+/* Mensagem nova: quem foi respondido recebe "respondeu você"; os outros, a mensagem (ou o comentário na obra). */
+exports.avisoTurma = onDocumentCreated(opcoesTurma("turmas/{tid}/msgs/{mid}"), async ev => {
+  const msg = ev.data && ev.data.data(); if (!msg || !msg.autor) return;
+  const tid = ev.params.tid;
+  let respAutor = null;
+  if (typeof msg.resp === "string" && msg.resp) {
+    const r = await db().collection("turmas").doc(tid).collection("msgs").doc(msg.resp).get();
+    respAutor = r.exists ? r.get("autor") : null;
+  }
+  const evento = typeof msg.x === "number" && typeof msg.y === "number" ? "pin" : "msg";
+  await avisarTurma(tid, msg.autor, uid => ({ ev: uid === respAutor ? "resp" : evento }), { obra: msg.obra, txt: L.textoMsg(msg), ev: evento });
+});
+
+/* Reação nova numa mensagem: avisa quem escreveu. */
+exports.reacaoTurma = onDocumentUpdated(opcoesTurma("turmas/{tid}/msgs/{mid}"), async ev => {
+  const antes = ev.data.before.data() || {}, depois = ev.data.after.data() || {};
+  const autor = depois.autor; if (!autor) return;
+  for (const [uid, r] of L.novosValores(antes.reac, depois.reac)) {
+    if (uid === autor) continue;
+    await avisarTurma(ev.params.tid, uid, alvo => alvo === autor ? {} : null,
+      { ev: "reacao", obra: depois.obra, txt: L.textoMsg(depois), emoji: L.emojiReacao(r) });
+  }
+});
+
+/* Veredito novo ou trocado: avisa os outros membros. */
+exports.votoTurma = onDocumentWritten(opcoesTurma("turmas/{tid}/vereditos/{obra}"), async ev => {
+  const antes = ev.data.before.exists ? ev.data.before.data() : {}, depois = ev.data.after.exists ? ev.data.after.data() : null;
+  if (!depois) return;
+  for (const [uid, op] of L.novosValores(antes.votos, depois.votos))
+    await avisarTurma(ev.params.tid, uid, () => ({}), { ev: "voto", obra: ev.params.obra, emoji: L.emojiVeredito(op) });
+});
+
+/* Gente nova na turma: avisa quem já estava (não avisa a criação da própria turma). */
+exports.entrouTurma = onDocumentCreated(opcoesTurma("turmas/{tid}/membros/{uid}"), async ev => {
+  const m = ev.data && ev.data.data(); if (!m) return;
+  const turma = await db().collection("turmas").doc(ev.params.tid).get();
+  if (!turma.exists || turma.get("dono") === ev.params.uid) return;
+  await avisarTurma(ev.params.tid, ev.params.uid, () => ({}), { ev: "entrou", quem: String(m.nome || "Alguém") });
 });
 
 /* ---------- cadastro para a ferramenta de e-mail (Brevo) ---------- */
