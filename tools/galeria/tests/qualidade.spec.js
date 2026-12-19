@@ -251,3 +251,20 @@ test.describe("aberto como app (Play Store)", () => {
     await expect(page.locator("html")).not.toHaveClass(/\bapp-instalado\b/);
   });
 });
+
+test.describe("diagnóstico do app Android nos Ajustes", () => {
+  test("aberto por um app: mostra o pacote e o modo", async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem("gb-app-pacote", "phastgroup.galeriadebolso"));
+    await visitante(page);
+    await page.goto("./#ajustes");
+    await page.waitForLoadState("networkidle");
+    // aqui a página abre como navegador comum (sem tela cheia), então o diagnóstico mostra a barra
+    await expect(page.locator("#app-info")).toHaveText(/phastgroup\.galeriadebolso · com a barra do navegador/);
+  });
+  test("no navegador comum não aparece", async ({ page }) => {
+    await visitante(page);
+    await page.goto("./#ajustes");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("#app-info")).toBeHidden();
+  });
+});
