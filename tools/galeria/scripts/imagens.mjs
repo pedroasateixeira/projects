@@ -132,7 +132,8 @@ export async function gerar(buf, id, logo, recorte) {
   const w480 = await base.clone().resize({ width: 480, withoutEnlargement: true }).webp({ quality: 74, effort: 5 }).toBuffer();
   const w1200 = await base.clone().resize({ width: 1200, height: 1500, fit: "inside", withoutEnlargement: true }).webp({ quality: 76, effort: 5 }).toBuffer();
   // prévia de link: obra inteira (sem cortar a pintura) sobre o Bege, com a marca à direita
-  const obra = await base.clone().resize({ width: 900, height: 550, fit: "inside" }).toBuffer({ resolveWithObject: true });
+  // png explícito: com recorte, a base vem de pixels crus, e o composite não lê esse formato
+  const obra = await base.clone().resize({ width: 900, height: 550, fit: "inside" }).png().toBuffer({ resolveWithObject: true });
   const camadas = [{ input: obra.data, left: 40 + Math.round((900 - obra.info.width) / 2), top: Math.round((630 - obra.info.height) / 2) }];
   if (logo) camadas.push({ input: logo.data, left: 940 + Math.round((260 - logo.info.width) / 2), top: Math.round((630 - logo.info.height) / 2) });
   const og = await sharp({ create: { width: 1200, height: 630, channels: 3, background: BEGE } }).composite(camadas).jpeg({ quality: 80, mozjpeg: true }).toBuffer();
