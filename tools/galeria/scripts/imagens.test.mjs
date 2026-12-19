@@ -42,12 +42,13 @@ test("recorte em frações vira área em pixels, sem passar da borda", () => {
   assert.throws(() => areaRecorte([0, 0, 1.2, 1], 100, 100));
 });
 
-test("obras novas: cf, recorte e desde bem formados", () => {
+test("obras novas: cf, recorte, desde e fotografo bem formados", () => {
   const { WORKS } = carregarAcervo();
   for (const w of WORKS) {
     if (w.cf) assert.match(w.cf, /^(File:)?[^|#<>[\]{}]+\.(jpe?g|png|tiff?|webp)$/i, w.id);
     if (w.recorte) assert.doesNotThrow(() => areaRecorte(w.recorte, 1000, 1000), w.id);
     if (w.desde) assert.match(w.desde, /^\d{4}-\d{2}-\d{2}$/, w.id);
+    if ("fotografo" in w) assert.ok(typeof w.fotografo === "string" && w.fotografo.trim(), w.id);
   }
 });
 

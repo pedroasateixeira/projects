@@ -1364,7 +1364,7 @@ Object.assign(ARTISTS,{
 });
 WORKS.push(
 // ---------------- GRÉCIA E ROMA ----------------
-{id:"anfora-dipilo", t:"Ânfora do Dípilo", a:"mestre-dipilo", y:"c. 760–750 a.C.", yr:-755, p:"grecia-roma", desde:"2026-12-20", cf:"Dipylon amphora close front.jpg", recorte:[0.15,0,0.68,0.97],
+{id:"anfora-dipilo", t:"Ânfora do Dípilo", a:"mestre-dipilo", y:"c. 760–750 a.C.", yr:-755, p:"grecia-roma", desde:"2026-12-20", cf:"Dipylon amphora close front.jpg", recorte:[0.15,0,0.68,0.97], fotografo:"inyucho (Flickr)",
  tech:"Cerâmica pintada (estilo geométrico)", mus:"Museu Arqueológico Nacional", city:"Atenas", th:"religião", wiki:"Dipylon Amphora", ar:0.53,
  pal:["#5a2c22","#dddade","#805c4c","#a18075","#c58b65"],
  about:"Um vaso de mais de um metro e meio que marcava o túmulo de uma mulher em Atenas. Entre as alças, a morta aparece deitada, cercada por pessoas de luto; o resto do vaso é coberto de faixas geométricas.",

@@ -11,8 +11,9 @@
  * Roda no GitHub Actions (workflow "Galeria · imagens"); o Wikimedia não é acessível
  * em todo lugar. Obras já processadas são puladas: rodar de novo só busca as novas.
  *
- * Campos opcionais da obra: cf (arquivo do Commons escolhido à mão, sem busca) e recorte
- * ([esquerda, topo, largura, altura] em frações, para enquadrar a pintura na foto).
+ * Campos opcionais da obra: cf (arquivo do Commons escolhido à mão, sem busca), recorte
+ * ([esquerda, topo, largura, altura] em frações, para enquadrar a pintura na foto) e fotografo
+ * (autor da foto, para o crédito, quando o Commons lista só o artista da obra, como em fotos de vasos).
  *
  * Uso: node scripts/imagens.mjs [--forcar] [--so=id1,id2] [--limite=N] [--minutos=N]
  * --minutos: para de começar obras novas depois desse tempo e grava o que já fez
@@ -173,7 +174,7 @@ async function principal() {
 
   const so = args.so ? new Set(String(args.so).split(",")) : null;
   // refaz também as obras cujo arquivo escolhido (cf) ou recorte mudou desde a última rodada
-  const mudou = w => { const o = ind.obras[w.id]; return !o || (w.cf && o.arquivo !== arquivoEscolhido(w)) || JSON.stringify(w.recorte || null) !== JSON.stringify(o.recorte || null); };
+  const mudou = w => { const o = ind.obras[w.id]; return !o || (w.cf && o.arquivo !== arquivoEscolhido(w)) || JSON.stringify(w.recorte || null) !== JSON.stringify(o.recorte || null) || (w.fotografo || null) !== (o.fotografo || null); };
   let fila = WORKS.filter(w => !w.rights && (!so || so.has(w.id)) && (args.forcar || so || mudou(w)));
   if (args.limite) fila = fila.slice(0, Number(args.limite));
   const rel = { novas: [], puladas: [], erros: [] };
@@ -198,6 +199,7 @@ async function principal() {
         if (!/^image\/(jpeg|png|tiff|webp)/.test(i.mime || "image/jpeg")) { motivos.push(`formato ${i.mime}: ${t}`); continue; }
         const l = licenca(i.extmetadata);
         if (!l.ok) { motivos.push(`${l.motivo}: ${t}`); continue; }
+        if (w.fotografo) Object.assign(l, { autor: w.fotografo, atribuicao: true });   // o crédito vai para quem fotografou
         titulo = t; info = i; lic = l; break;
       }
       if (!info) {
@@ -208,7 +210,7 @@ async function principal() {
       const buf = await pedir(url, "bin");
       if (!buf) throw new Error("download falhou");
       const img = await gerar(buf, w.id, logo, w.recorte);
-      ind.obras[w.id] = { ...img, arquivo: titulo, pagina: info.descriptionurl, licenca: lic.nome, autor: lic.autor, url_licenca: lic.url_lic, credito: credito(lic), ...(w.recorte ? { recorte: w.recorte } : {}) };
+      ind.obras[w.id] = { ...img, arquivo: titulo, pagina: info.descriptionurl, licenca: lic.nome, autor: lic.autor, url_licenca: lic.url_lic, credito: credito(lic), ...(w.recorte ? { recorte: w.recorte } : {}), ...(w.fotografo ? { fotografo: w.fotografo } : {}) };
       delete ind.puladas[w.id];
       rel.novas.push(w.id);
       console.log(`✓ ${w.id} (${lic.nome})`);
