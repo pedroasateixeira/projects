@@ -180,6 +180,27 @@
    "url_licenca": null,
    "credito": "William Blake · Domínio público · Wikimedia Commons"
   },
+  "anfora-dipilo": {
+   "w": 789,
+   "h": 1500,
+   "v": "9b2743ae",
+   "orig": {
+    "w": 1306,
+    "h": 2483
+   },
+   "arquivo": "File:Dipylon amphora close front.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Dipylon_amphora_close_front.jpg",
+   "licenca": "CC BY 2.0",
+   "autor": "Dipylon Master",
+   "url_licenca": "https://creativecommons.org/licenses/by/2.0",
+   "credito": "Dipylon Master · CC BY 2.0 · Wikimedia Commons",
+   "recorte": [
+    0.15,
+    0,
+    0.68,
+    0.97
+   ]
+  },
   "angelus-millet": {
    "w": 1200,
    "h": 998,
@@ -539,6 +560,27 @@
    "autor": "Ambrogio Lorenzetti",
    "url_licenca": null,
    "credito": "Ambrogio Lorenzetti · Domínio público · Wikimedia Commons"
+  },
+  "bom-pastor": {
+   "w": 1200,
+   "h": 651,
+   "v": "c45de92f",
+   "orig": {
+    "w": 1843,
+    "h": 1000
+   },
+   "arquivo": "File:Ravenna — The Good Shepherd mosaic.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ravenna_%E2%80%94_The_Good_Shepherd_mosaic.jpg",
+   "licenca": "CC0",
+   "autor": "Gsimonov",
+   "url_licenca": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credito": "Gsimonov · CC0 · Wikimedia Commons",
+   "recorte": [
+    0.02,
+    0.28,
+    0.96,
+    0.7
+   ]
   },
   "branco-sobre-branco": {
    "w": 1200,
@@ -2325,6 +2367,27 @@
    "url_licenca": null,
    "credito": "Jean-Antoine Watteau · Domínio público · Wikimedia Commons"
   },
+  "pessegos-herculano": {
+   "w": 1200,
+   "h": 1057,
+   "v": "cda81fa1",
+   "orig": {
+    "w": 1690,
+    "h": 1488
+   },
+   "arquivo": "File:Still life with peaches and a half-filled glass pitcher of water, from Herculanueum, ca. 50 AD, Naples National Archaeological Museum (14822672466).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Still_life_with_peaches_and_a_half-filled_glass_pitcher_of_water,_from_Herculanueum,_ca._50_AD,_Naples_National_Archaeological_Museum_(14822672466).jpg",
+   "licenca": "CC BY-SA 2.0",
+   "autor": "Carole Raddato from FRANKFURT, Germany",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0",
+   "credito": "Carole Raddato from FRANKFURT, Germany · CC BY-SA 2.0 · Wikimedia Commons",
+   "recorte": [
+    0,
+    0,
+    0.88,
+    1
+   ]
+  },
   "pierrot-gilles": {
    "w": 1200,
    "h": 1428,
@@ -2624,6 +2687,27 @@
    "autor": "J. M. W. Turner",
    "url_licenca": null,
    "credito": "J. M. W. Turner · Domínio público · Wikimedia Commons"
+  },
+  "teodora": {
+   "w": 1200,
+   "h": 835,
+   "v": "c0425b63",
+   "orig": {
+    "w": 1728,
+    "h": 1203
+   },
+   "arquivo": "File:Mosaic of Theodora - San Vitale - Ravenna 2016.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Theodora_-_San_Vitale_-_Ravenna_2016.jpg",
+   "licenca": "CC BY-SA 4.0",
+   "autor": "José Luiz",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credito": "José Luiz · CC BY-SA 4.0 · Wikimedia Commons",
+   "recorte": [
+    0.1,
+    0.06,
+    0.9,
+    0.94
+   ]
   },
   "terencio-neo": {
    "w": 1200,
