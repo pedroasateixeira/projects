@@ -210,6 +210,21 @@
    "url_licenca": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "credito": "Gleb Simonov · CC0 · Wikimedia Commons"
   },
+  "aquiles-ajax": {
+   "w": 1200,
+   "h": 945,
+   "v": "4b86dd24",
+   "orig": {
+    "w": 1920,
+    "h": 1512
+   },
+   "arquivo": "File:Exekias, anfora con achille e aiace che giocano a dai, castore e polluce, da vulci, 540-30 ac ca. 03.JPG",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exekias,_anfora_con_achille_e_aiace_che_giocano_a_dai,_castore_e_polluce,_da_vulci,_540-30_ac_ca._03.JPG",
+   "licenca": "CC BY-SA 3.0",
+   "autor": "Sailko",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credito": "Sailko · CC BY-SA 3.0 · Wikimedia Commons"
+  },
   "arte-pintura": {
    "w": 1200,
    "h": 1426,
@@ -449,6 +464,21 @@
    "autor": "Halley Pacheco de Oliveira",
    "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0",
    "credito": "Halley Pacheco de Oliveira · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  "beato-morgan": {
+   "w": 1051,
+   "h": 1500,
+   "v": "ee2fc9ee",
+   "orig": {
+    "w": 1282,
+    "h": 1829
+   },
+   "arquivo": "File:B Pierpont 112.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:B_Pierpont_112.jpg",
+   "licenca": "Domínio público",
+   "autor": "Maius",
+   "url_licenca": null,
+   "credito": "Maius · Domínio público · Wikimedia Commons"
   },
   "blue-boy": {
    "w": 872,
@@ -855,6 +885,21 @@
    "url_licenca": null,
    "credito": "User Sommerstoffel on de.wikipedia · Domínio público · Wikimedia Commons"
   },
+  "cratera-eufronio": {
+   "w": 1200,
+   "h": 1226,
+   "v": "a307c5d0",
+   "orig": {
+    "w": 1812,
+    "h": 1852
+   },
+   "arquivo": "File:Eufronio, cratere modellato da euxitheos con morte di sarpedone, 520-510 ac ca., dalla necropoli di greppe sant'angelo 01.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Eufronio,_cratere_modellato_da_euxitheos_con_morte_di_sarpedone,_520-510_ac_ca.,_dalla_necropoli_di_greppe_sant%27angelo_01.jpg",
+   "licenca": "CC BY 3.0",
+   "autor": "Sailko",
+   "url_licenca": "https://creativecommons.org/licenses/by/3.0",
+   "credito": "Sailko · CC BY 3.0 · Wikimedia Commons"
+  },
   "criacao-adao": {
    "w": 1200,
    "h": 544,
@@ -1035,6 +1080,21 @@
    "url_licenca": null,
    "credito": "Raphael · Domínio público · Wikimedia Commons"
   },
+  "evangelhos-lindisfarne": {
+   "w": 1057,
+   "h": 1500,
+   "v": "4c7ac999",
+   "orig": {
+    "w": 1266,
+    "h": 1797
+   },
+   "arquivo": "File:LindisfarneFol27rIncipitMatt.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:LindisfarneFol27rIncipitMatt.jpg",
+   "licenca": "Domínio público",
+   "autor": "Eadfrith of Lindisfarne (presumed)",
+   "url_licenca": null,
+   "credito": "Eadfrith of Lindisfarne (presumed) · Domínio público · Wikimedia Commons"
+  },
   "execucao-jane-grey": {
    "w": 1200,
    "h": 1003,
@@ -1109,6 +1169,21 @@
    "autor": "Piero della Francesca",
    "url_licenca": null,
    "credito": "Piero della Francesca · Domínio público · Wikimedia Commons"
+  },
+  "flora-estabia": {
+   "w": 1132,
+   "h": 1500,
+   "v": "0e72fc24",
+   "orig": {
+    "w": 1920,
+    "h": 2545
+   },
+   "arquivo": "File:Wall painting - Flora - Stabiae (villa di Arianna) - Napoli MAN 8834.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Wall_painting_-_Flora_-_Stabiae_(villa_di_Arianna)_-_Napoli_MAN_8834.jpg",
+   "licenca": "CC BY-SA 4.0",
+   "autor": "ArchaiOptix",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credito": "ArchaiOptix · CC BY-SA 4.0 · Wikimedia Commons"
   },
   "girassois-van-gogh": {
    "w": 1189,
@@ -1260,6 +1335,21 @@
    "url_licenca": null,
    "credito": "Hieronymus Bosch · Domínio público · Wikimedia Commons"
   },
+  "jardim-livia": {
+   "w": 1200,
+   "h": 801,
+   "v": "547e42aa",
+   "orig": {
+    "w": 1920,
+    "h": 1282
+   },
+   "arquivo": "File:Villa of Livia - Frescos - detail 005.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Villa_of_Livia_-_Frescos_-_detail_005.jpg",
+   "licenca": "CC0",
+   "autor": "Gleb Simonov",
+   "url_licenca": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credito": "Gleb Simonov · CC0 · Wikimedia Commons"
+  },
   "jogadores-cartas": {
    "w": 1200,
    "h": 984,
@@ -1334,6 +1424,21 @@
    "autor": "Jacques-Louis David",
    "url_licenca": null,
    "credito": "Jacques-Louis David · Domínio público · Wikimedia Commons"
+  },
+  "justiniano": {
+   "w": 1200,
+   "h": 973,
+   "v": "9cb6856d",
+   "orig": {
+    "w": 1920,
+    "h": 1557
+   },
+   "arquivo": "File:Mosaic of Justinian I - San Vitale - Ravenna 2016.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Justinian_I_-_San_Vitale_-_Ravenna_2016.jpg",
+   "licenca": "CC BY-SA 4.0",
+   "autor": "José Luiz",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credito": "José Luiz · CC BY-SA 4.0 · Wikimedia Commons"
   },
   "la-loge": {
    "w": 1200,
@@ -1454,6 +1559,21 @@
    "autor": "Rembrandt",
    "url_licenca": null,
    "credito": "Rembrandt · Domínio público · Wikimedia Commons"
+  },
+  "livro-kells": {
+   "w": 1081,
+   "h": 1500,
+   "v": "e680e7e3",
+   "orig": {
+    "w": 1123,
+    "h": 1558
+   },
+   "arquivo": "File:KellsFol034rChiRhoMonogram.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:KellsFol034rChiRhoMonogram.jpg",
+   "licenca": "Domínio público",
+   "autor": "",
+   "url_licenca": null,
+   "credito": "Domínio público · Wikimedia Commons"
   },
   "madame-recamier": {
    "w": 1200,
@@ -1770,6 +1890,36 @@
    "url_licenca": null,
    "credito": "Eugène Delacroix · Domínio público · Wikimedia Commons"
   },
+  "mosaico-alexandre": {
+   "w": 1200,
+   "h": 719,
+   "v": "4e902eae",
+   "orig": {
+    "w": 1920,
+    "h": 1150
+   },
+   "arquivo": "File:Battle of Issus mosaic - Museo Archeologico Nazionale - Naples 2013-05-16 16-25-06 BW.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Battle_of_Issus_mosaic_-_Museo_Archeologico_Nazionale_-_Naples_2013-05-16_16-25-06_BW.jpg",
+   "licenca": "Domínio público",
+   "autor": "Unknown author Unknown author",
+   "url_licenca": null,
+   "credito": "Domínio público · Wikimedia Commons"
+  },
+  "mosaico-zoe": {
+   "w": 1200,
+   "h": 1000,
+   "v": "edbb17f7",
+   "orig": {
+    "w": 1920,
+    "h": 1600
+   },
+   "arquivo": "File:Empress Zoe mosaic Hagia Sophia.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Empress_Zoe_mosaic_Hagia_Sophia.jpg",
+   "licenca": "Domínio público",
+   "autor": "Photographer: Myrabella",
+   "url_licenca": null,
+   "credito": "Photographer: Myrabella · Domínio público · Wikimedia Commons"
+  },
   "mr-mrs-andrews": {
    "w": 1200,
    "h": 696,
@@ -2085,6 +2235,36 @@
    "url_licenca": null,
    "credito": "Hans Holbein the Younger · Domínio público · Wikimedia Commons"
   },
+  "pantocrator-sinai": {
+   "w": 804,
+   "h": 1500,
+   "v": "a18b520e",
+   "orig": {
+    "w": 1920,
+    "h": 3582
+   },
+   "arquivo": "File:Spas vsederzhitel sinay.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg",
+   "licenca": "Domínio público",
+   "autor": "Unknown artist Unknown artist",
+   "url_licenca": null,
+   "credito": "Domínio público · Wikimedia Commons"
+  },
+  "pantocrator-taull": {
+   "w": 1125,
+   "h": 1500,
+   "v": "ee7874e3",
+   "orig": {
+    "w": 1704,
+    "h": 2272
+   },
+   "arquivo": "File:Pantocràtor de Taüll.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pantocr%C3%A0tor_de_Ta%C3%BCll.jpg",
+   "licenca": "Domínio público",
+   "autor": "Master of Taüll",
+   "url_licenca": null,
+   "credito": "Master of Taüll · Domínio público · Wikimedia Commons"
+  },
   "pastores-arcadia": {
    "w": 1200,
    "h": 856,
@@ -2310,6 +2490,21 @@
    "url_licenca": null,
    "credito": "Raphael · Domínio público · Wikimedia Commons"
   },
+  "retrato-faium": {
+   "w": 996,
+   "h": 1500,
+   "v": "5e4d0ca0",
+   "orig": {
+    "w": 1920,
+    "h": 2891
+   },
+   "arquivo": "File:Fayum portrait Met 09.181.2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fayum_portrait_Met_09.181.2.jpg",
+   "licenca": "Domínio público",
+   "autor": "",
+   "url_licenca": null,
+   "credito": "Domínio público · Wikimedia Commons"
+  },
   "ronda-noturna": {
    "w": 1200,
    "h": 976,
@@ -2385,6 +2580,36 @@
    "url_licenca": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "credito": "Anne-Louis Girodet · CC0 · Wikimedia Commons"
   },
+  "taca-dioniso": {
+   "w": 1200,
+   "h": 1134,
+   "v": "859e9a7d",
+   "orig": {
+    "w": 1920,
+    "h": 1815
+   },
+   "arquivo": "File:Exekias Dionysos Staatliche Antikensammlungen 2044 n2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exekias_Dionysos_Staatliche_Antikensammlungen_2044_n2.jpg",
+   "licenca": "Domínio público",
+   "autor": "Exekias",
+   "url_licenca": null,
+   "credito": "Exekias · Domínio público · Wikimedia Commons"
+  },
+  "tapecaria-bayeux": {
+   "w": 1200,
+   "h": 1046,
+   "v": "3043499a",
+   "orig": {
+    "w": 1920,
+    "h": 1673
+   },
+   "arquivo": "File:Bayeux Tapestry scene57 Harold death.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene57_Harold_death.jpg",
+   "licenca": "Domínio público",
+   "autor": "Myrabella",
+   "url_licenca": null,
+   "credito": "Myrabella · Domínio público · Wikimedia Commons"
+  },
   "temeraire": {
    "w": 1200,
    "h": 891,
@@ -2399,6 +2624,21 @@
    "autor": "J. M. W. Turner",
    "url_licenca": null,
    "credito": "J. M. W. Turner · Domínio público · Wikimedia Commons"
+  },
+  "terencio-neo": {
+   "w": 1200,
+   "h": 1336,
+   "v": "2eff3e7c",
+   "orig": {
+    "w": 1920,
+    "h": 2138
+   },
+   "arquivo": "File:Terentius Neo e la Moglie.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Terentius_Neo_e_la_Moglie.jpg",
+   "licenca": "Domínio público",
+   "autor": "Olivierw",
+   "url_licenca": null,
+   "credito": "Olivierw · Domínio público · Wikimedia Commons"
   },
   "terraco-cafe": {
    "w": 1200,
@@ -2444,6 +2684,21 @@
    "autor": "Michelangelo",
    "url_licenca": null,
    "credito": "Michelangelo · Domínio público · Wikimedia Commons"
+  },
+  "tondo-severiano": {
+   "w": 1200,
+   "h": 1199,
+   "v": "b1eb0b35",
+   "orig": {
+    "w": 1920,
+    "h": 1919
+   },
+   "arquivo": "File:Portrait of family of Septimius Severus - Altes Museum - Berlin - Germany 2017.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Portrait_of_family_of_Septimius_Severus_-_Altes_Museum_-_Berlin_-_Germany_2017.jpg",
+   "licenca": "Domínio público",
+   "autor": "anonymous",
+   "url_licenca": null,
+   "credito": "anonymous · Domínio público · Wikimedia Commons"
   },
   "trapaceiro-ouros": {
    "w": 1200,
@@ -2504,6 +2759,21 @@
    "autor": "Limbourg brothers",
    "url_licenca": null,
    "credito": "Limbourg brothers · Domínio público · Wikimedia Commons"
+  },
+  "tumulo-mergulhador": {
+   "w": 1200,
+   "h": 761,
+   "v": "550a4290",
+   "orig": {
+    "w": 1920,
+    "h": 1217
+   },
+   "arquivo": "File:The Diver, painting from the covering slab of the Tomb of the Diver, 470 BC, Paestum Archaeological Museum (cropped).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_Diver,_painting_from_the_covering_slab_of_the_Tomb_of_the_Diver,_470_BC,_Paestum_Archaeological_Museum_(cropped).jpg",
+   "licenca": "CC BY-SA 2.0",
+   "autor": "Carole Raddato",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0",
+   "credito": "Carole Raddato · CC BY-SA 2.0 · Wikimedia Commons"
   },
   "ultima-ceia": {
    "w": 1200,
@@ -2609,6 +2879,36 @@
    "autor": "Élisabeth Louise Vigée Le Brun",
    "url_licenca": null,
    "credito": "Élisabeth Louise Vigée Le Brun · Domínio público · Wikimedia Commons"
+  },
+  "vila-misterios": {
+   "w": 1200,
+   "h": 812,
+   "v": "db661974",
+   "orig": {
+    "w": 1920,
+    "h": 1299
+   },
+   "arquivo": "File:Villa dei Misteri IV-V - 1.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Villa_dei_Misteri_IV-V_-_1.jpg",
+   "licenca": "Domínio público",
+   "autor": "WolfgangRieger",
+   "url_licenca": null,
+   "credito": "WolfgangRieger · Domínio público · Wikimedia Commons"
+  },
+  "virgem-vladimir": {
+   "w": 1030,
+   "h": 1500,
+   "v": "58d00eb8",
+   "orig": {
+    "w": 1920,
+    "h": 2796
+   },
+   "arquivo": "File:Virgin of Vladimir.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Virgin_of_Vladimir.jpg",
+   "licenca": "Domínio público",
+   "autor": "Michel Bakni",
+   "url_licenca": null,
+   "credito": "Michel Bakni · Domínio público · Wikimedia Commons"
   },
   "visao-apos-sermao": {
    "w": 1200,
