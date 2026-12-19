@@ -17,7 +17,7 @@
   "maskableIconUrl": "https://galeriadebolso.com.br/icon-maskable.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": { "path": "./upload.jks", "alias": "galeria" },
-  "appVersionName": "1.0.0",
+  "appVersionName": "1.1.0",
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",

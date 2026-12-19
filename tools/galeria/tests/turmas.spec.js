@@ -93,7 +93,9 @@ test("frases prontas para todos; texto livre só para quem declarou 18 anos ou m
   await amiga.goto("./#turma");
   await amiga.locator('#turma-hoje [data-tp="conversa"]').click();
   await expect(amiga.locator("#conversa")).toBeVisible();
-  await expect(amiga.locator("#cv-row")).toBeHidden();                         // idade não declarada: só frases
+  await expect(amiga.locator("#cv-row")).toBeVisible();                        // a caixa de texto aparece mesmo sem idade declarada
+  await expect(amiga.locator("#cv-note")).toContainText("Na primeira mensagem, confirmamos");
+  await amiga.click("#cv-fr");
   await expect(amiga.locator("#cv-frases .cv-fr")).toHaveCount(15);
   await amiga.locator('[data-frase="que-cara"]').click();
   await expect(amiga.locator(".cm")).toHaveCount(1);
@@ -102,8 +104,9 @@ test("frases prontas para todos; texto livre só para quem declarou 18 anos ou m
   expect(m1).toMatchObject({ autor: "u7", frase: "que-cara", obra: await hoje(amiga) });
   expect(m1.texto).toBeUndefined();
 
-  // declara menos de 18: continua com as frases
-  await amiga.locator('#cv-note [data-cv="idade"]').click();
+  // escreve sem ter declarado: a idade é perguntada; com menos de 18, a mensagem não sai
+  await amiga.fill("#cv-in", "oi gente");
+  await amiga.press("#cv-in", "Enter");
   await expect(amiga.locator("#tidade")).toBeVisible();
   await amiga.click('#ti-form button[type="submit"]');
   await expect(amiga.locator("#ti-err")).toContainText("Escolha o mês e o ano");
@@ -114,18 +117,29 @@ test("frases prontas para todos; texto livre só para quem declarou 18 anos ou m
   await expect(amiga.locator("#tidade")).toBeHidden();
   await expect(amiga.locator("#cv-note")).toContainText("só para quem tem 18 anos ou mais");
   await expect(amiga.locator("#cv-row")).toBeHidden();
+  await expect(amiga.locator("#cv-frases")).toBeVisible();
+  await expect(amiga.locator(".cm")).toHaveCount(1);
   expect((await banco(amiga, "users/u7")).maior).toBe(false);
+  // quem errou a idade pode corrigir
+  await amiga.locator('#cv-note [data-cv="idade"]').click();
+  await expect(amiga.locator("#tidade")).toBeVisible();
+  await amiga.locator("#tidade [data-close]").click();
+  await expect(amiga.locator("#tidade")).toBeHidden();
 
-  // o dono declara 18+ e escreve
+  // o dono escreve, confirma 18+ e a mensagem sai sozinha
   await pessoa(page, "u1", "Pedro");
   await page.goto("./#turma");
   await page.locator('#turma-hoje [data-tp="conversa"]').click();
   await expect(page.locator(".cm")).toHaveCount(1);
   await expect(page.locator(".cm-n")).toHaveText("Marina");
-  await page.locator('#cv-note [data-cv="idade"]').click();
+  await page.fill("#cv-in", "  Repara no sorriso dela  ");
+  await page.press("#cv-in", "Enter");
+  await expect(page.locator("#tidade")).toBeVisible();
   await page.selectOption("#ti-mes", "12");
   await page.selectOption("#ti-ano", "1990");
   await page.click('#ti-form button[type="submit"]');
+  await expect(page.locator(".cm.mine .cm-t")).toHaveText("Repara no sorriso dela");
+  await expect(page.locator("#cv-in")).toHaveValue("");
   await expect(page.locator("#cv-row")).toBeVisible();
   await expect(page.locator("#cv-frases")).toBeHidden();
   expect((await banco(page, "users/u1")).maior).toBe(true);
@@ -133,12 +147,8 @@ test("frases prontas para todos; texto livre só para quem declarou 18 anos ou m
   await page.fill("#cv-in", "olha www.exemplo.com");
   await page.press("#cv-in", "Enter");
   await expect(page.locator(".toast")).toContainText("Links não são permitidos");
-  await expect(page.locator(".cm")).toHaveCount(1);
+  await expect(page.locator(".cm")).toHaveCount(2);
 
-  await page.fill("#cv-in", "  Repara no sorriso dela  ");
-  await page.press("#cv-in", "Enter");
-  await expect(page.locator(".cm.mine .cm-t")).toHaveText("Repara no sorriso dela");
-  await expect(page.locator("#cv-in")).toHaveValue("");
   await page.click("#cv-fr");                                                // frases também para quem escreve
   await expect(page.locator("#cv-frases")).toBeVisible();
   await page.locator('[data-frase="concordo"]').click();
@@ -514,6 +524,7 @@ test("turma para aula: épocas escolhidas, só frases prontas e configurações 
   await page.locator('#turma-hoje [data-tp="conversa"]').click();
   await expect(page.locator("#cv-row")).toBeHidden();
   await expect(page.locator("#cv-note")).toContainText("só frases prontas");
+  await expect(page.locator('#cv-note [data-cv="config"]')).toHaveText("Liberar mensagens livres");   // quem criou acha o atalho
   await page.locator('[data-frase="kkk"]').click();
   await expect(page.locator(".cm")).toHaveCount(1);
   const [m] = Object.values(await colecao(page, `turmas/${tid}/msgs`));

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gb_widget_rotulo">OBRA DO DIA</string>
+    <string name="gb_widget_sabia">VOCÊ SABIA?</string>
+    <string name="gb_widget_sens">Toque para ver</string>
+    <string name="gb_widget_img">Obra do dia</string>
+    <string name="gb_widget_quadro_nome">Obra do dia: quadro</string>
+    <string name="gb_widget_plaqueta_nome">Obra do dia: plaqueta</string>
+    <string name="gb_widget_curiosidade_nome">Obra do dia: curiosidade</string>
+    <string name="gb_widget_quadro_desc">A obra do dia ocupando o widget, com o título.</string>
+    <string name="gb_widget_plaqueta_desc">A obra e a plaqueta de museu: título, artista e data.</string>
+    <string name="gb_widget_curiosidade_desc">Uma curiosidade da obra do dia, para ler num relance.</string>
+</resources>

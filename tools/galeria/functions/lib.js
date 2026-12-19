@@ -14,8 +14,11 @@ function acervo() {
   if (!dir) throw new Error("acervo não encontrado (rode npm run copiar-acervo)");
   const ler = f => fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), "utf8") : "";
   const ctx = vm.createContext({});
-  vm.runInContext([ler("data.js"), ler("imagens.js") || "const OWN_IMG={};", ler("daily.js"), ler("avisos.js"),
-    ";this.__a={WORKS,ARTISTS,PERIODS,OWN_IMG,dayNum,workForDay,AVISOS:typeof AVISOS!=='undefined'?AVISOS:null};"].join("\n"), ctx);
+  // frases prontas, reações e vereditos das turmas: o trecho de turmas.js que só tem as listas
+  const t = ler("turmas.js"), i = t.indexOf("const FRASES="), j = t.indexOf("const MAX_TURMAS");
+  const listas = i >= 0 && j > i ? t.slice(i, j) : "const FRASES=[],REACOES=[],VEREDITOS=[];";
+  vm.runInContext([ler("data.js"), ler("imagens.js") || "const OWN_IMG={};", ler("daily.js"), ler("avisos.js"), listas,
+    ";this.__a={WORKS,ARTISTS,PERIODS,SENSITIVE,OWN_IMG,dayNum,workForDay,AVISOS:typeof AVISOS!=='undefined'?AVISOS:null,FRASES,REACOES,VEREDITOS};"].join("\n"), ctx);
   return (ACERVO = ctx.__a);
 }
 
@@ -91,9 +94,10 @@ function validarAbriu(b) {
 }
 /* O FCM só aceita textos. */
 function paraFcm(m, extra = {}) {
-  const { OWN_IMG } = acervo();
+  const { OWN_IMG, SENSITIVE } = acervo();
   const d = { title: m.title, body: m.body, url: m.url, tag: m.tag, obra: m.obra, modelo: m.id, ...extra };
-  if (m.tipo !== "turma" && OWN_IMG && OWN_IMG[m.obra]) d.image = `img/obras/og/${m.obra}.jpg`;
+  // a obra do dia vai como imagem grande; obras com nudez não aparecem na tela de bloqueio
+  if (m.tipo !== "turma" && OWN_IMG && OWN_IMG[m.obra] && !(SENSITIVE && SENSITIVE.has(m.obra))) d.image = `img/obras/og/${m.obra}.jpg`;
   return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, String(v)]));
 }
 const enviadosHoje = (d, hoje) => d.enviados && d.enviados.dia === hoje ? (d.enviados.tipos || []) : [];
@@ -104,27 +108,42 @@ function avisoAgora(d, agora, pesos = {}, rand = Math.random) {
   const hoje = diaNoFuso(agora, d.fuso), hora = local(agora, d.fuso).hora;
   const ultimaVisita = Number.isInteger(d.ultimaVisita) ? d.ultimaVisita : null, env = enviadosHoje(d, hoje);
   const tipo = AVISOS.plano({ hoje, hora, horaEscolhida: d.hora, ultimaVisita, enviados: env,
-    despedida: d.despedida != null && d.despedida > (ultimaVisita ?? -1), s: d.s, menor: d.menor === true,
-    resgate: d.resgate, exata: true });
+    s: d.s, menor: d.menor === true, resgate: d.resgate, exata: true });
   if (!tipo) return null;
   const m = AVISOS.escolher(tipo, { n: hoje, s: d.s || 0, k: ultimaVisita == null ? 1 : hoje - ultimaVisita, h: hora,
     epoca: d.epoca || null, menor: d.menor === true }, { pesos, ultimo: d.ultimo || null, rand });
   if (!m) return null;
   const mudanca = { enviados: { dia: hoje, tipos: [...env, tipo] }, ultimo: m.id };
-  if (tipo === "despedida") mudanca.despedida = hoje;
   return { tipo, modelo: m.id, dados: paraFcm(m), mudanca };
 }
-/* Alguém comentou na turma: aviso para um aparelho de outro membro, se cabe no dia. */
-function avisoTurma(d, agora, { quem, turma, obra }, pesos = {}, rand = Math.random) {
+/* Texto curto de uma mensagem da turma (texto livre ou frase pronta), para mostrar no aviso. */
+function textoMsg(msg) {
+  if (!msg) return "";
+  const { FRASES } = acervo();
+  const f = msg.frase && (FRASES || []).find(x => x.id === msg.frase);
+  const t = String(msg.texto || (f && f.t) || "").replace(/\s+/g, " ").trim();
+  return t.length > 100 ? t.slice(0, 99).replace(/\s+\S*$/, "") + "…" : t;
+}
+const emojiReacao = id => ((acervo().REACOES || []).find(r => r.id === id) || {}).e || "";
+const emojiVeredito = id => ((acervo().VEREDITOS || []).find(v => v.id === id) || {}).e || "";
+/* Uma interação na turma: aviso para um aparelho de outro membro (d = documento avisos/{id}).
+   ev: msg | resp | pin | reacao | voto | entrou. Não conta no limite do dia. */
+function avisoTurma(d, agora, { quem, turma, tid, obra, ev = "msg", txt = "", emoji = "" }, pesos = {}, rand = Math.random) {
   const { AVISOS, WORKS } = acervo();
   if (!d.fuso || !fusoValido(d.fuso)) return null;
-  const hoje = diaNoFuso(agora, d.fuso), env = enviadosHoje(d, hoje);
-  if (!AVISOS.podeTurma({ turma: d.turma, enviados: env, ultimaVisita: d.ultimaVisita, hoje })) return null;
-  const w = WORKS.find(x => x.id === obra);
-  const m = AVISOS.escolher("turma", { n: hoje, w, quem: String(quem || "Alguém").slice(0, 40), turma: String(turma || "").slice(0, 40),
-    menor: d.menor === true }, { pesos, ultimo: d.ultimo || null, rand });
+  if (!AVISOS.podeTurma({ turma: d.turma })) return null;
+  const hoje = diaNoFuso(agora, d.fuso), w = WORKS.find(x => x.id === obra);
+  const m = AVISOS.escolher("turma", { n: hoje, w, ev, txt: String(txt || "").slice(0, 100), emoji: String(emoji || "").slice(0, 8),
+    tid: /^[A-Za-z0-9_-]{1,64}$/.test(tid || "") ? tid : "",
+    quem: String(quem || "Alguém").slice(0, 40), turma: String(turma || "").slice(0, 40), menor: d.menor === true }, { pesos, rand });
   if (!m) return null;
-  return { tipo: "turma", modelo: m.id, dados: paraFcm(m), mudanca: { enviados: { dia: hoje, tipos: [...env, "turma"] }, ultimo: m.id } };
+  return { tipo: "turma", modelo: m.id, dados: paraFcm(m), mudanca: { ultimaTurma: agora } };
+}
+
+/* Quem mudou de reação ou de voto entre duas versões de um mapa {uid: valor}: [[uid, valor novo]]. */
+function novosValores(antes, depois) {
+  const a = antes || {}, d = depois || {};
+  return Object.entries(d).filter(([uid, v]) => typeof v === "string" && v && a[uid] !== v);
 }
 
 /* Erros de envio que significam "este aparelho não recebe mais": o token é apagado. */
@@ -162,4 +181,4 @@ function limparErro(b, ua) {
   return { mensagem: msg, pilha: s(b.s, 4000), tela, versao: s(b.v, 20), navegador: s(ua, 200) };
 }
 
-module.exports = { validarVisita, validarAbriu, paraFcm, avisoAgora, avisoTurma, acervo, fusoValido, local, diaNoFuso, avisoDoDia, validarRegistro, idDoToken, TOKEN_MORTO, acaoBrevo, contatoBrevo, limparErro };
+module.exports = { novosValores, textoMsg, emojiReacao, emojiVeredito, validarVisita, validarAbriu, paraFcm, avisoAgora, avisoTurma, acervo, fusoValido, local, diaNoFuso, avisoDoDia, validarRegistro, idDoToken, TOKEN_MORTO, acaoBrevo, contatoBrevo, limparErro };

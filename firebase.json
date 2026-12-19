@@ -7,6 +7,8 @@
     "trailingSlash": false,
     "rewrites": [
       { "source": "/api/registrarAviso", "function": { "functionId": "registrarAviso", "region": "southamerica-east1" } },
+      { "source": "/api/visita", "function": { "functionId": "visita", "region": "southamerica-east1" } },
+      { "source": "/api/abriuAviso", "function": { "functionId": "abriuAviso", "region": "southamerica-east1" } },
       { "source": "/api/registrarErro", "function": { "functionId": "registrarErro", "region": "southamerica-east1" } }
     ],
     "headers": [

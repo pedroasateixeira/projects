@@ -15,7 +15,8 @@ let semente = 1; const rand = () => (semente = (semente * 16807) % 2147483647) /
 test("toda mensagem fica bem escrita com qualquer obra", () => {
   const tipos = [...new Set(A.MODELOS.map(m => m.tipo))];
   for (const w of W) for (const tipo of tipos) for (const s of [0, 2, 6, 29]) for (const m of A.MODELOS.filter(x => x.tipo === tipo)) {
-    const c = { w, s, k: 9, h: 8, epoca: w.p, quem: "Marina", turma: "Família", menor: false };
+    const c = { w, s, k: 9, h: 8, epoca: w.p, quem: "Marina", turma: "Família", tid: "t1", menor: false,
+      ev: { "t-msg": "msg", "t-resp": "resp", "t-pin": "pin", "t-reacao": "reacao", "t-voto": "voto", "t-entrou": "entrou" }[m.id], txt: s % 2 ? "Repara no sorriso dela" : "", emoji: s % 2 ? "😂" : "" };
     const r = A.escolher(tipo, c, { pesos: Object.fromEntries(A.MODELOS.map(x => [x.id, x.id === m.id ? 1e6 : 0.0001])), rand });
     assert.ok(r, tipo);
     for (const txt of [r.title, r.body]) {
@@ -47,29 +48,27 @@ test("quando avisar", () => {
   const base = { hoje: 100, horaEscolhida: 8, ultimaVisita: 99, s: 5, exata: true, enviados: [] };
   assert.equal(A.plano({ ...base, hora: 8 }), "principal");
   assert.equal(A.plano({ ...base, hora: 9 }), null);
-  assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: 100 }), null, "já abriu hoje");
+  assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: 100 }), "principal", "já abriu hoje: recebe a obra do dia mesmo assim");
   assert.equal(A.plano({ ...base, hora: 21, enviados: ["principal"] }), "resgate");
   assert.equal(A.plano({ ...base, hora: 21, enviados: ["principal"], s: 1 }), null, "sem sequência para salvar");
   assert.equal(A.plano({ ...base, hora: 21, enviados: ["principal"], resgate: false }), null, "resgate desligado");
-  assert.equal(A.plano({ ...base, hora: 21, enviados: ["principal", "turma"] }), null, "no máximo 2 por dia");
+  assert.equal(A.plano({ ...base, hora: 21, enviados: ["principal", "turma"] }), "resgate", "aviso da turma não conta no limite");
+  assert.equal(A.plano({ ...base, hora: 21, horaEscolhida: 8, enviados: ["principal", "resgate"] }), null, "no máximo 2 do dia");
   assert.equal(A.plano({ ...base, hora: 21, enviados: ["principal"], ultimaVisita: 97 }), null, "a sequência já acabou");
   assert.equal(A.plano({ ...base, hora: 21, horaEscolhida: 21 }), "principal", "quem escolheu 21h recebe só o principal");
   assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: 96 }), "volta");
-  assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: 92, hoje: 101 }), null, "uma semana fora: dia sim, dia não");
+  assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: 92, hoje: 101 }), "volta", "uma semana fora: continua todo dia");
   assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: 93, hoje: 102 }), "volta");
-  assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: 86 }), "despedida");
-  assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: 86, despedida: true }), null, "depois da despedida, silêncio");
+  assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: 40 }), "volta", "os avisos não param sozinhos");
   assert.equal(A.plano({ ...base, hora: 8, ultimaVisita: null }), "principal", "registro antigo, sem visita");
   // no aparelho o navegador acorda quando quer: vale "depois da hora"
   assert.equal(A.plano({ ...base, exata: false, hora: 13 }), "principal");
   assert.equal(A.plano({ ...base, exata: false, hora: 22, enviados: ["principal"] }), "resgate");
 });
 
-test("turma respeita o limite do dia e quem já abriu", () => {
-  assert.equal(A.podeTurma({ hoje: 5, ultimaVisita: 4, enviados: ["principal"] }), true);
-  assert.equal(A.podeTurma({ hoje: 5, ultimaVisita: 5, enviados: [] }), false);
-  assert.equal(A.podeTurma({ hoje: 5, ultimaVisita: 4, enviados: ["principal", "resgate"] }), false);
-  assert.equal(A.podeTurma({ hoje: 5, ultimaVisita: 4, enviados: [], turma: false }), false);
+test("turma: toda interação avisa, enquanto o aviso da turma estiver ligado", () => {
+  assert.equal(A.podeTurma({ hoje: 5, ultimaVisita: 5, enviados: ["principal", "resgate", "turma"] }), true);
+  assert.equal(A.podeTurma({ turma: false }), false);
 });
 
 test("pesos: mais aberta pesa mais; pouco testada continua no jogo", () => {
