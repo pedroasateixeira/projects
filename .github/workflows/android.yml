@@ -2,10 +2,14 @@
 # Dois usos, escolhidos ao rodar à mão na aba Actions:
 #  1) "gerar-chave": cria a chave de envio (uma vez só), cifrada com o segredo ANDROID_SENHA.
 #  2) "construir": gera o arquivo .aab assinado e o publica em um Release do GitHub para baixar.
+# Em pull request que mexe no app Android, só constrói (para achar erro antes), sem publicar nada.
+# Os widgets (android/widget) entram no projeto gerado pelo Bubblewrap antes do Gradle.
 # Segredo necessário (Settings → Secrets and variables → Actions): ANDROID_SENHA (uma senha forte que você inventa).
 name: Android · app da Play Store
 
 on:
+  pull_request:
+    paths: ["android/**", ".github/workflows/android.yml"]
   workflow_dispatch:
     inputs:
       acao:
@@ -46,7 +50,7 @@ jobs:
           git push
 
       - name: Instalar partes do Android SDK (já vem no executor do GitHub)
-        if: inputs.acao == 'construir'
+        if: inputs.acao == 'construir' || github.event_name == 'pull_request'
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
@@ -55,7 +59,7 @@ jobs:
           ls "$ANDROID_HOME"
 
       - name: Instalar o Bubblewrap
-        if: inputs.acao == 'construir'
+        if: inputs.acao == 'construir' || github.event_name == 'pull_request'
         run: |
           npm i -g @bubblewrap/cli
           mkdir -p ~/.bubblewrap
@@ -65,7 +69,7 @@ jobs:
           printf 'org.gradle.warning.mode=none\norg.gradle.logging.level=quiet\norg.gradle.console=plain\n' > ~/.gradle/gradle.properties
 
       - name: Construir o app
-        if: inputs.acao == 'construir'
+        if: inputs.acao == 'construir' || github.event_name == 'pull_request'
         working-directory: android
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_SENHA }}
@@ -75,8 +79,9 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA -in upload.jks.enc -out upload.jks
           jq --argjson v "${{ github.run_number }}" '.appVersionCode=$v' twa-manifest.json > t.json && mv t.json twa-manifest.json
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          python3 widget/instalar.py
           chmod +x gradlew
-          ./gradlew --console=plain -q assembleRelease bundleRelease > /tmp/gradle.log 2>&1 || { tail -60 /tmp/gradle.log; true; }
+          ./gradlew --console=plain -q assembleRelease bundleRelease > /tmp/gradle.log 2>&1 || { tail -80 /tmp/gradle.log; true; }
           bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
           ls -la *.aab *.apk
           echo "### Impressão digital SHA-256 da chave de envio" >> "$GITHUB_STEP_SUMMARY"

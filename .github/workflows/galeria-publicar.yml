@@ -116,6 +116,10 @@ jobs:
           [ -d tools/galeria/functions/node_modules ] || (cd tools/galeria/functions && npm ci --omit=dev --no-audit --no-fund)
           npx -y $FIREBASE_TOOLS deploy --only functions:galeria --project $PROJETO --non-interactive --force
 
+      - name: Dados dos widgets do app Android (a obra de cada dia)
+        if: env.TEM_CHAVE == 'true'
+        run: node tools/galeria/scripts/widget.mjs
+
       - name: Site com ou sem o servidor
         env:
           RESULTADO: ${{ steps.funcoes.outcome }}

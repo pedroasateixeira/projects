@@ -4,3 +4,6 @@ android/*.apk
 android/app/
 android/build/
 android/.gradle/
+
+# dados do widget Android: gerados na publicação (tools/galeria/scripts/widget.mjs)
+galeria/widget/
