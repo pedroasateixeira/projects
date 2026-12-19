@@ -37,6 +37,20 @@
       });
     }
   }catch(e){}
+  /* Diagnóstico para quem testa o app Android: no fim dos Ajustes aparece qual app abriu a página
+     (o Chrome informa "android-app://<pacote>" na primeira tela) e se ela abriu em tela cheia
+     (site verificado pelo Android) ou com a barra do navegador (verificação falhou). Só aparece quando
+     a página veio de um app; no navegador comum não aparece nada. */
+  try{
+    var pac=(document.referrer.match(/^android-app:\/\/([^\/?#]+)/)||[])[1];
+    if(pac) sessionStorage.setItem("gb-app-pacote",pac); else pac=sessionStorage.getItem("gb-app-pacote");
+    if(pac) document.addEventListener("DOMContentLoaded",function(){
+      var el=document.getElementById("app-info"); if(!el) return;
+      var cheia=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches;
+      el.textContent="App Android "+pac+" · "+(cheia?"tela cheia ✓":"com a barra do navegador (site não verificado)");
+      el.hidden=false;
+    });
+  }catch(e){}
   /* Fator de zoom em uso: quem posiciona algo com coordenadas da tela divide por ele. */
   window.GBZoom=function(){ return parseFloat(d.style.zoom)||1; };
 })();
